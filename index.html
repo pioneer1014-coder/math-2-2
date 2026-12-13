@@ -1,0 +1,3706 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#FBF3E0">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="수학 탐험대 2-2">
+<title>디딤돌 2-2 수학 탐험대</title>
+<style>
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;padding:0}
+:root{
+  --sand:#FBF3E0;--sand-deep:#F1E3C4;
+  --paper:#FFFDF7;--paper-2:#FFF8E8;
+  --ink:#22332C;--ink-soft:#5F6F66;--ink-faint:#8B9A91;
+  --line:#E6D8B9;--line-soft:#F0E6CE;
+  --jungle:#1F8A70;--jungle-deep:#14624F;--jungle-soft:#E0F4EC;
+  --sun:#FFC93C;--sun-deep:#DFA400;--sun-soft:#FFF3D2;
+  --coral:#FF6B57;--coral-soft:#FFE6E1;
+  --sky:#3FAEE0;--sky-soft:#DFF2FB;
+  --grape:#8E7DFF;--grape-soft:#EEEAFE;
+  --leaf:#5CBF5C;--leaf-soft:#E5F7E1;
+  --ok:#2FA84F;--bad:#E5533D;
+  --shadow:0 6px 0 rgba(34,51,44,.10);
+  --shadow-sm:0 3px 0 rgba(34,51,44,.12);
+  --r:22px;--r-sm:14px;
+  --font-title:Jua,'Jua',Pretendard,-apple-system,'Noto Sans KR',sans-serif;
+  --font-body:Pretendard,-apple-system,BlinkMacSystemFont,'Noto Sans KR','Malgun Gothic',sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --sand:#151F1B;--sand-deep:#1B2823;
+    --paper:#20302A;--paper-2:#26372F;
+    --ink:#F2F7F3;--ink-soft:#B7C6BD;--ink-faint:#8B9C93;
+    --line:#35473E;--line-soft:#2C3D35;
+    --jungle:#3FB894;--jungle-deep:#7BD9BC;--jungle-soft:#213B33;
+    --sun-soft:#3B321D;--coral-soft:#43241F;--sky-soft:#1C3441;--grape-soft:#2C2745;--leaf-soft:#22361F;
+    --shadow:0 6px 0 rgba(0,0,0,.35);--shadow-sm:0 3px 0 rgba(0,0,0,.3);
+  }
+}
+body{
+  background:
+    radial-gradient(circle at 8% 2%, rgba(255,201,60,.30), transparent 42%),
+    radial-gradient(circle at 96% 6%, rgba(63,174,224,.20), transparent 40%),
+    radial-gradient(circle at 50% 120%, rgba(92,191,92,.18), transparent 45%),
+    var(--sand);
+  background-attachment:fixed;
+  color:var(--ink);
+  font-family:var(--font-body);
+  font-size:16px;line-height:1.55;
+  -webkit-text-size-adjust:100%;
+  -webkit-tap-highlight-color:transparent;
+  min-height:100vh;
+  overflow-x:hidden;
+}
+button{font-family:inherit;font-size:inherit;color:inherit;border:0;background:none;cursor:pointer}
+h1,h2,h3,h4{margin:0;font-family:var(--font-title);font-weight:400;letter-spacing:-.01em}
+p{margin:0}
+
+/* ---------- shell ---------- */
+.app{max-width:900px;margin:0 auto;padding:0 14px calc(28px + env(safe-area-inset-bottom))}
+.screen{display:none;animation:fadeUp .28s ease}
+.screen.is-active{display:block}
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+.topbar{position:sticky;top:0;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:8px;
+  padding:calc(10px + env(safe-area-inset-top)) 2px 10px;
+  background:linear-gradient(var(--sand) 62%, rgba(251,243,224,0));}
+@media (prefers-color-scheme:dark){.topbar{background:linear-gradient(var(--sand) 62%, rgba(21,31,27,0));}}
+.brand{display:flex;align-items:center;gap:8px;font-family:var(--font-title);font-size:19px;line-height:1.1}
+.brand-icon{font-size:22px;filter:drop-shadow(0 2px 0 rgba(0,0,0,.08))}
+.brand small{display:block;font-family:var(--font-body);font-size:11px;color:var(--ink-faint);letter-spacing:.02em}
+.wallet{display:flex;align-items:center;gap:6px}
+.chip{display:inline-flex;align-items:center;gap:4px;padding:5px 10px;border-radius:999px;
+  background:var(--paper);border:2px solid var(--line);box-shadow:var(--shadow-sm);font-size:14px;font-weight:700}
+.chip b{font-variant-numeric:tabular-nums}
+.icon-btn{width:40px;height:40px;border-radius:50%;background:var(--paper);border:2px solid var(--line);
+  box-shadow:var(--shadow-sm);font-size:17px;display:grid;place-items:center}
+.icon-btn:active{transform:translateY(2px);box-shadow:none}
+
+/* ---------- home ---------- */
+.hero{padding:10px 4px 4px}
+.hero-badge{display:inline-block;padding:3px 11px;border-radius:999px;background:var(--jungle);color:#fff;
+  font-size:12px;font-weight:700;letter-spacing:.02em}
+.hero h1{font-size:26px;margin:10px 0 4px;line-height:1.25}
+.hero p{color:var(--ink-soft);font-size:14px}
+.map{position:relative;display:grid;grid-template-columns:1fr;gap:12px;margin:16px 0 14px}
+.trail{position:absolute;inset:0;pointer-events:none;opacity:.5;display:none}
+.island{position:relative;display:flex;align-items:center;gap:12px;padding:14px;border-radius:var(--r);
+  background:var(--paper);border:3px solid var(--line);box-shadow:var(--shadow);text-align:left;
+  transition:transform .16s ease, box-shadow .16s ease;overflow:hidden}
+.island::after{content:"";position:absolute;right:-24px;top:-24px;width:96px;height:96px;border-radius:50%;
+  background:var(--tint,var(--sun-soft));opacity:.9}
+.island:active{transform:translateY(3px);box-shadow:var(--shadow-sm)}
+.island-emoji{position:relative;flex:none;width:56px;height:56px;border-radius:18px;display:grid;place-items:center;
+  font-size:28px;background:var(--tint,var(--sun-soft));border:2px solid rgba(0,0,0,.05)}
+.island-body{position:relative;flex:1;min-width:0}
+.island-top{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.island-no{font-size:11px;font-weight:800;color:#fff;background:var(--tone,var(--jungle));padding:1px 8px;border-radius:999px}
+.island-name{font-family:var(--font-title);font-size:18px}
+.island-desc{font-size:12.5px;color:var(--ink-soft);margin-top:1px}
+.island-bar{height:8px;border-radius:999px;background:var(--line-soft);margin-top:8px;overflow:hidden}
+.island-bar i{display:block;height:100%;width:0;border-radius:999px;background:var(--tone,var(--jungle));transition:width .5s ease}
+.island-meta{display:flex;justify-content:space-between;font-size:11px;color:var(--ink-faint);margin-top:4px;font-weight:600}
+.home-links{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ghost-btn{display:flex;align-items:center;justify-content:center;gap:7px;padding:13px 10px;border-radius:16px;
+  background:var(--paper);border:2px dashed var(--line);font-weight:700;font-size:14px;box-shadow:none}
+.ghost-btn b{font-size:12px;color:var(--ink-faint)}
+.ghost-btn:active{background:var(--paper-2)}
+.foot-note{text-align:center;font-size:11.5px;color:var(--ink-faint);margin-top:18px;padding:0 10px}
+
+/* ---------- subbar ---------- */
+.subbar{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:10px;padding:calc(10px + env(safe-area-inset-top)) 0 10px;
+  background:linear-gradient(var(--sand) 70%, rgba(251,243,224,0));}
+@media (prefers-color-scheme:dark){.subbar{background:linear-gradient(var(--sand) 70%, rgba(21,31,27,0));}}
+.back{flex:none;width:42px;height:42px;border-radius:50%;background:var(--paper);border:2px solid var(--line);
+  box-shadow:var(--shadow-sm);font-size:19px;display:grid;place-items:center;font-weight:700}
+.back:active{transform:translateY(2px);box-shadow:none}
+.subbar h2{flex:1;min-width:0;font-size:19px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.unit-stars{flex:none;font-size:13px;font-weight:800;background:var(--paper);border:2px solid var(--line);
+  padding:5px 10px;border-radius:999px;box-shadow:var(--shadow-sm)}
+
+/* ---------- unit / concept ---------- */
+.unit-main{display:flex;flex-direction:column;gap:14px;padding-bottom:10px}
+.concept-panel{background:var(--paper);border:3px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);overflow:hidden}
+.panel-head{display:flex;align-items:center;gap:8px;padding:12px 14px 4px;flex-wrap:wrap}
+.panel-badge{font-size:11px;font-weight:800;color:#fff;background:var(--tone,var(--jungle));padding:3px 9px;border-radius:999px}
+.panel-head h3{font-size:16.5px}
+.concept-body{padding:6px 14px 16px}
+.concept-lead{font-size:14px;color:var(--ink-soft);margin-bottom:10px}
+.concept-stage{background:var(--paper-2);border-radius:16px;padding:12px;display:flex;flex-direction:column;align-items:center;gap:10px}
+.concept-readout{font-family:var(--font-title);font-size:22px;color:var(--jungle-deep);text-align:center}
+.concept-note{font-size:12.5px;color:var(--ink-soft);text-align:center;min-height:20px}
+.concept-hintline{font-size:12px;color:var(--ink-faint);text-align:center}
+.unit-cta{display:flex;flex-direction:column;gap:8px}
+.unit-stat{font-size:12.5px;color:var(--ink-soft);text-align:center}
+
+/* ---------- buttons ---------- */
+.primary{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:15px 18px;border-radius:18px;
+  background:var(--jungle);color:#fff;font-weight:800;font-size:16px;
+  border-bottom:4px solid rgba(0,0,0,.22);box-shadow:0 4px 0 rgba(20,98,79,.25)}
+.primary:active{transform:translateY(3px);border-bottom-width:1px;box-shadow:none}
+.primary.big{width:100%;font-size:18px;padding:17px 18px;font-family:var(--font-title);letter-spacing:.01em}
+.primary[disabled]{opacity:.45;pointer-events:none}
+.mini-btn{padding:8px 13px;border-radius:12px;background:var(--paper);border:2px solid var(--line);font-weight:700;font-size:13px}
+.mini-btn:active{background:var(--paper-2)}
+.mini-btn.on{background:var(--jungle-soft);border-color:var(--jungle)}
+
+/* ---------- quiz ---------- */
+.quiz-top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:10px;
+  padding:calc(10px + env(safe-area-inset-top)) 0 8px;background:linear-gradient(var(--sand) 72%, rgba(251,243,224,0));}
+@media (prefers-color-scheme:dark){.quiz-top{background:linear-gradient(var(--sand) 72%, rgba(21,31,27,0));}}
+.round-info{flex:1;min-width:0}
+.round-info span{display:block;font-size:11.5px;font-weight:800;color:var(--ink-faint);letter-spacing:.03em}
+.dots{display:flex;gap:5px;margin-top:4px}
+.dots i{width:22px;height:7px;border-radius:99px;background:var(--line);transition:all .3s}
+.dots i.done{background:var(--leaf)}
+.dots i.now{background:var(--sun-deep);width:30px}
+.quiz-star{flex:none;font-size:13px;font-weight:800}
+.quiz-main{padding-bottom:96px}
+.q-card{background:var(--paper);border:3px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:16px 15px 18px}
+.q-tag{display:inline-block;font-size:11.5px;font-weight:800;color:var(--jungle-deep);background:var(--jungle-soft);
+  padding:3px 10px;border-radius:999px;margin-bottom:9px}
+.q-text{font-size:18px;line-height:1.6;font-weight:600;letter-spacing:-.01em}
+.q-text .hl{color:var(--coral);font-weight:800;background:linear-gradient(transparent 62%, var(--coral-soft) 62%);
+  padding:0 2px;border-radius:4px}
+.q-visual{margin:12px 0 2px}
+.q-visual:empty{display:none}
+.q-tools{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.read-btn{display:inline-flex;align-items:center;gap:6px;padding:9px 14px;border-radius:999px;font-weight:800;font-size:13.5px;
+  background:var(--sky-soft);color:#0F6C93;border:2px solid rgba(63,174,224,.35)}
+@media (prefers-color-scheme:dark){.read-btn{color:#9FDCF5}}
+.read-btn:active{transform:translateY(2px)}
+.read-btn.playing{animation:pulse 1s infinite}
+@keyframes pulse{50%{opacity:.55}}
+.q-answer{margin-top:14px;display:flex;flex-direction:column;gap:9px}
+.opt{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:14px 14px;border-radius:16px;
+  background:var(--paper-2);border:2.5px solid var(--line);font-size:17px;font-weight:700;line-height:1.35;
+  box-shadow:var(--shadow-sm);transition:transform .12s, background .2s, border-color .2s}
+.opt:active{transform:translateY(2px);box-shadow:none}
+.opt .key{flex:none;width:28px;height:28px;border-radius:9px;background:#fff;border:2px solid var(--line);
+  display:grid;place-items:center;font-size:13px;font-weight:800;color:var(--ink-soft)}
+@media (prefers-color-scheme:dark){.opt .key{background:var(--sand-deep)}}
+.opt.correct{background:var(--leaf-soft);border-color:var(--leaf)}
+.opt.correct .key{background:var(--leaf);color:#fff;border-color:var(--leaf)}
+.opt.wrong{background:var(--coral-soft);border-color:var(--coral);animation:shake .35s}
+.opt.dim{opacity:.35;text-decoration:line-through}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+
+/* money */
+.money-stage{background:var(--paper-2);border-radius:18px;border:2px dashed var(--line);padding:12px;text-align:center}
+.money-target{font-family:var(--font-title);font-size:20px;color:var(--coral)}
+.money-total{font-size:15px;font-weight:800;margin-top:2px}
+.money-total b{font-size:22px;color:var(--jungle-deep);font-variant-numeric:tabular-nums}
+.palette{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+.bill{position:relative;width:96px;padding:10px 6px;border-radius:10px;font-weight:800;font-size:13px;
+  color:#fff;border:2px solid rgba(0,0,0,.12);box-shadow:0 3px 0 rgba(0,0,0,.14);touch-action:manipulation}
+.bill small{display:block;font-size:10px;opacity:.85;font-weight:700}
+.bill:active{transform:translateY(2px);box-shadow:none}
+.bill.b1000{background:linear-gradient(160deg,#7EC8A9,#3E9B7A)}
+.bill.coin{border-radius:50%;width:62px;height:62px;padding:0;display:grid;place-items:center;font-size:12px}
+.coin100{background:radial-gradient(circle at 35% 30%,#F5D97A,#C9A227)}
+.coin10{background:radial-gradient(circle at 35% 30%,#D9C9A3,#A08850)}
+.coin1{background:radial-gradient(circle at 35% 30%,#E3C9C0,#B58C7E)}
+.picked{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-top:10px;min-height:56px;
+  background:repeating-linear-gradient(45deg,transparent,transparent 9px,rgba(0,0,0,.03) 9px,rgba(0,0,0,.03) 18px);
+  border-radius:12px;padding:6px}
+.picked .tag{display:inline-flex;align-items:center;gap:4px;padding:4px 8px;border-radius:8px;background:#fff;
+  border:2px solid var(--line);font-size:12px;font-weight:800;color:var(--ink-soft)}
+.picked .tag.p1000{border-color:#7EC8A9}
+.picked .tag.coin{border-radius:999px}
+.money-actions{display:flex;gap:8px;justify-content:center;margin-top:10px}
+
+/* cards */
+.cards-stage{background:var(--paper-2);border-radius:18px;border:2px dashed var(--line);padding:12px;text-align:center}
+.card-row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:8px}
+.ncard{width:58px;height:74px;border-radius:12px;background:linear-gradient(#fff,#FFF3D6);border:3px solid #E8C56A;
+  box-shadow:0 4px 0 rgba(200,160,40,.35);display:grid;place-items:center;font-family:var(--font-title);
+  font-size:28px;color:#8A5A00;transition:transform .12s}
+.ncard:active{transform:translateY(2px);box-shadow:none}
+.ncard.sel{transform:translateY(-8px);border-color:var(--coral);box-shadow:0 10px 0 rgba(255,107,87,.25);color:var(--coral)}
+.pick-readout{margin-top:12px;font-weight:800;font-size:15px;min-height:24px}
+.pick-readout b{font-family:var(--font-title);font-size:22px;color:var(--jungle-deep)}
+
+/* graph fill */
+.graph-stage{background:var(--paper-2);border-radius:18px;border:2px dashed var(--line);padding:12px}
+.gf-row{display:flex;align-items:flex-end;gap:10px;justify-content:center;padding-top:6px}
+.gf-col{display:flex;flex-direction:column;align-items:center;gap:4px;flex:1;min-width:0}
+.gf-cells{display:flex;flex-direction:column-reverse;gap:3px;border-bottom:2px solid var(--ink-faint);padding-bottom:2px}
+.gf-cell{width:34px;height:22px;border:2px dashed var(--line);border-radius:6px;display:grid;place-items:center;
+  font-size:14px;font-weight:900;color:var(--coral);background:#fff;touch-action:manipulation}
+@media (prefers-color-scheme:dark){.gf-cell{background:var(--paper)}}
+.gf-cell.on{border-style:solid;border-color:var(--coral);background:var(--coral-soft);animation:pop .2s}
+@keyframes pop{0%{transform:scale(.6)}100%{transform:scale(1)}}
+.gf-cell.locked{visibility:hidden}
+.gf-label{font-size:11.5px;font-weight:800;color:var(--ink-soft);text-align:center}
+.gf-count{font-size:11px;color:var(--coral);font-weight:900}
+
+/* clocks / tables */
+.clock-wrap{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;align-items:center}
+.clock-box{text-align:center}
+.clock-box figcaption{font-size:12px;font-weight:800;color:var(--ink-soft);margin-top:2px}
+.mirror-flip{transition:transform .7s cubic-bezier(.2,1.4,.4,1)}
+table.mini-table{border-collapse:collapse;margin:0 auto;font-size:14px;background:var(--paper);border-radius:10px;overflow:hidden}
+table.mini-table th,table.mini-table td{border:1.5px solid var(--line);padding:6px 9px;text-align:center;min-width:44px}
+table.mini-table th{background:var(--sun-soft);font-weight:800;font-size:13px}
+table.mini-table td.qmark{color:var(--coral);font-weight:900}
+.money-visual{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;padding:8px;background:var(--paper-2);border-radius:14px}
+
+/* hints */
+.hint-box{margin-top:14px;border-radius:16px;background:var(--sun-soft);border:2px solid #F0D58A;padding:12px 13px;
+  font-size:14px;line-height:1.6;animation:fadeUp .25s}
+@media (prefers-color-scheme:dark){.hint-box{border-color:#6B5A2A}}
+.hint-box h4{font-size:14px;margin-bottom:6px;color:#8A6200}
+@media (prefers-color-scheme:dark){.hint-box h4{color:var(--sun)}}
+.hint-box ol{margin:6px 0 0;padding-left:20px}
+.hint-box li{margin-bottom:4px}
+.quiz-foot{position:fixed;left:0;right:0;bottom:0;z-index:25;display:flex;gap:9px;justify-content:center;
+  padding:10px 14px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(rgba(251,243,224,0),var(--sand) 45%)}
+@media (prefers-color-scheme:dark){.quiz-foot{background:linear-gradient(rgba(21,31,27,0),var(--sand) 45%)}}
+.hint-btn{flex:1;max-width:240px;padding:14px;border-radius:16px;font-weight:800;font-size:15px;
+  background:var(--sun);color:#5D4300;border-bottom:4px solid #C99A00;box-shadow:0 4px 0 rgba(201,154,0,.3)}
+.hint-btn:active{transform:translateY(3px);border-bottom-width:1px;box-shadow:none}
+.quiz-foot .primary{flex:1;max-width:260px;padding:14px}
+
+/* feedback sheet */
+.sheet{position:fixed;inset:0;z-index:60;display:flex;align-items:flex-end;justify-content:center;
+  background:rgba(20,30,25,.42);backdrop-filter:blur(2px);animation:fadeIn .2s}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.sheet[hidden]{display:none}
+.sheet-inner{width:100%;max-width:520px;max-height:88vh;overflow-y:auto;background:var(--paper);border-radius:26px 26px 0 0;
+  padding:20px 18px calc(20px + env(safe-area-inset-bottom));box-shadow:0 -10px 40px rgba(0,0,0,.2);
+  animation:slideUp .3s cubic-bezier(.2,1.2,.4,1);text-align:center}
+@keyframes slideUp{from{transform:translateY(60px)}to{transform:none}}
+.sheet-emoji{font-size:42px;line-height:1}
+.sheet-inner h3{font-size:21px;margin:6px 0 6px}
+.sheet-body{font-size:14.5px;color:var(--ink-soft);line-height:1.65;margin-bottom:14px;text-align:left}
+.sheet-body .sol{background:var(--paper-2);border-radius:12px;padding:10px 12px;margin-top:8px}
+.sheet-body .sol b{color:var(--jungle-deep)}
+.sheet-body .praise{font-weight:800;color:var(--coral)}
+.sheet-inner .primary{width:100%}
+
+/* clear */
+.clear-main{min-height:80vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;padding:20px 0}
+.clear-main h2{font-size:30px;color:var(--jungle-deep)}
+.clear-stats{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;font-weight:800;font-size:14px}
+.clear-stats .st{background:var(--paper);border:2px solid var(--line);border-radius:14px;padding:8px 14px;box-shadow:var(--shadow-sm)}
+.unlock{width:100%;max-width:340px;background:var(--paper);border:3px solid var(--line);border-radius:24px;
+  padding:14px;box-shadow:var(--shadow)}
+.unlock h4{font-size:15px;color:var(--ink-soft);margin-bottom:4px}
+.unlock .name{font-family:var(--font-title);font-size:20px;color:var(--coral)}
+.unlock .fact{font-size:12.5px;color:var(--ink-soft);background:var(--paper-2);border-radius:12px;padding:8px 10px;margin-top:6px}
+.clear-actions{display:flex;gap:10px;width:100%;max-width:340px}
+.clear-actions .primary{flex:1}
+.clear-actions .ghost-btn{flex:1;border-style:solid}
+.confetti{position:fixed;inset:0;pointer-events:none;z-index:50;overflow:hidden}
+.confetti i{position:absolute;top:-20px;width:9px;height:14px;border-radius:2px;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(105vh) rotate(720deg)}}
+
+/* collection */
+.book-head{text-align:center;padding:6px 10px 14px}
+.book-head h2{font-size:24px}
+.book-head p{font-size:13px;color:var(--ink-soft);margin-top:2px}
+.book-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.crt{background:var(--paper);border:2.5px solid var(--line);border-radius:20px;padding:8px 8px 10px;text-align:center;
+  box-shadow:var(--shadow-sm);position:relative}
+.crt.locked{background:var(--paper-2);border-style:dashed}
+.crt.locked .art{filter:grayscale(1) brightness(.6);opacity:.35}
+.crt .art svg{width:100%;height:auto;max-height:104px;display:block;margin:0 auto}
+.crt .cname{font-family:var(--font-title);font-size:15px;margin-top:2px;line-height:1.2}
+.crt.locked .cname{color:var(--ink-faint)}
+.crt .cfact{font-size:10.5px;color:var(--ink-soft);margin-top:3px;line-height:1.35}
+.crt .cunit{position:absolute;top:7px;left:8px;font-size:9.5px;font-weight:800;color:#fff;background:var(--tone,var(--jungle));
+  padding:1px 7px;border-radius:99px}
+.crt.new::after{content:"NEW";position:absolute;top:7px;right:8px;font-size:9.5px;font-weight:900;color:#fff;
+  background:var(--coral);padding:1px 6px;border-radius:99px}
+.empty-note{text-align:center;color:var(--ink-soft);font-size:13.5px;padding:26px 16px;background:var(--paper);
+  border:2px dashed var(--line);border-radius:18px;line-height:1.7}
+
+/* wrong note */
+.wrong-list{display:flex;flex-direction:column;gap:9px}
+.wrong-item{background:var(--paper);border:2px solid var(--line);border-left:6px solid var(--coral);border-radius:14px;
+  padding:11px 12px;box-shadow:var(--shadow-sm);text-align:left}
+.wrong-item .wt{font-size:12px;font-weight:800;color:var(--coral);margin-bottom:3px}
+.wrong-item .wx{font-size:14px;font-weight:600;line-height:1.45}
+.wrong-item .wa{font-size:12.5px;color:var(--ink-soft);margin-top:4px}
+.wrong-item .wa b{color:var(--jungle-deep)}
+.round-retry{width:100%;margin-top:12px}
+
+/* wide */
+@media (min-width:700px){
+  body{font-size:17px}
+  .app{padding:0 22px 40px}
+  .map{grid-template-columns:1fr 1fr}
+  .book-grid{grid-template-columns:repeat(3,1fr)}
+  .q-text{font-size:19px}
+  .hero h1{font-size:30px}
+  .trail{display:block}
+}
+@media (max-width:359px){
+  .brand{font-size:16px}
+  .chip{padding:4px 8px;font-size:13px}
+  .bill{width:84px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation-duration:.001s !important;transition-duration:.001s !important}
+}
+</style>
+/* ---------- 애니메이션 힌트 / 보상 이펙트 ---------- */
+@keyframes blinkTick{0%,100%{opacity:.12}45%,55%{opacity:1}}
+@keyframes fadeStep{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes popIn{0%{transform:scale(.3);opacity:0}70%{transform:scale(1.12)}100%{transform:scale(1);opacity:1}}
+@keyframes glowPulse{0%,100%{box-shadow:0 0 0 0 rgba(255,201,60,.55)}50%{box-shadow:0 0 0 10px rgba(255,201,60,0)}}
+
+.hint-anim{display:flex;flex-direction:column;align-items:center;gap:8px}
+.hint-anim .cap{font-size:12.5px;color:var(--ink-soft);text-align:center;line-height:1.5}
+.hint-anim .big{font-family:var(--font-title);font-size:19px;color:var(--coral)}
+.tick-anim line{animation:blinkTick 1.6s ease-in-out infinite}
+.frog-run{position:relative;height:40px;width:100%;max-width:320px;margin:2px auto 0}
+.frog-run .lane{position:absolute;left:0;right:0;top:24px;height:4px;border-radius:9px;background:var(--line)}
+.frog-run .frog{position:absolute;top:0;left:0;font-size:22px;line-height:1;
+  animation:hopAcross 2.4s steps(var(--steps,4)) forwards, frogBounce .3s infinite}
+@keyframes hopAcross{from{left:0}to{left:calc(100% - 24px)}}
+@keyframes frogBounce{50%{transform:translateY(-7px)}}
+.jump-chips{display:flex;gap:4px;justify-content:center;flex-wrap:wrap;margin-top:4px}
+.jump-chips i{font-style:normal;font-size:11px;font-weight:800;padding:2px 6px;border-radius:7px;background:#fff;
+  border:1.5px solid var(--line);color:var(--ink-soft);animation:fadeStep .3s both}
+@media (prefers-color-scheme:dark){.jump-chips i{background:var(--paper)}}
+.sort-stage{display:flex;flex-direction:column;gap:8px;width:100%}
+.sort-row{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}
+.sort-card{width:46px;padding:6px 0;border-radius:10px;text-align:center;background:#fff;border:2.5px solid #E8C56A;
+  font-family:var(--font-title);font-size:22px;color:#8A5A00;animation:popIn .45s both;position:relative}
+@media (prefers-color-scheme:dark){.sort-card{background:var(--paper-2)}}
+.sort-card .rank{position:absolute;top:-8px;left:50%;transform:translateX(-50%);font-family:var(--font-body);
+  font-size:9px;font-weight:900;color:#fff;background:var(--jungle);padding:0 5px;border-radius:6px;white-space:nowrap}
+.sort-card.win{border-color:var(--coral);background:var(--coral-soft);color:var(--coral);
+  animation:popIn .45s both, glowPulse 1.6s infinite}
+.pair-list{display:flex;flex-direction:column;gap:5px;margin-top:2px}
+.pair-line{display:flex;align-items:center;gap:6px;padding:5px 8px;border-radius:9px;background:#fff;
+  font-size:13px;font-weight:700;border:1.5px solid var(--line);animation:fadeStep .4s both}
+@media (prefers-color-scheme:dark){.pair-line{background:var(--paper-2)}}
+.pair-line.win{border-color:var(--coral);background:var(--coral-soft);color:var(--coral);font-weight:900}
+.pair-line .ord{font-size:10.5px;color:var(--ink-faint);font-weight:800;min-width:28px}
+.mirror-stage{display:flex;flex-direction:column;align-items:center;gap:6px}
+.mirror-flip-card{transition:transform .9s cubic-bezier(.22,1.3,.36,1);transform-origin:center}
+.mirror-flip-card.flipped{transform:scaleX(-1)}
+.mirror-note{font-size:12px;font-weight:800;color:var(--coral)}
+.reveal-lines{display:flex;flex-direction:column;gap:5px;margin-top:6px}
+.reveal-lines div{padding:5px 9px;border-radius:9px;background:#fff;border-left:4px solid var(--sun);
+  font-size:12.5px;font-weight:700;animation:fadeStep .45s both}
+@media (prefers-color-scheme:dark){.reveal-lines div{background:var(--paper-2)}}
+.reveal-lines div.hot{border-left-color:var(--coral);background:var(--coral-soft);color:var(--coral)}
+.guide-graph .gf-cell.on{animation:popIn .4s both}
+
+/* ---------- 보물상자 / 축하 ---------- */
+.chest-wrap{display:flex;flex-direction:column;align-items:center;gap:6px}
+.chest-btn{font-size:64px;line-height:1;filter:drop-shadow(0 8px 0 rgba(0,0,0,.12));transition:transform .2s;
+  animation:chestFloat 1.6s ease-in-out infinite}
+@keyframes chestFloat{50%{transform:translateY(-7px) rotate(-2deg)}}
+.chest-btn.shaking{animation:chestShake .16s 8}
+@keyframes chestShake{0%,100%{transform:rotate(0)}25%{transform:rotate(-9deg) scale(1.04)}75%{transform:rotate(9deg) scale(1.04)}}
+.chest-hint{font-size:13px;font-weight:800;color:var(--coral);animation:glowPulse 1.8s infinite;border-radius:999px}
+.reveal-creature{animation:popIn .6s both}
+.combo-badge{display:inline-block;font-family:var(--font-title);font-size:13px;color:#fff;background:var(--coral);
+  padding:2px 9px;border-radius:999px;margin-left:6px}
+.sparkle{position:fixed;z-index:70;pointer-events:none;font-size:18px;animation:sparkOut .9s ease-out forwards}
+@keyframes sparkOut{0%{opacity:1;transform:translate(0,0) scale(.6)}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(1.4)}}
+.sheet-inner.warm{border-top:6px solid var(--sun)}
+.hint-auto{margin-top:8px;font-size:12.5px;color:var(--ink-soft)}
+.tips-line{font-size:12.5px;color:var(--ink-faint);text-align:center;margin-top:6px;line-height:1.5}
+.arc-label{font-size:11px;font-weight:800;fill:#FF6B57;font-family:Jua,sans-serif}
+
+/* 달력은 좁은 화면에서도 한 줄에 들어가게 */
+table.mini-table.cal-table{width:100%;table-layout:fixed}
+table.mini-table.cal-table th,table.mini-table.cal-table td{min-width:0;padding:4px 2px;font-size:12px}
+</head>
+<body>
+<div class="app">
+
+  <!-- HOME -->
+  <section class="screen is-active" id="screen-home">
+    <header class="topbar">
+      <div class="brand"><span class="brand-icon">🧮</span><span>수학 탐험대<small>디딤돌 2-2 · 민서의 지도</small></span></div>
+      <div class="wallet">
+        <div class="chip">⭐<b id="starCount">0</b></div>
+        <div class="chip">🪙<b id="coinCount">0</b></div>
+        <button class="icon-btn" id="soundBtn" aria-label="소리 켜기/끄기">🔊</button>
+      </div>
+    </header>
+    <main class="home-main">
+      <div class="hero">
+        <span class="hero-badge">7세 탐험대장 민서</span>
+        <h1>오늘은 어느 섬에 갈까?</h1>
+        <p>문제 5개를 풀면 잠든 친구가 한 명씩 깨어나요.</p>
+      </div>
+      <div class="map" id="map"></div>
+      <div class="home-links">
+        <button class="ghost-btn" id="openBook">📖 친구 도감 <b id="bookCount">0/12</b></button>
+        <button class="ghost-btn" id="openWrong">📝 오답 노트 <b id="wrongCount">0</b></button>
+      </div>
+      <p class="foot-note">별을 모아 친구를 깨워요 · 진행은 이 기기에 저절로 저장돼요</p>
+    </main>
+  </section>
+
+  <!-- UNIT -->
+  <section class="screen" id="screen-unit">
+    <header class="subbar">
+      <button class="back" data-go="home" aria-label="지도로">←</button>
+      <h2 id="unitTitle">단원</h2>
+      <div class="unit-stars"><span id="unitStars">0</span> ⭐</div>
+    </header>
+    <main class="unit-main">
+      <div class="concept-panel" id="conceptPanel">
+        <div class="panel-head">
+          <span class="panel-badge" id="conceptBadge">10초 몸풀기</span>
+          <h3 id="conceptTitle">개념 놀이</h3>
+        </div>
+        <div class="concept-body">
+          <p class="concept-lead" id="conceptLead">손가락으로 만져 보며 개념을 먼저 느껴 보세요.</p>
+          <div class="concept-stage" id="conceptBody"></div>
+          <p class="concept-hintline" id="conceptHintLine"></p>
+        </div>
+      </div>
+      <div class="unit-cta">
+        <button class="primary big" id="startRoundBtn">탐험 시작! (5문제)</button>
+        <div class="unit-stat" id="unitStat"></div>
+      </div>
+    </main>
+  </section>
+
+  <!-- QUIZ -->
+  <section class="screen" id="screen-quiz">
+    <header class="quiz-top">
+      <button class="back" id="quizBack" aria-label="그만두기">←</button>
+      <div class="round-info">
+        <span id="roundLabel">1라운드</span>
+        <div class="dots" id="dots"></div>
+      </div>
+      <div class="quiz-star" id="quizStars">⭐0</div>
+    </header>
+    <main class="quiz-main">
+      <div class="q-card">
+        <div class="q-tag" id="qTag"></div>
+        <p class="q-text" id="qText"></p>
+        <div class="q-visual" id="qVisual"></div>
+        <div class="q-tools"><button class="read-btn" id="readBtn">🔊 문제 읽어주기</button></div>
+        <div class="q-answer" id="qAnswer"></div>
+        <div class="hint-box" id="hintBox" hidden></div>
+      </div>
+    </main>
+    <div class="quiz-foot">
+      <button class="hint-btn" id="hintBtn">💡 도와줘!</button>
+      <button class="primary" id="checkBtn" hidden>확인</button>
+    </div>
+    <div class="sheet" id="sheet" hidden>
+      <div class="sheet-inner">
+        <div class="sheet-emoji" id="sheetEmoji">🎉</div>
+        <h3 id="sheetTitle">정답이에요!</h3>
+        <div class="sheet-body" id="sheetBody"></div>
+        <button class="primary big" id="sheetBtn">다음 문제 →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- CLEAR -->
+  <section class="screen" id="screen-clear">
+    <main class="clear-main">
+      <h2 id="clearTitle">라운드 클리어!</h2>
+      <div class="clear-stats" id="clearStats"></div>
+      <div class="unlock" id="unlockCard"></div>
+      <div class="clear-actions">
+        <button class="primary" id="nextRoundBtn">한 번 더!</button>
+        <button class="ghost-btn" data-go="home">지도로</button>
+      </div>
+    </main>
+  </section>
+
+  <!-- COLLECTION -->
+  <section class="screen" id="screen-book">
+    <header class="subbar">
+      <button class="back" data-go="home" aria-label="지도로">←</button>
+      <h2>친구 도감</h2>
+      <div class="unit-stars"><span id="bookCount2">0</span>/12</div>
+    </header>
+    <div class="book-head">
+      <p>라운드를 끝낼 때마다 새 친구가 깨어나요. 친구마다 수학 비밀을 하나씩 갖고 있어요!</p>
+    </div>
+    <div class="book-grid" id="bookGrid"></div>
+  </section>
+
+  <!-- WRONG NOTE -->
+  <section class="screen" id="screen-wrong">
+    <header class="subbar">
+      <button class="back" data-go="home" aria-label="지도로">←</button>
+      <h2>오답 노트</h2>
+      <div class="unit-stars"><span id="wrongCount2">0</span>개</div>
+    </header>
+    <div id="wrongWrap"></div>
+  </section>
+
+</div>
+<script>
+/* =========================================================
+   수학 탐험대 2-2 · core (utils / 저장 / 소리 / 그림도구)
+   ========================================================= */
+'use strict';
+
+const $ = function(sel, root){ return (root || document).querySelector(sel); };
+const $$ = function(sel, root){ return Array.prototype.slice.call((root || document).querySelectorAll(sel)); };
+
+function esc(s){
+  return String(s).replace(/[&<>"']/g, function(c){
+    return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c];
+  });
+}
+function rich(s){
+  return esc(s).replace(/\[\[([^\]]+)\]\]/g, '<b class="hl">$1</b>');
+}
+function plain(s){
+  return String(s).replace(/\[\[|\]\]/g, '');
+}
+function fmt(n){
+  return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+}
+function R(a, b){ return a + Math.floor(Math.random() * (b - a + 1)); }
+function pick(arr){ return arr[Math.floor(Math.random() * arr.length)]; }
+function shuffle(arr){
+  const a = arr.slice();
+  for(let i = a.length - 1; i > 0; i--){
+    const j = Math.floor(Math.random() * (i + 1));
+    const t = a[i]; a[i] = a[j]; a[j] = t;
+  }
+  return a;
+}
+function unique(arr){ const seen = {}; const out = []; arr.forEach(function(v){ const k = String(v); if(!seen[k]){ seen[k] = 1; out.push(v); } }); return out; }
+function clamp(n, a, b){ return Math.max(a, Math.min(b, n)); }
+
+/* ---------------- 저장 ---------------- */
+const STATE_KEY = 'mt22_state_v1';
+const SOUND_KEY = 'mt22_sound_v1';
+
+function defaultState(){
+  return { stars:0, coins:0, rounds:0, units:{}, collection:[], wrong:[], seen:{}, bestStreak:0, last:null };
+}
+let state = defaultState();
+
+function loadState(){
+  try{
+    const raw = localStorage.getItem(STATE_KEY);
+    if(!raw) return defaultState();
+    const s = JSON.parse(raw) || {};
+    const base = defaultState();
+    for(const k in base){ if(s[k] === undefined) s[k] = base[k]; }
+    if(!s.units || typeof s.units !== 'object') s.units = {};
+    if(!Array.isArray(s.collection)) s.collection = [];
+    if(!Array.isArray(s.wrong)) s.wrong = [];
+    if(!s.seen || typeof s.seen !== 'object') s.seen = {};
+    return s;
+  }catch(e){ return defaultState(); }
+}
+function saveState(){
+  try{ localStorage.setItem(STATE_KEY, JSON.stringify(state)); }catch(e){}
+}
+function unitState(id){
+  const k = String(id);
+  if(!state.units[k]) state.units[k] = { rounds:0, solved:0, tries:0, stars:0, hintUsed:0 };
+  return state.units[k];
+}
+
+/* ---------------- 소리 ---------------- */
+let audioCtx = null;
+let soundOn = true;
+try{ soundOn = localStorage.getItem(SOUND_KEY) !== 'off'; }catch(e){}
+
+function ac(){
+  if(!soundOn) return null;
+  try{
+    if(!audioCtx){
+      const C = window.AudioContext || window.webkitAudioContext;
+      if(!C) return null;
+      audioCtx = new C();
+    }
+    if(audioCtx.state === 'suspended' && audioCtx.resume) audioCtx.resume();
+    return audioCtx;
+  }catch(e){ return null; }
+}
+function tone(freq, start, dur, type, vol){
+  const c = ac();
+  if(!c) return;
+  try{
+    const t0 = c.currentTime + start;
+    const o = c.createOscillator();
+    const g = c.createGain();
+    o.type = type || 'sine';
+    o.frequency.value = freq;
+    g.gain.setValueAtTime(0.0001, t0);
+    g.gain.exponentialRampToValueAtTime(vol || 0.16, t0 + 0.02);
+    g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+    o.connect(g); g.connect(c.destination);
+    o.start(t0); o.stop(t0 + dur + 0.05);
+  }catch(e){}
+}
+function sndTap(){ tone(660, 0, 0.05, 'square', 0.045); }
+function sndCorrect(){ tone(784, 0, 0.15, 'triangle', 0.15); tone(1046, 0.09, 0.22, 'triangle', 0.13); }
+function sndWrong(){ tone(330, 0, 0.15, 'sine', 0.11); tone(262, 0.13, 0.22, 'sine', 0.09); }
+function sndCoin(){ tone(1180, 0, 0.07, 'square', 0.05); tone(1560, 0.06, 0.12, 'square', 0.045); }
+function sndFanfare(){
+  const seq = [[523,0],[659,.13],[784,.26],[1046,.39],[784,.56],[1046,.68],[1318,.82]];
+  seq.forEach(function(p){ tone(p[0], p[1], 0.3, 'triangle', 0.14); });
+}
+function sndPop(){ tone(880, 0, 0.09, 'sine', 0.1); }
+
+function toggleSound(){
+  soundOn = !soundOn;
+  try{ localStorage.setItem(SOUND_KEY, soundOn ? 'on' : 'off'); }catch(e){}
+  const b = document.getElementById('soundBtn');
+  if(b) b.textContent = soundOn ? '🔊' : '🔇';
+  if(soundOn) sndPop();
+}
+
+/* ---------------- 읽어주기 ---------------- */
+let voiceKo = null;
+function pickVoice(){
+  try{
+    const vs = window.speechSynthesis.getVoices() || [];
+    for(let i = 0; i < vs.length; i++){ if(/^ko/i.test(vs[i].lang)){ voiceKo = vs[i]; break; } }
+  }catch(e){}
+}
+function initTTS(){
+  if(!window.speechSynthesis) return;
+  pickVoice();
+  try{ window.speechSynthesis.onvoiceschanged = pickVoice; }catch(e){}
+}
+function speak(text, onEnd){
+  if(!window.speechSynthesis || !window.SpeechSynthesisUtterance) return false;
+  try{
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = 'ko-KR';
+    u.rate = 0.92;
+    u.pitch = 1.1;
+    if(voiceKo) u.voice = voiceKo;
+    if(onEnd){ u.onend = onEnd; u.onerror = onEnd; }
+    window.speechSynthesis.speak(u);
+    return true;
+  }catch(e){ return false; }
+}
+function stopSpeak(){
+  try{ window.speechSynthesis.cancel(); }catch(e){}
+}
+
+/* ---------------- 그림 : 공룡·동물 친구 ---------------- */
+function shade(hex, amt){
+  let h = String(hex).replace('#','');
+  if(h.length === 3) h = h[0]+h[0]+h[1]+h[1]+h[2]+h[2];
+  const num = parseInt(h, 16);
+  let r = (num >> 16) & 255, g = (num >> 8) & 255, b = num & 255;
+  r = clamp(r + amt, 0, 255); g = clamp(g + amt, 0, 255); b = clamp(b + amt, 0, 255);
+  return '#' + ((1 << 24) + (r << 16) + (g << 8) + b).toString(16).slice(1);
+}
+function eye(cx, cy, r){
+  return '<circle cx="'+cx+'" cy="'+cy+'" r="'+r+'" fill="#fff"/>' +
+         '<circle cx="'+(cx + r*0.12)+'" cy="'+(cy + r*0.05)+'" r="'+(r*0.55)+'" fill="#2A2A2A"/>' +
+         '<circle cx="'+(cx + r*0.02)+'" cy="'+(cy - r*0.22)+'" r="'+(r*0.18)+'" fill="#fff"/>';
+}
+function blush(cx, cy){
+  return '<ellipse cx="'+cx+'" cy="'+cy+'" rx="4.4" ry="2.8" fill="#FFB3A7" opacity=".85"/>';
+}
+function smile(cx, cy){
+  return '<path d="M'+(cx-5)+' '+cy+' q5 5 10 0" stroke="#2A2A2A" stroke-width="1.6" fill="none" stroke-linecap="round"/>';
+}
+
+const ART = {
+  brachio: function(c){
+    const d = shade(c,-24), l = shade(c,28);
+    return '<path d="M28 92 Q8 90 4 72 Q16 82 30 80 Z" fill="'+d+'"/>' +
+      '<ellipse cx="56" cy="84" rx="30" ry="19" fill="'+c+'"/>' +
+      '<ellipse cx="56" cy="90" rx="18" ry="9" fill="'+l+'"/>' +
+      '<path d="M68 78 Q72 48 84 42 L96 47 Q82 56 82 80 Z" fill="'+c+'"/>' +
+      '<ellipse cx="88" cy="38" rx="15" ry="12" fill="'+c+'"/>' +
+      '<ellipse cx="94" cy="44" rx="8" ry="4" fill="'+l+'" opacity=".7"/>' +
+      '<rect x="44" y="96" width="12" height="15" rx="5" fill="'+d+'"/>' +
+      '<rect x="62" y="96" width="12" height="15" rx="5" fill="'+d+'"/>' +
+      eye(94, 34, 4) + blush(82, 44) + smile(96, 45) +
+      '<circle cx="40" cy="78" r="4.5" fill="'+l+'"/><circle cx="52" cy="74" r="3.4" fill="'+l+'"/><circle cx="66" cy="80" r="3" fill="'+l+'"/>';
+  },
+  trex: function(c){
+    const d = shade(c,-24), l = shade(c,28);
+    return '<path d="M34 90 Q6 88 10 62 Q20 78 36 76 Z" fill="'+d+'"/>' +
+      '<ellipse cx="52" cy="82" rx="27" ry="20" fill="'+c+'"/>' +
+      '<ellipse cx="56" cy="89" rx="16" ry="9" fill="'+l+'"/>' +
+      '<rect x="38" y="94" width="14" height="17" rx="6" fill="'+d+'"/>' +
+      '<rect x="58" y="94" width="14" height="17" rx="6" fill="'+d+'"/>' +
+      '<path d="M60 76 Q62 52 78 48 Q96 44 100 60 Q100 72 84 76 Z" fill="'+c+'"/>' +
+      '<path d="M86 60 q12 3 13 10 q-10 3 -15 -3 z" fill="'+l+'" opacity=".8"/>' +
+      '<path d="M74 58 l3 -9 l4 9 z" fill="'+shade(c,10)+'"/>' +
+      eye(84, 58, 5) + blush(72, 66) + smile(92, 70) +
+      '<path d="M70 72 q6 4 11 2" stroke="#2A2A2A" stroke-width="1.4" fill="none" stroke-linecap="round"/>';
+  },
+  trica: function(c){
+    const d = shade(c,-24), l = shade(c,30);
+    return '<path d="M30 92 Q10 90 12 70 Q22 82 34 80 Z" fill="'+d+'"/>' +
+      '<ellipse cx="52" cy="84" rx="28" ry="19" fill="'+c+'"/>' +
+      '<rect x="38" y="96" width="13" height="16" rx="5" fill="'+d+'"/>' +
+      '<rect x="58" y="96" width="13" height="16" rx="5" fill="'+d+'"/>' +
+      '<path d="M62 76 Q60 50 78 44 Q98 40 100 60 Q96 74 80 78 Z" fill="'+c+'"/>' +
+      '<path d="M78 44 Q92 34 106 44 Q96 54 78 52 Z" fill="'+shade(c,16)+'"/>' +
+      '<path d="M82 46 l6 -12 l4 12 z" fill="#FFF3D2"/>' +
+      '<path d="M96 42 l8 -9 l2 11 z" fill="#FFF3D2"/>' +
+      eye(86, 58, 4.6) + blush(74, 68) + smile(90, 70) +
+      '<circle cx="46" cy="80" r="4" fill="'+l+'"/><circle cx="58" cy="86" r="3" fill="'+l+'"/>';
+  },
+  stego: function(c){
+    const d = shade(c,-24), l = shade(c,28);
+    let plates = '';
+    for(let i = 0; i < 4; i++){
+      const x = 30 + i * 14;
+      plates += '<path d="M'+x+' 70 l6 -13 l6 13 z" fill="'+shade(c,34)+'"/>';
+    }
+    return plates +
+      '<path d="M28 92 Q8 92 6 74 Q18 84 30 82 Z" fill="'+d+'"/>' +
+      '<ellipse cx="54" cy="84" rx="30" ry="19" fill="'+c+'"/>' +
+      '<rect x="40" y="96" width="13" height="16" rx="5" fill="'+d+'"/>' +
+      '<rect x="60" y="96" width="13" height="16" rx="5" fill="'+d+'"/>' +
+      '<ellipse cx="86" cy="78" rx="16" ry="12" fill="'+c+'"/>' +
+      eye(90, 74, 4) + blush(78, 86) + smile(94, 86);
+  },
+  ptera: function(c){
+    const d = shade(c,-24), l = shade(c,30);
+    return '<path d="M56 66 Q22 44 8 62 Q26 66 34 78 Q46 74 56 80 Z" fill="'+l+'"/>' +
+      '<path d="M60 66 Q94 44 108 62 Q90 66 82 78 Q70 74 60 80 Z" fill="'+l+'"/>' +
+      '<ellipse cx="58" cy="78" rx="18" ry="15" fill="'+c+'"/>' +
+      '<ellipse cx="58" cy="64" rx="13" ry="11" fill="'+c+'"/>' +
+      '<path d="M70 64 l16 5 l-16 6 z" fill="#FFC93C"/>' +
+      '<path d="M52 56 l-3 -12 l7 9 z" fill="'+d+'"/>' +
+      eye(62, 61, 3.8) + smile(64, 70) +
+      '<path d="M48 92 l-6 10 M68 92 l6 10" stroke="'+d+'" stroke-width="3" stroke-linecap="round"/>';
+  },
+  ankylo: function(c){
+    const d = shade(c,-24), l = shade(c,26);
+    let spikes = '';
+    for(let i = 0; i < 3; i++){ spikes += '<circle cx="'+(38 + i*16)+'" cy="'+(72 - (i%2)*3)+'" r="3.2" fill="'+shade(c,-40)+'"/>'; }
+    return spikes +
+      '<path d="M30 86 Q12 86 8 70" stroke="'+d+'" stroke-width="8" fill="none" stroke-linecap="round"/>' +
+      '<circle cx="8" cy="68" r="9" fill="'+shade(c,-34)+'"/>' +
+      '<ellipse cx="54" cy="84" rx="30" ry="19" fill="'+c+'"/>' +
+      '<rect x="40" y="96" width="13" height="16" rx="5" fill="'+d+'"/>' +
+      '<rect x="60" y="96" width="13" height="16" rx="5" fill="'+d+'"/>' +
+      '<ellipse cx="88" cy="80" rx="16" ry="12" fill="'+c+'"/>' +
+      eye(92, 76, 4) + blush(80, 88) + smile(96, 88);
+  },
+  raptor: function(c){
+    const d = shade(c,-24), l = shade(c,28);
+    return '<path d="M34 92 Q16 88 18 70 Q28 82 38 80 Z" fill="'+d+'"/>' +
+      '<ellipse cx="54" cy="82" rx="24" ry="18" fill="'+c+'"/>' +
+      '<rect x="44" y="94" width="11" height="16" rx="4" fill="'+d+'"/>' +
+      '<rect x="60" y="94" width="11" height="16" rx="4" fill="'+d+'"/>' +
+      '<path d="M64 72 Q66 50 78 46 Q94 42 96 58 Q94 72 78 74 Z" fill="'+c+'"/>' +
+      '<path d="M76 46 l-4 -14 l9 10 l4 -12 l2 16 z" fill="'+shade(c,34)+'"/>' +
+      eye(84, 58, 4.4) + smile(90, 68) + blush(74, 68) +
+      '<path d="M40 74 q10 -6 18 0" stroke="'+l+'" stroke-width="2.4" fill="none" stroke-linecap="round"/>';
+  },
+  dimo: function(c){
+    const d = shade(c,-24), l = shade(c,30);
+    return '<path d="M64 78 Q72 40 56 30 Q40 42 46 78 Z" fill="'+shade(c,26)+'"/>' +
+      '<path d="M64 78 Q72 44 58 34" stroke="'+shade(c,-16)+'" stroke-width="1.4" fill="none"/>' +
+      '<path d="M30 92 Q10 92 8 74 Q18 84 32 82 Z" fill="'+d+'"/>' +
+      '<ellipse cx="52" cy="84" rx="28" ry="18" fill="'+c+'"/>' +
+      '<rect x="38" y="96" width="13" height="15" rx="5" fill="'+d+'"/>' +
+      '<rect x="58" y="96" width="13" height="15" rx="5" fill="'+d+'"/>' +
+      '<ellipse cx="84" cy="78" rx="16" ry="12" fill="'+c+'"/>' +
+      eye(88, 74, 4) + blush(76, 86) + smile(92, 86);
+  },
+  fox: function(c){
+    const d = shade(c,-24), w = '#FFF6EA';
+    return '<path d="M34 92 Q14 92 12 74 Q24 84 36 82 Z" fill="'+d+'"/>' +
+      '<ellipse cx="58" cy="84" rx="26" ry="18" fill="'+c+'"/>' +
+      '<path d="M74 70 Q70 44 84 34 Q100 30 100 50 Q100 72 84 78 Z" fill="'+c+'"/>' +
+      '<path d="M78 36 l-2 -14 l12 8 z" fill="'+d+'"/><path d="M96 34 l10 -10 l-1 14 z" fill="'+d+'"/>' +
+      '<ellipse cx="88" cy="62" rx="10" ry="8" fill="'+w+'"/>' +
+      '<circle cx="89" cy="58" r="3" fill="#2A2A2A"/>' +
+      eye(80, 52, 3.2) + eye(96, 52, 3.2) + blush(80, 66) +
+      '<ellipse cx="60" cy="88" rx="14" ry="8" fill="'+w+'"/>';
+  },
+  panda: function(c){
+    const d = shade(c,-30);
+    return '<ellipse cx="58" cy="86" rx="30" ry="20" fill="'+c+'"/>' +
+      '<rect x="42" y="98" width="13" height="14" rx="6" fill="'+d+'"/>' +
+      '<rect x="62" y="98" width="13" height="14" rx="6" fill="'+d+'"/>' +
+      '<circle cx="86" cy="66" r="21" fill="'+c+'"/>' +
+      '<circle cx="72" cy="48" r="8" fill="'+d+'"/><circle cx="100" cy="48" r="8" fill="'+d+'"/>' +
+      '<ellipse cx="79" cy="64" rx="6.5" ry="7.5" fill="'+d+'" transform="rotate(-16 79 64)"/>' +
+      '<ellipse cx="94" cy="64" rx="6.5" ry="7.5" fill="'+d+'" transform="rotate(16 94 64)"/>' +
+      '<circle cx="80" cy="64" r="2.2" fill="#fff"/><circle cx="95" cy="64" r="2.2" fill="#fff"/>' +
+      '<ellipse cx="87" cy="76" rx="3.4" ry="2.6" fill="#2A2A2A"/>' +
+      '<path d="M83 80 q4 4 8 0" stroke="#2A2A2A" stroke-width="1.4" fill="none" stroke-linecap="round"/>';
+  },
+  owl: function(c){
+    const d = shade(c,-24), w = '#FFFDF2';
+    return '<ellipse cx="58" cy="72" rx="30" ry="34" fill="'+c+'"/>' +
+      '<path d="M34 46 l-8 -18 l18 8 z" fill="'+d+'"/><path d="M82 46 l8 -18 l-18 8 z" fill="'+d+'"/>' +
+      '<ellipse cx="58" cy="84" rx="20" ry="20" fill="'+w+'"/>' +
+      '<circle cx="46" cy="62" r="12" fill="'+w+'"/><circle cx="70" cy="62" r="12" fill="'+w+'"/>' +
+      '<circle cx="46" cy="62" r="5.4" fill="#2A2A2A"/><circle cx="70" cy="62" r="5.4" fill="#2A2A2A"/>' +
+      '<circle cx="44" cy="60" r="1.8" fill="#fff"/><circle cx="68" cy="60" r="1.8" fill="#fff"/>' +
+      '<path d="M58 68 l-4 6 l8 0 z" fill="#FFB703"/>' +
+      '<path d="M50 98 l0 7 M68 98 l0 7" stroke="#FFB703" stroke-width="3" stroke-linecap="round"/>';
+  },
+  turtle: function(c){
+    const d = shade(c,-26), l = shade(c,26);
+    return '<ellipse cx="58" cy="84" rx="30" ry="21" fill="'+d+'"/>' +
+      '<path d="M32 84 Q58 46 84 84 Z" fill="'+c+'"/>' +
+      '<path d="M46 74 l7 -12 l9 12 z M62 74 l7 -12 l7 12 z" fill="'+l+'" opacity=".55"/>' +
+      '<circle cx="94" cy="76" r="12" fill="'+c+'"/>' +
+      eye(97, 73, 3.6) + blush(88, 82) + smile(100, 82) +
+      '<rect x="34" y="96" width="12" height="12" rx="5" fill="'+d+'"/>' +
+      '<rect x="66" y="96" width="12" height="12" rx="5" fill="'+d+'"/>';
+  }
+};
+function creatureArt(kind, color){
+  const fn = ART[kind] || ART.brachio;
+  return '<svg viewBox="0 0 120 120" role="img" aria-hidden="true">' + fn(color) + '</svg>';
+}
+
+/* ---------------- 그림 : 시계 ---------------- */
+function clockSvg(h, m, opts){
+  const o = opts || {};
+  const size = o.size || 132;
+  const cx = 60, cy = 60, r = 52;
+  let ticks = '';
+  for(let i = 0; i < 60; i++){
+    const a = (i * 6 - 90) * Math.PI / 180;
+    const big = i % 5 === 0;
+    const r2 = big ? r - 8 : r - 3.2;
+    const x1 = cx + Math.cos(a) * r, y1 = cy + Math.sin(a) * r;
+    const x2 = cx + Math.cos(a) * r2, y2 = cy + Math.sin(a) * r2;
+    ticks += '<line x1="'+x1.toFixed(1)+'" y1="'+y1.toFixed(1)+'" x2="'+x2.toFixed(1)+'" y2="'+y2.toFixed(1)+'" stroke="'+(big ? '#22332C' : '#94A39A')+'" stroke-width="'+(big ? 1.7 : 0.9)+'" stroke-linecap="round"/>';
+  }
+  let nums = '';
+  for(let i = 1; i <= 12; i++){
+    const a = (i * 30 - 90) * Math.PI / 180;
+    const x = cx + Math.cos(a) * (r - 16.5), y = cy + Math.sin(a) * (r - 16.5);
+    nums += '<text x="'+x.toFixed(1)+'" y="'+(y + 3.2).toFixed(1)+'" text-anchor="middle" font-size="9.4" font-weight="700" fill="#22332C" font-family="Jua, sans-serif">'+i+'</text>';
+  }
+  const ma = (m * 6 - 90) * Math.PI / 180;
+  const ha = ((h % 12) * 30 + m * 0.5 - 90) * Math.PI / 180;
+  function hand(ang, len, w, col){
+    return '<line x1="'+cx+'" y1="'+cy+'" x2="'+(cx + Math.cos(ang) * len).toFixed(1)+'" y2="'+(cy + Math.sin(ang) * len).toFixed(1)+'" stroke="'+col+'" stroke-width="'+w+'" stroke-linecap="round"/>';
+  }
+  const face = '<circle cx="60" cy="60" r="55" fill="#FFFDF5" stroke="#22332C" stroke-width="2.4"/>' +
+    ticks + nums + hand(ha, 25, 5.4, '#22332C') + hand(ma, 40, 3.2, '#FF6B57') +
+    '<circle cx="60" cy="60" r="4" fill="#22332C"/><circle cx="60" cy="60" r="1.7" fill="#FFFDF5"/>';
+  const pic = o.mirror ? '<g transform="translate(120,0) scale(-1,1)">' + face + '</g>' : face;
+  return '<svg viewBox="0 0 120 120" width="'+size+'" height="'+size+'" role="img" aria-label="'+esc(o.label || '시계')+'">' + pic + '</svg>';
+}
+function clockBox(h, m, caption, opts){
+  return '<figure class="clock-box">' + clockSvg(h, m, opts) +
+    (caption ? '<figcaption>' + esc(caption) + '</figcaption>' : '') + '</figure>';
+}
+function timeText(h, m){
+  return h + '시' + (m ? ' ' + m + '분' : '');
+}
+function addMinutes(h, m, add){
+  let total = ((h % 12) * 60 + m + add + 1440) % 720;
+  if(total === 0) total = 720;
+  const hh = Math.floor(total / 60); const mm = total % 60;
+  return { h: hh === 0 ? 12 : hh, m: mm };
+}
+
+/* ---------------- 그림 : 돈 ---------------- */
+function moneyChips(counts){
+  let h = '<div class="money-visual">';
+  let i;
+  for(i = 0; i < (counts.b1000 || 0); i++) h += '<div class="bill b1000">1,000<small>원</small></div>';
+  for(i = 0; i < (counts.c100 || 0); i++) h += '<div class="bill coin coin100">100</div>';
+  for(i = 0; i < (counts.c10 || 0); i++) h += '<div class="bill coin coin10">10</div>';
+  for(i = 0; i < (counts.c1 || 0); i++) h += '<div class="bill coin coin1">1</div>';
+  return h + '</div>';
+}
+
+/* ---------------- 그림 : 표 / 그래프 ---------------- */
+function tableHtml(head, rows, opts){
+  const o = opts || {};
+  let h = '<table class="mini-table"><thead><tr>';
+  head.forEach(function(c){ h += '<th>' + esc(c) + '</th>'; });
+  h += '</tr></thead><tbody>';
+  rows.forEach(function(r){
+    h += '<tr>';
+    r.forEach(function(c){
+      const isQ = String(c) === '?';
+      h += '<td' + (isQ ? ' class="qmark"' : '') + '>' + (isQ ? '?' : esc(c)) + '</td>';
+    });
+    h += '</tr>';
+  });
+  return h + '</tbody></table>';
+}
+function graphStatic(labels, counts, maxCount){
+  const max = maxCount || Math.max.apply(null, counts.concat([1]));
+  let h = '<div class="graph-stage"><div class="gf-row">';
+  for(let c = 0; c < labels.length; c++){
+    const hidden = counts[c] < 0;
+    h += '<div class="gf-col"><div class="gf-cells">';
+    for(let r = 0; r < max; r++){
+      h += '<div class="gf-cell' + (!hidden && r < counts[c] ? ' on' : '') + '">' + (!hidden && r < counts[c] ? '×' : '') + '</div>';
+    }
+    h += '</div><div class="gf-label">' + esc(labels[c]) + '</div><div class="gf-count">' + (hidden ? '?' : counts[c] + '명') + '</div></div>';
+  }
+  return h + '</div></div>';
+}
+
+/* ---------------- 그림 : 자 ---------------- */
+function rulerSvg(startCm, endCm, opts){
+  const o = opts || {};
+  const maxCm = o.maxCm || 15;
+  const left = 12, pxPerCm = 19;
+  const width = left * 2 + maxCm * pxPerCm;
+  let ticks = '', nums = '';
+  for(let i = 0; i <= maxCm * 10; i++){
+    const x = left + (i / 10) * pxPerCm;
+    const big = i % 10 === 0, mid = i % 5 === 0;
+    const len = big ? 13 : (mid ? 8 : 4.5);
+    ticks += '<line x1="'+x.toFixed(1)+'" y1="52" x2="'+x.toFixed(1)+'" y2="'+(52 + len).toFixed(1)+'" stroke="#22332C" stroke-width="'+(big ? 1.5 : 0.8)+'"/>';
+    if(big) nums += '<text x="'+x.toFixed(1)+'" y="80" text-anchor="middle" font-size="9" font-weight="700" fill="#22332C" font-family="Jua, sans-serif">'+(i / 10)+'</text>';
+  }
+  const x1 = left + startCm * pxPerCm, x2 = left + endCm * pxPerCm;
+  const pencil = '<rect x="'+x1.toFixed(1)+'" y="16" width="'+(x2 - x1).toFixed(1)+'" height="14" rx="4" fill="#FFC93C" stroke="#22332C" stroke-width="1.4"/>' +
+    '<path d="M'+x2.toFixed(1)+' 16 l10 7 l-10 7 z" fill="#F1C9A5" stroke="#22332C" stroke-width="1.4"/>' +
+    '<rect x="'+(x1-1).toFixed(1)+'" y="10" width="10" height="6" rx="2" fill="#FF6B57"/>' +
+    '<line x1="'+x1.toFixed(1)+'" y1="30" x2="'+x1.toFixed(1)+'" y2="46" stroke="#FF6B57" stroke-width="2" stroke-dasharray="3 2"/>' +
+    '<line x1="'+x2.toFixed(1)+'" y1="30" x2="'+x2.toFixed(1)+'" y2="46" stroke="#FF6B57" stroke-width="2" stroke-dasharray="3 2"/>';
+  const band = '<rect x="'+x1.toFixed(1)+'" y="34" width="'+(x2 - x1).toFixed(1)+'" height="12" fill="#FFC93C" opacity=".22"/>';
+  const body = '<rect x="6" y="46" width="'+(width - 12)+'" height="42" rx="6" fill="#F7E3B6" stroke="#22332C" stroke-width="1.6"/>' +
+    ticks + nums;
+  return '<svg viewBox="0 0 '+width+' 92" width="100%" style="max-width:'+width+'px" role="img" aria-label="자로 잰 길이">' + band + pencil + body + '</svg>';
+}
+
+/* ---------------- 그림 : 도형·무늬 ---------------- */
+function shapeSvg(kind, color, size){
+  const s = size || 34;
+  const common = 'width="'+s+'" height="'+s+'" viewBox="0 0 40 40"';
+  if(kind === 'circle') return '<svg '+common+'><circle cx="20" cy="20" r="16" fill="'+color+'"/></svg>';
+  if(kind === 'square') return '<svg '+common+'><rect x="5" y="5" width="30" height="30" rx="4" fill="'+color+'"/></svg>';
+  if(kind === 'triangle') return '<svg '+common+'><path d="M20 4 L37 35 H3 Z" fill="'+color+'"/></svg>';
+  if(kind === 'diamond') return '<svg '+common+'><path d="M20 3 L36 20 L20 37 L4 20 Z" fill="'+color+'"/></svg>';
+  if(kind === 'star') return '<svg '+common+'><path d="M20 3 l5 11 12 2 -9 9 2 12 -10 -6 -10 6 2 -12 -9 -9 12 -2 z" fill="'+color+'"/></svg>';
+  if(kind === 'heart') return '<svg '+common+'><path d="M20 35 C6 24 4 14 11 10 C16 7 20 12 20 15 C20 12 24 7 29 10 C36 14 34 24 20 35 Z" fill="'+color+'"/></svg>';
+  if(kind === 'hex') return '<svg '+common+'><path d="M12 5 h16 l8 15 l-8 15 h-16 l-8 -15 z" fill="'+color+'"/></svg>';
+  return '<svg '+common+'><circle cx="20" cy="20" r="16" fill="'+color+'"/></svg>';
+}
+function shapeRow(kinds, colors, size){
+  let h = '<div style="display:flex;gap:6px;justify-content:center;flex-wrap:wrap;align-items:center">';
+  for(let i = 0; i < kinds.length; i++) h += shapeSvg(kinds[i], colors[i % colors.length], size || 34);
+  return h + '</div>';
+}
+
+/* ---------------- 수 읽기 ---------------- */
+const KOR_D = ['', '일', '이', '삼', '사', '오', '육', '칠', '팔', '구'];
+function readK(n){
+  const th = Math.floor(n / 1000), hu = Math.floor((n % 1000) / 100), te = Math.floor((n % 100) / 10), on = n % 10;
+  let s = '';
+  if(th) s += (th === 1 ? '' : KOR_D[th]) + '천';
+  if(hu) s += (hu === 1 ? '' : KOR_D[hu]) + '백';
+  if(te) s += (te === 1 ? '' : KOR_D[te]) + '십';
+  if(on) s += KOR_D[on];
+  return s || '영';
+}
+function readWon(n){ return readK(n) + '원'; }
+const WEEKDAYS = ['일요일', '월요일', '화요일', '수요일', '목요일', '금요일', '토요일'];
+
+/* ---------------- 보기 만들기 ---------------- */
+function choiceQ(opts){
+  const q = {
+    id: opts.id, unit: opts.unit, type: 'choice', tag: opts.tag,
+    text: opts.text, visual: opts.visual || '',
+    choices: opts.choices, answer: opts.answer,
+    hint1: opts.hint1 || '', hint2: opts.hint2 || 'fifty',
+    solution: opts.solution || [], speak: opts.speak || ''
+  };
+  q.speak = q.speak || (plain(q.text) + ' ' + q.choices.map(function(c, i){ return (i + 1) + '번 ' + c.t; }).join(', '));
+  return q;
+}
+function mkChoices(correct, wrongs){
+  const list = [{ t: String(correct), ok: true }];
+  const seen = {}; seen[String(correct)] = 1;
+  for(let i = 0; i < wrongs.length && list.length < 4; i++){
+    const s = String(wrongs[i]);
+    if(!seen[s] && s !== '' && s !== 'NaN' && s !== 'undefined'){ seen[s] = 1; list.push({ t: s, ok: false }); }
+  }
+  return shuffle(list);
+}
+function numChoices(correct, offsets){
+  const wrongs = [];
+  for(let i = 0; i < offsets.length; i++){
+    const v = correct + offsets[i];
+    if(v >= 0) wrongs.push(fmt(v));
+  }
+  return mkChoices(fmt(correct), wrongs);
+}
+/* =========================================================
+   움직이는 힌트 (SOS 돌파구)
+   ========================================================= */
+
+/* 시계 : 5분 묶음 호 + 1분 눈금 카운트 애니메이션 */
+function hintClock(h, m, opts){
+  const o = opts || {};
+  const cx = 60, cy = 60, R = 42;
+  let arcs = '';
+  const g = Math.floor(m / 5);
+  for(let i = 0; i < 12; i++){
+    const a1 = (i * 30 - 90) * Math.PI / 180;
+    const a2 = ((i + 1) * 30 - 90) * Math.PI / 180;
+    const x1 = cx + Math.cos(a1) * R, y1 = cy + Math.sin(a1) * R;
+    const x2 = cx + Math.cos(a2) * R, y2 = cy + Math.sin(a2) * R;
+    const hot = (i === g % 12);
+    arcs += '<path d="M' + x1.toFixed(1) + ' ' + y1.toFixed(1) + ' A' + R + ' ' + R + ' 0 0 1 ' + x2.toFixed(1) + ' ' + y2.toFixed(1) + '" fill="none" stroke="' + (hot ? '#FF6B57' : '#D6EEF8') + '" stroke-width="' + (hot ? 8 : 6) + '" stroke-linecap="round" opacity="' + (hot ? .95 : .8) + '"/>';
+  }
+  let nums = '', labels = '';
+  for(let i = 1; i <= 12; i++){
+    const a = (i * 30 - 90) * Math.PI / 180;
+    nums += '<text x="' + (cx + Math.cos(a) * 29).toFixed(1) + '" y="' + (cy + Math.sin(a) * 29 + 3).toFixed(1) + '" text-anchor="middle" font-size="9" font-weight="700" fill="#22332C" font-family="Jua, sans-serif">' + i + '</text>';
+    labels += '<text x="' + (cx + Math.cos(a) * 52).toFixed(1) + '" y="' + (cy + Math.sin(a) * 52 + 2.5).toFixed(1) + '" text-anchor="middle" font-size="6.4" font-weight="800" fill="#FF6B57" font-family="sans-serif">' + (i * 5) + '</text>';
+  }
+  let ticks = '';
+  const endM = m === 0 ? 60 : m;
+  for(let i = 1; i <= endM; i++){
+    const a = (i * 6 - 90) * Math.PI / 180;
+    const x1 = cx + Math.cos(a) * (R - 1), y1 = cy + Math.sin(a) * (R - 1);
+    const x2 = cx + Math.cos(a) * (R - 7), y2 = cy + Math.sin(a) * (R - 7);
+    ticks += '<line class="tick" x1="' + x1.toFixed(1) + '" y1="' + y1.toFixed(1) + '" x2="' + x2.toFixed(1) + '" y2="' + y2.toFixed(1) + '" stroke="#22332C" stroke-width="1.6" stroke-linecap="round" style="animation-delay:' + (i * 0.035).toFixed(2) + 's"/>';
+  }
+  const ma = (m * 6 - 90) * Math.PI / 180;
+  const ha = ((h % 12) * 30 + m * 0.5 - 90) * Math.PI / 180;
+  const hands = '<line x1="60" y1="60" x2="' + (60 + Math.cos(ha) * 19).toFixed(1) + '" y2="' + (60 + Math.sin(ha) * 19).toFixed(1) + '" stroke="#22332C" stroke-width="4.6" stroke-linecap="round"/>' +
+    '<line x1="60" y1="60" x2="' + (60 + Math.cos(ma) * 33).toFixed(1) + '" y2="' + (60 + Math.sin(ma) * 33).toFixed(1) + '" stroke="#FF6B57" stroke-width="2.8" stroke-linecap="round"/>' +
+    '<circle cx="60" cy="60" r="3.4" fill="#22332C"/>';
+  const rest = m % 5;
+  const cap = '긴바늘은 숫자 <b>' + (Math.floor(m / 5) === 0 ? 12 : Math.floor(m / 5)) + '</b> 근처! 5분씩 ' + g + '묶음 = <b>' + (g * 5) + '분</b>' + (rest ? ', 거기서 <b>' + rest + '칸</b> 더 → <b>' + m + '분</b>' : '');
+  return '<div class="hint-anim">' +
+    '<svg viewBox="0 0 120 120" width="150" height="150" class="tick-anim" role="img" aria-label="시계 눈금 힌트">' +
+    '<circle cx="60" cy="60" r="55" fill="#FFFDF5" stroke="#22332C" stroke-width="2"/><g transform="translate(120,0) scale(-1,1)">' + arcs + '</g>' +
+    nums + labels + ticks + hands + '</svg>' +
+    '<div class="cap">' + cap + '</div>' +
+    (o.extra ? '<div class="cap">' + o.extra + '</div>' : '') +
+    '</div>';
+}
+
+/* 거울 시계 : 좌우 반전이 풀리며 진짜 시계로 */
+function hintMirror(h, m){
+  return '<div class="hint-anim mirror-stage">' +
+    '<div class="mirror-flip-card" id="mirrorCard">' + clockSvg(h, m, { mirror: true, size: 132, label: '거울에 비친 시계' }) + '</div>' +
+    '<div class="cap" id="mirrorNote">거울 속에서는 시계가 <b>좌우로 뒤집혀</b> 보여요. 잠깐만…</div>' +
+    '<div class="cap" id="mirrorNote2" style="color:#FF6B57;font-weight:800">거울을 치우면 이렇게 보여요! 👉</div>' +
+    '</div>';
+}
+
+/* 자 : 1cm씩 콩콩 뛰며 세기 */
+function hintRuler(startCm, endCm){
+  const n = endCm - startCm;
+  let chips = '';
+  for(let i = 1; i <= n; i++) chips += '<i style="animation-delay:' + (0.22 * i).toFixed(2) + 's">' + i + '</i>';
+  return '<div class="hint-anim">' +
+    rulerSvg(startCm, endCm) +
+    '<div class="frog-run" style="--steps:' + Math.max(1, n) + '"><span class="lane"></span><span class="frog">🐸</span></div>' +
+    '<div class="cap">' + startCm + 'cm 에서 시작해도 괜찮아요! <b>' + endCm + '</b> − <b>' + startCm + '</b> = <b>' + n + 'cm</b></div>' +
+    '<div class="jump-chips">' + chips + '</div>' +
+    '</div>';
+}
+
+/* 수 카드 : 크기순 정렬 + 곱 순위 */
+function hintSortCards(cards, rule){
+  const desc = cards.slice().sort(function(a, b){ return b - a; });
+  const pairs = [];
+  for(let i = 0; i < cards.length; i++){
+    for(let j = i + 1; j < cards.length; j++){
+      pairs.push({ a: cards[i], b: cards[j], p: cards[i] * cards[j] });
+    }
+  }
+  pairs.sort(function(x, y){ return y.p - x.p; });
+  const seen = {}; const distinct = [];
+  pairs.forEach(function(p){ if(!seen[p.p]){ seen[p.p] = 1; distinct.push(p); } });
+  let target = distinct[0];
+  let list = distinct.slice(0, 3);
+  let labels = ['가장 큼', '둘째로 큼', '셋째로 큼'];
+  if(rule === 'smallest'){ target = distinct[distinct.length - 1]; list = distinct.slice(-3).reverse(); labels = ['가장 작음', '둘째로 작음', '셋째로 작음']; }
+  else if(rule === 'secondLargest'){ target = distinct[1]; list = distinct.slice(0, 3); labels = ['가장 큼', '둘째로 큼', '셋째로 큼']; }
+  else if(rule === 'secondSmallest'){ target = distinct[distinct.length - 2]; list = distinct.slice(-3).reverse(); labels = ['가장 작음', '둘째로 작음', '셋째로 작음']; }
+  let cardRow = '';
+  desc.forEach(function(v, i){
+    cardRow += '<div class="sort-card" style="animation-delay:' + (0.09 * i).toFixed(2) + 's">' + v + '<span class="rank">' + (i + 1) + '등</span></div>';
+  });
+  let lines = '';
+  list.forEach(function(p, i){
+    const win = (p.p === target.p && p.a === target.a);
+    lines += '<div class="pair-line' + (win ? ' win' : '') + '" style="animation-delay:' + (0.45 + i * 0.18).toFixed(2) + 's">' +
+      '<span class="ord">' + labels[i] + '</span><span>' + p.a + ' × ' + p.b + ' = <b>' + p.p + '</b></span>' +
+      (win ? '<span style="margin-left:auto">👉 이거!</span>' : '') + '</div>';
+  });
+  return '<div class="hint-anim sort-stage">' +
+    '<div class="cap">수를 <b>큰 순서</b>로 줄 세우면 이렇게 돼요</div>' +
+    '<div class="sort-row">' + cardRow + '</div>' +
+    '<div class="pair-list">' + lines + '</div>' +
+    '<div class="cap">곱을 만들어 보고, 크기 순서를 세어 보세요!</div>' +
+    '</div>';
+}
+
+/* 그래프 : 단서 한 줄씩 + 스티커가 차례로 */
+function hintGraph(labels, counts, maxCount, notes){
+  const max = maxCount || Math.max.apply(null, counts.concat([1]));
+  let cols = '';
+  let delay = 0.2;
+  for(let c = 0; c < labels.length; c++){
+    let cells = '';
+    for(let r = 0; r < max; r++){
+      const on = r < counts[c];
+      const d = on ? (delay += 0.12) : 0;
+      cells += '<div class="gf-cell' + (on ? ' on' : '') + '"' + (on ? ' style="animation-delay:' + d.toFixed(2) + 's"' : '') + '>' + (on ? '×' : '') + '</div>';
+    }
+    cols += '<div class="gf-col"><div class="gf-cells">' + cells + '</div><div class="gf-label">' + esc(labels[c]) + '</div><div class="gf-count">' + counts[c] + '명</div></div>';
+  }
+  let lines = '';
+  (notes || []).forEach(function(t, i){
+    lines += '<div class="' + (i === (notes.length - 1) ? 'hot' : '') + '" style="animation-delay:' + (0.1 + i * 0.35).toFixed(2) + 's">' + t + '</div>';
+  });
+  return '<div class="hint-anim">' + (lines ? '<div class="reveal-lines">' + lines + '</div>' : '') +
+    '<div class="graph-stage guide-graph"><div class="gf-row">' + cols + '</div></div>' +
+    '</div>';
+}
+
+/* 돈 : 필요한 지폐·동전을 하나씩 */
+function hintMoney(amount){
+  const thousands = Math.floor(amount / 1000);
+  const hundreds = Math.floor((amount % 1000) / 100);
+  const tens = Math.floor((amount % 100) / 10);
+  const ones = amount % 10;
+  const lines = [];
+  if(thousands) lines.push('1000원 × ' + thousands + '장 = ' + fmt(thousands * 1000) + '원');
+  if(hundreds) lines.push('100원 × ' + hundreds + '개 = ' + fmt(hundreds * 100) + '원');
+  if(tens) lines.push('10원 × ' + tens + '개 = ' + fmt(tens * 10) + '원');
+  if(ones) lines.push('1원 × ' + ones + '개 = ' + fmt(ones) + '원');
+  let out = '<div class="hint-anim">';
+  out += '<div class="reveal-lines">';
+  lines.forEach(function(l, i){ out += '<div style="animation-delay:' + (0.08 * i).toFixed(2) + 's">' + l + '</div>'; });
+  out += '</div>';
+  out += '<div class="cap">모두 모으면 <b class="big">' + fmt(amount) + '원</b>!</div>';
+  out += '<div class="money-visual">' + '<div class="bill b1000">1,000<small>원</small></div>'.repeat(Math.min(thousands, 4)) + (thousands > 4 ? '<div class="bill b1000">…</div>' : '') + '</div>';
+  return out + '</div>';
+}
+
+/* 몇 분 전/후 : 시계 두 개 + 색 호 */
+function hintMinuteMove(h, m, add){
+  const to = addMinutes(h, m, add);
+  const dir = add >= 0 ? '후' : '전';
+  const absMin = Math.abs(add);
+  return '<div class="hint-anim">' +
+    '<div class="clock-wrap">' + clockBox(h, m, '지금') +
+    '<div style="font-size:22px;align-self:center">' + (add >= 0 ? '➕' : '➖') + '</div>' +
+    clockBox(to.h, to.m, absMin + '분 ' + dir) + '</div>' +
+    '<div class="cap">' + absMin + '분은 5분씩 ' + Math.floor(absMin / 5) + '묶음' + (absMin % 5 ? ' + ' + (absMin % 5) + '분' : '') + '이에요.</div>' +
+    '</div>';
+}
+
+/* 수직선 : 5칸씩 건너뛰기 */
+function hintNumberLine(n, m){
+  const total = n * m;
+  const maxV = Math.ceil(total / 10) * 10;
+  const W = 320, H = 84, x0 = 16, x1 = W - 16;
+  function x(v){ return x0 + (v / maxV) * (x1 - x0); }
+  let ticks = '', labels = '';
+  for(let v = 0; v <= maxV; v += 5){
+    const xx = x(v);
+    ticks += '<line x1="' + xx.toFixed(1) + '" y1="44" x2="' + xx.toFixed(1) + '" y2="54" stroke="#22332C" stroke-width="1.2"/>';
+    labels += '<text x="' + xx.toFixed(1) + '" y="68" text-anchor="middle" font-size="8" fill="#5F6F66" font-family="sans-serif">' + v + '</text>';
+  }
+  let hops = '';
+  for(let i = 0; i < m; i++){
+    const a = x(i * n), b = x((i + 1) * n);
+    hops += '<path d="M' + a.toFixed(1) + ' 36 Q' + ((a + b) / 2).toFixed(1) + ' 14 ' + b.toFixed(1) + ' 36" fill="none" stroke="#FF6B57" stroke-width="2.2" stroke-linecap="round" style="animation-delay:' + (i * 0.25).toFixed(2) + 's;opacity:0;animation:fadeStep .3s forwards"/>';
+  }
+  return '<div class="hint-anim">' +
+    '<svg viewBox="0 0 ' + W + ' ' + H + '" width="100%" style="max-width:' + W + 'px" role="img" aria-label="수직선 힌트">' +
+    '<line x1="' + x0 + '" y1="40" x2="' + x1 + '" y2="40" stroke="#22332C" stroke-width="2"/>' +
+    ticks + labels + hops +
+    '<circle cx="' + x(total).toFixed(1) + '" cy="40" r="4" fill="#FF6B57"/>' +
+    '<text x="' + x(total).toFixed(1) + '" y="30" text-anchor="middle" font-size="11" font-weight="800" fill="#FF6B57" font-family="Jua, sans-serif">' + total + '</text>' +
+    '</svg>' +
+    '<div class="cap"><b>' + n + '</b>씩 <b>' + m + '</b>번 뛰면 <b>' + total + '</b>! (' + n + '×' + m + '=' + total + ')</div>' +
+    '</div>';
+}
+
+/* 이전/다음 시각 : 5분 단위 눈금 강조 */
+function hintFiveMinute(h, m){
+  const next = addMinutes(h, m, 60 - m);
+  return '<div class="hint-anim">' +
+    '<div class="clock-wrap">' + clockBox(h, m, '지금') + '<div style="font-size:20px;align-self:center">→</div>' + clockBox(next.h, 0, '한 시간 뒤') + '</div>' +
+    '<div class="cap">' + (60 - m) + '분 뒤에 긴바늘이 12로 가면 <b>' + next.h + '시</b>! 그래서 지금은 <b>' + next.h + '시 ' + (60 - m) + '분 전</b>이에요.</div>' +
+    '</div>';
+}
+/* =========================================================
+   단원 · 친구 도감 · 몸풀기 개념 놀이
+   ========================================================= */
+
+const UNITS = [
+  { id:1, name:'네 자리 수', place:'천의 숲', emoji:'💰', tone:'#DFA400', desc:'지폐·동전과 자릿값' },
+  { id:2, name:'곱셈구구', place:'구구 언덕', emoji:'🍊', tone:'#FF6B57', desc:'묶음으로 곱셈 마스터' },
+  { id:3, name:'길이 재기', place:'자자 마을', emoji:'📏', tone:'#4FA84F', desc:'m와 cm, 자로 재기' },
+  { id:4, name:'시각과 시간', place:'시계 바다', emoji:'⏰', tone:'#2E93C9', desc:'시계·거울·달력' },
+  { id:5, name:'표와 그래프', place:'그래프 동굴', emoji:'📊', tone:'#7A67F0', desc:'찢어진 표를 되살려라' },
+  { id:6, name:'규칙 찾기', place:'규칙 언덕', emoji:'🔮', tone:'#D94E92', desc:'무늬와 표의 비밀' }
+];
+function unitById(id){ for(let i = 0; i < UNITS.length; i++){ if(UNITS[i].id === id) return UNITS[i]; } return UNITS[0]; }
+
+const CREATURES = [
+  { kind:'brachio', name:'목기린', color:'#6BCB77', unit:1, fact:'1000원이 10장 모이면 1만 원!' },
+  { kind:'trica', name:'뿔뿔', color:'#FF9F68', unit:1, fact:'0은 맨 앞에 올 수 없어요' },
+  { kind:'trex', rare:true, name:'씩씩', color:'#FF6B57', unit:2, fact:'8×3=24, 3×8=24 — 순서를 바꿔도 같아요' },
+  { kind:'stego', name:'판판', color:'#8E7DFF', unit:2, fact:'9단은 십의 자리와 일의 자리를 더하면 9!' },
+  { kind:'ptera', rare:true, name:'하늘', color:'#3FAEE0', unit:3, fact:'1m = 100cm, 자의 0이 시작점' },
+  { kind:'turtle', name:'느림', color:'#5CBF5C', unit:3, fact:'40cm+70cm=110cm니까 1m 10cm' },
+  { kind:'dimo', name:'돛돛', color:'#F08FB5', unit:4, fact:'짧은바늘은 시, 긴바늘은 분' },
+  { kind:'raptor', name:'빠름', color:'#FFC93C', unit:4, fact:'하루는 24시간, 밤 12시에 시작해요' },
+  { kind:'ankylo', name:'망치', color:'#A1887F', unit:5, fact:'표의 합계는 모든 칸을 더한 값' },
+  { kind:'fox', name:'여우', color:'#FF8A5B', unit:5, fact:'그래프 한 칸은 1명을 뜻해요' },
+  { kind:'owl', rare:true, name:'부엉', color:'#B39DDB', unit:6, fact:'규칙은 "몇 개씩 커지는지"를 봐요' },
+  { kind:'panda', rare:true, name:'판다', color:'#CFCFCF', unit:6, fact:'무늬는 반복되는 덩어리를 찾으면 끝!' }
+];
+
+/* ---------------- 몸풀기 개념 놀이 ---------------- */
+const CONCEPTS = {
+  1: {
+    title:'돈을 눌러 1만 원 만들기',
+    lead:'1000원짜리 지폐를 눌러 10장을 모아 보세요.',
+    hintLine:'1000원이 10장이면 1만 원!',
+    render: function(root){
+      let total = 0;
+      root.innerHTML = '<div class="concept-readout" id="cmRead">0원</div>' +
+        '<div class="palette">' +
+        '<button class="bill b1000" data-add="1000">1,000<small>원</small></button>' +
+        '<button class="bill coin coin100" data-add="100">100</button>' +
+        '<button class="bill coin coin10" data-add="10">10</button>' +
+        '</div>' +
+        '<div class="picked" id="cmPicked"></div>' +
+        '<div class="money-actions"><button class="mini-btn" data-reset="1">처음부터</button></div>' +
+        '<p class="concept-note" id="cmNote">목표: 10,000원</p>';
+      const read = root.querySelector('#cmRead');
+      const note = root.querySelector('#cmNote');
+      const picked = root.querySelector('#cmPicked');
+      function paint(){
+        read.textContent = fmt(total) + '원';
+        const bills = Math.floor(total / 1000);
+        picked.innerHTML = '<span class="tag p1000">1000원 ' + bills + '장</span>' +
+          (total % 1000 >= 100 ? '<span class="tag coin">100원 ' + Math.floor((total % 1000) / 100) + '개</span>' : '') +
+          (total % 100 >= 10 ? '<span class="tag coin">10원 ' + Math.floor((total % 100) / 10) + '개</span>' : '');
+        if(total === 10000){ note.textContent = '딩동댕! 1000원 10장 = 1만 원이에요! 🎉'; sndCorrect(); }
+        else if(total > 10000){ note.textContent = '앗, 1만 원을 넘었어요. 처음부터 다시!'; }
+        else note.textContent = '목표까지 ' + fmt(10000 - total) + '원 남았어요';
+      }
+      root.onclick = function(e){
+        const add = e.target.closest('[data-add]');
+        const reset = e.target.closest('[data-reset]');
+        if(add){ total += Number(add.getAttribute('data-add')); sndTap(); paint(); }
+        if(reset){ total = 0; sndTap(); paint(); }
+      };
+      paint();
+    }
+  },
+  2: {
+    title:'귤 24개, 묶는 방법 바꾸기',
+    lead:'한 줄에 몇 개씩 놓는지 바꿔 보세요. 모두 24개예요.',
+    hintLine:'8×3, 4×6, 6×4 — 모두 24!',
+    render: function(root){
+      let per = 3;
+      root.innerHTML = '<div id="cmGrid" style="display:grid;gap:4px;justify-content:center"></div>' +
+        '<div class="concept-readout" id="cmRead">3개씩 8줄 = 3×8=24</div>' +
+        '<div class="money-actions">' +
+        '<button class="mini-btn on" data-per="3">3개씩</button>' +
+        '<button class="mini-btn" data-per="4">4개씩</button>' +
+        '<button class="mini-btn" data-per="6">6개씩</button>' +
+        '</div><p class="concept-note">귤은 하나도 늘지 않고 줄만 바뀌어요!</p>';
+      const grid = root.querySelector('#cmGrid');
+      const read = root.querySelector('#cmRead');
+      function paint(){
+        const rows = 24 / per;
+        let h = '';
+        for(let i = 0; i < 24; i++) h += '<span style="width:18px;height:18px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#FFC06A,#F08A00);display:inline-block"></span>';
+        grid.style.gridTemplateColumns = 'repeat(' + per + ', 18px)';
+        grid.innerHTML = h;
+        read.textContent = per + '개씩 ' + rows + '줄 = ' + per + '×' + rows + '=24';
+        $$('[data-per]', root).forEach(function(b){ b.classList.toggle('on', Number(b.getAttribute('data-per')) === per); });
+      }
+      root.onclick = function(e){
+        const b = e.target.closest('[data-per]');
+        if(!b) return;
+        per = Number(b.getAttribute('data-per'));
+        sndPop();
+        paint();
+      };
+      paint();
+    }
+  },
+  3: {
+    title:'자로 재기 (0이 아닌 곳에서 시작)',
+    lead:'연필의 시작과 끝 눈금을 골라 보세요. 빼기로 길이를 구해요.',
+    hintLine:'끝 − 시작 = 길이',
+    render: function(root){
+      let start = 2, end = 5;
+      root.innerHTML = '<div id="cmRuler"></div>' +
+        '<div class="concept-readout" id="cmRead">5 − 2 = 3cm</div>' +
+        '<div class="cap" style="font-size:12px;color:var(--ink-soft)">시작</div>' +
+        '<div class="money-actions" id="cmStart"></div>' +
+        '<div class="cap" style="font-size:12px;color:var(--ink-soft)">끝</div>' +
+        '<div class="money-actions" id="cmEnd"></div>';
+      const ruler = root.querySelector('#cmRuler');
+      const read = root.querySelector('#cmRead');
+      const startWrap = root.querySelector('#cmStart');
+      const endWrap = root.querySelector('#cmEnd');
+      let h1 = '', h2 = '';
+      for(let i = 0; i <= 12; i++){
+        h1 += '<button class="mini-btn' + (i === start ? ' on' : '') + '" data-start="' + i + '">' + i + '</button>';
+        h2 += '<button class="mini-btn' + (i === end ? ' on' : '') + '" data-end="' + i + '">' + i + '</button>';
+      }
+      startWrap.innerHTML = h1; endWrap.innerHTML = h2;
+      function paint(){
+        if(end <= start) end = start + 1;
+        ruler.innerHTML = rulerSvg(start, end);
+        read.textContent = end + ' − ' + start + ' = ' + (end - start) + 'cm';
+        $$('[data-start]', root).forEach(function(b){ b.classList.toggle('on', Number(b.getAttribute('data-start')) === start); });
+        $$('[data-end]', root).forEach(function(b){ b.classList.toggle('on', Number(b.getAttribute('data-end')) === end); });
+      }
+      root.onclick = function(e){
+        const s = e.target.closest('[data-start]');
+        const en = e.target.closest('[data-end]');
+        if(s){ start = Number(s.getAttribute('data-start')); if(end <= start) end = start + 3; sndTap(); paint(); }
+        if(en){ end = Number(en.getAttribute('data-end')); if(end <= start) start = Math.max(0, end - 3); sndTap(); paint(); }
+      };
+      paint();
+    }
+  },
+  4: {
+    title:'시계 바늘 돌려 보기',
+    lead:'시계를 눌러 긴바늘을 움직여 보세요. 짧은바늘은 저절로 따라와요.',
+    hintLine:'긴바늘 1칸 = 1분, 숫자 사이 1칸 = 5분',
+    render: function(root){
+      let h = 3, m = 0;
+      root.innerHTML = '<div id="cmClock" style="cursor:pointer"></div>' +
+        '<div class="concept-readout" id="cmRead">3시</div>' +
+        '<div class="money-actions"><button class="mini-btn" data-h="-1">1시간 전</button>' +
+        '<button class="mini-btn" data-m="5">5분 더</button>' +
+        '<button class="mini-btn" data-h="1">1시간 뒤</button></div>' +
+        '<p class="concept-note">5분씩 움직이면 12 → 1 → 2 순서로 가요.</p>';
+      const box = root.querySelector('#cmClock');
+      const read = root.querySelector('#cmRead');
+      function paint(){
+        box.innerHTML = clockSvg(h, m, { size: 158, label: timeText(h, m) });
+        read.textContent = timeText(h, m) + (m ? ' (' + (h % 12 + 1) + '시 ' + (60 - m) + '분 전)' : '');
+      }
+      box.addEventListener('click', function(e){
+        const r = box.getBoundingClientRect();
+        const cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+        const dx = e.clientX - cx, dy = e.clientY - cy;
+        if(Math.sqrt(dx * dx + dy * dy) < r.width * 0.12) return;
+        let deg = Math.atan2(dy, dx) * 180 / Math.PI + 90;
+        if(deg < 0) deg += 360;
+        const newM = Math.round(deg / 6) % 60;
+        if(newM < m && m > 45 && newM < 15) h = h % 12 + 1;
+        m = newM;
+        sndTap();
+        paint();
+      });
+      root.onclick = function(e){
+        const hm = e.target.closest('[data-h]');
+        const mm = e.target.closest('[data-m]');
+        if(hm){ h = ((h - 1 + Number(hm.getAttribute('data-h'))) % 12 + 12) % 12 + 1; sndTap(); paint(); }
+        if(mm){ m = (m + Number(mm.getAttribute('data-m'))) % 60; sndTap(); paint(); }
+      };
+      paint();
+    }
+  },
+  5: {
+    title:'표를 보고 그래프에 × 찍기',
+    lead:'표의 수만큼 네모를 눌러 ×를 찍어 보세요.',
+    hintLine:'한 칸 = 1명',
+    render: function(root){
+      const labels = ['축구', '야구', '농구'];
+      const counts = [5, 3, 4];
+      root.innerHTML = tableHtml(['운동', '학생 수'], [['축구', '5명'], ['야구', '3명'], ['농구', '4명']]) +
+        '<div class="graph-stage" id="cmGraph" style="margin-top:10px"></div>' +
+        '<div class="concept-readout" id="cmRead">0칸 채웠어요</div>';
+      const g = root.querySelector('#cmGraph');
+      const read = root.querySelector('#cmRead');
+      const filled = [0, 0, 0];
+      function paint(){
+        let h = '<div class="gf-row">';
+        for(let c = 0; c < labels.length; c++){
+          h += '<div class="gf-col"><div class="gf-cells">';
+          for(let r = 0; r < 6; r++){
+            h += '<div class="gf-cell' + (r < filled[c] ? ' on' : '') + '" data-c="' + c + '">' + (r < filled[c] ? '×' : '') + '</div>';
+          }
+          h += '</div><div class="gf-label">' + labels[c] + '</div></div>';
+        }
+        g.innerHTML = h + '</div>';
+        const sum = filled[0] + filled[1] + filled[2];
+        read.textContent = sum + '칸 채웠어요' + (sum === 12 ? ' · 표와 똑같아요! 🎉' : '');
+        if(sum === 12) sndPop();
+      }
+      g.addEventListener('click', function(e){
+        const cell = e.target.closest('.gf-cell');
+        if(!cell) return;
+        const c = Number(cell.getAttribute('data-c'));
+        if(filled[c] < 6){ filled[c]++; sndTap(); paint(); }
+      });
+      paint();
+    }
+  },
+  6: {
+    title:'무늬 다음 칸 맞히기',
+    lead:'반복되는 무늬를 찾아 다음에 올 모양을 눌러 보세요.',
+    hintLine:'같은 덩어리가 몇 번 반복되는지 세어 보세요',
+    render: function(root){
+      const patterns = [
+        { seq:['circle','triangle','circle','triangle','circle'], ans:'triangle', opts:['triangle','square','star'] },
+        { seq:['star','square','square','star','square'], ans:'square', opts:['circle','square','star'] },
+        { seq:['heart','circle','circle','heart','circle'], ans:'circle', opts:['heart','circle','diamond'] }
+      ];
+      const p = pick(patterns);
+      const colors = ['#FF6B57','#3FAEE0','#FFC93C','#8E7DFF'];
+      root.innerHTML = '<div style="display:flex;gap:6px;align-items:center;justify-content:center;flex-wrap:wrap">' +
+        p.seq.map(function(k, i){ return shapeSvg(k, colors[i % colors.length], 34); }).join('') +
+        '<span style="font-family:Jua;font-size:26px;color:#FF6B57">?</span></div>' +
+        '<div class="money-actions" id="cmOpts"></div>' +
+        '<div class="concept-readout" id="cmRead" style="font-size:16px">다음은 무엇일까요?</div>';
+      const opts = root.querySelector('#cmOpts');
+      const read = root.querySelector('#cmRead');
+      opts.innerHTML = p.opts.map(function(k, i){
+        return '<button class="mini-btn" data-opt="' + k + '">' + shapeSvg(k, colors[(i + 1) % colors.length], 28) + '</button>';
+      }).join('');
+      opts.onclick = function(e){
+        const b = e.target.closest('[data-opt]');
+        if(!b) return;
+        if(b.getAttribute('data-opt') === p.ans){
+          read.textContent = '정답! 같은 덩어리가 반복되고 있었어요 🎉';
+          sndCorrect();
+        }else{
+          read.textContent = '아깝다! 앞의 무늬를 다시 한 번 보세요 💡';
+          sndWrong();
+        }
+      };
+    }
+  }
+};
+/* =========================================================
+   1단원 · 네 자리 수
+   ========================================================= */
+const GENS = { 1:[], 2:[], 3:[], 4:[], 5:[], 6:[] };
+
+function sumStr(parts){
+  return parts.filter(function(v){ return v > 0; }).map(function(v){ return fmt(v); }).join(' + ');
+}
+
+function numberLineSvg(maxV, step, markerValue, hopCount){
+  const W = 320, H = 70, x0 = 16, x1 = W - 16;
+  function x(v){ return x0 + (v / maxV) * (x1 - x0); }
+  let ticks = '', labels = '';
+  for(let v = 0; v <= maxV; v += step){
+    ticks += '<line x1="' + x(v).toFixed(1) + '" y1="38" x2="' + x(v).toFixed(1) + '" y2="48" stroke="#22332C" stroke-width="1.2"/>';
+    labels += '<text x="' + x(v).toFixed(1) + '" y="62" text-anchor="middle" font-size="8.5" fill="#5F6F66" font-family="sans-serif">' + v + '</text>';
+  }
+  let marker = '';
+  if(markerValue !== undefined && markerValue !== null){
+    marker = '<circle cx="' + x(markerValue).toFixed(1) + '" cy="34" r="5" fill="#FF6B57"/>' +
+      '<line x1="' + x(markerValue).toFixed(1) + '" y1="34" x2="' + x(markerValue).toFixed(1) + '" y2="16" stroke="#FF6B57" stroke-width="2"/>' +
+      '<polygon points="' + (x(markerValue) - 6).toFixed(1) + ',16 ' + (x(markerValue) + 6).toFixed(1) + ',16 ' + x(markerValue).toFixed(1) + ',6" fill="#FF6B57"/>';
+  }
+  return '<svg viewBox="0 0 ' + W + ' ' + H + '" width="100%" style="max-width:' + W + 'px" role="img" aria-label="수직선">' +
+    '<line x1="' + x0 + '" y1="34" x2="' + x1 + '" y2="34" stroke="#22332C" stroke-width="2"/>' + ticks + labels + marker + '</svg>';
+}
+function arrayTableHtml(base, r0, qCell){
+  let h = '<table class="mini-table"><tbody>';
+  for(let r = 0; r < 4; r++){
+    h += '<tr>';
+    for(let c = 0; c < 4; c++){
+      const v = base + r * 1000 + c * 100;
+      const isQ = (qCell && qCell.r === r && qCell.c === c);
+      h += '<td' + (isQ ? ' class="qmark"' : '') + '>' + (isQ ? '★' : fmt(v)) + '</td>';
+    }
+    h += '</tr>';
+  }
+  return h + '</tbody></table>';
+}
+
+/* 1) 돈 만들기 (인터랙티브) */
+GENS[1].push(function(lv){
+  const pool = lv === 1 ? [1200, 2300, 3400] : lv === 2 ? [3400, 2700, 4302, 5003] : [6150, 5201, 7044, 3400];
+  const amount = pick(pool);
+  const th = Math.floor(amount / 1000), hu = Math.floor((amount % 1000) / 100), te = Math.floor((amount % 100) / 10), on = amount % 10;
+  const steps = [];
+  if(th) steps.push('1000원 지폐 ' + th + '장');
+  if(hu) steps.push('100원 동전 ' + hu + '개');
+  if(te) steps.push('10원 동전 ' + te + '개');
+  if(on) steps.push('1원 동전 ' + on + '개');
+  return {
+    id:'u1_money_build_' + amount, unit:1, type:'money', tag:'돈 만들기',
+    text:'지폐와 동전을 눌러서 [[' + fmt(amount) + '원]]을 정확히 만들어 보세요.',
+    build:{ target: amount },
+    answer: fmt(amount) + '원',
+    hint1: hintMoney(amount),
+    hint2: '1000원부터 ' + th + '장 채우고, 남은 ' + fmt(amount - th * 1000) + '원을 채워 보세요.',
+    solution: steps,
+    speak:'지폐와 동전을 눌러서 ' + fmt(amount) + '원을 만들어 보세요.'
+  };
+});
+
+/* 2) 지폐·동전 세기 */
+GENS[1].push(function(lv){
+  const b = R(1, 4), h100 = R(0, 4), t10 = R(0, 4), o1 = R(0, 5);
+  const total = b * 1000 + h100 * 100 + t10 * 10 + o1;
+  return choiceQ({
+    id:'u1_money_count_' + b + '_' + h100 + '_' + t10 + '_' + o1, unit:1, tag:'지폐·동전 세기',
+    text:'지폐와 동전을 모두 모으면 얼마일까요?',
+    visual: moneyChips({ b1000:b, c100:h100, c10:t10, c1:o1 }),
+    choices: numChoices(total, [100, 1000, -100, 10, -10, 1000 + 100]),
+    answer: fmt(total) + '원',
+    hint1: hintMoney(total),
+    hint2: '1000원 지폐 ' + b + '장이면 ' + fmt(b * 1000) + '원이에요.',
+    solution: ['1000원 × ' + b + '장 = ' + fmt(b * 1000) + '원', '100원 × ' + h100 + '개 = ' + fmt(h100 * 100) + '원', '10원 × ' + t10 + '개 + 1원 × ' + o1 + '개 = ' + (t10 * 10 + o1) + '원', '모두 ' + fmt(total) + '원']
+  });
+});
+
+/* 3) 자릿값 → 수 */
+GENS[1].push(function(lv){
+  const th = R(1, 9), hu = R(0, 9), te = R(0, 9), on = R(1, 9);
+  const n = th * 1000 + hu * 100 + te * 10 + on;
+  const pool = [n + 10, n - 10, n + 100, n - 100, th * 1000 + hu * 100 + te * 10, th * 100 + hu * 10 + te + on, th * 1000 + on * 100 + hu * 10 + te].map(fmt);
+  return choiceQ({
+    id:'u1_pv_' + n, unit:1, tag:'자릿값',
+    text:'1000이 [[' + th + ']]개, 100이 [[' + hu + ']]개, 10이 [[' + te + ']]개, 1이 [[' + on + ']]개인 수는?',
+    choices: mkChoices(fmt(n), pool),
+    answer: fmt(n),
+    hint1: '<table class="mini-table"><thead><tr><th>자리</th><th>개수</th><th>값</th></tr></thead><tbody>' +
+      '<tr><td>1000</td><td>' + th + '</td><td>' + fmt(th * 1000) + '</td></tr>' +
+      '<tr><td>100</td><td>' + hu + '</td><td>' + fmt(hu * 100) + '</td></tr>' +
+      '<tr><td>10</td><td>' + te + '</td><td>' + fmt(te * 10) + '</td></tr>' +
+      '<tr><td>1</td><td>' + on + '</td><td>' + on + '</td></tr></tbody></table>',
+    hint2: '1000이 ' + th + '개니까 ' + fmt(th * 1000) + '부터 시작해요.',
+    solution: [fmt(th * 1000) + ' + ' + fmt(hu * 100) + ' + ' + fmt(te * 10) + ' + ' + on, '= ' + fmt(n)]
+  });
+});
+
+/* 4) 자릿값의 합으로 나타내기 */
+GENS[1].push(function(lv){
+  const th = R(1, 9), hu = R(1, 9), te = R(0, 9), on = R(0, 9);
+  const n = th * 1000 + hu * 100 + te * 10 + on;
+  const good = sumStr([th * 1000, hu * 100, te * 10, on]);
+  const pool = [
+    sumStr([th * 1000, hu * 10, te, on]),
+    sumStr([th * 100, hu * 10, te, on]),
+    sumStr([th * 1000, hu * 100, te * 10]),
+    sumStr([th * 1000, hu * 100, on * 10, te]),
+    sumStr([th * 1000, hu * 100, te * 100, on]),
+    sumStr([th * 100, hu * 100, te * 10, on]),
+    sumStr([th * 1000, hu * 1000, te * 10, on])
+  ];
+  return choiceQ({
+    id:'u1_expand_' + n, unit:1, tag:'자릿값의 합',
+    text:'[[' + fmt(n) + ']]을 자릿값의 합으로 바르게 나타낸 것은?',
+    choices: mkChoices(good, pool),
+    answer: good,
+    hint1: '<div class="cap">' + fmt(n) + '은 <b>' + th + '천 ' + hu + '백' + (te ? ' ' + te + '십' : '') + (on ? ' ' + on : '') + '</b>이에요.</div>' +
+      '<table class="mini-table"><tbody><tr><td>1000</td><td>100</td><td>10</td><td>1</td></tr>' +
+      '<tr><td>' + th + '</td><td>' + hu + '</td><td>' + te + '</td><td>' + on + '</td></tr>' +
+      '<tr><td>' + fmt(th * 1000) + '</td><td>' + fmt(hu * 100) + '</td><td>' + fmt(te * 10) + '</td><td>' + on + '</td></tr></tbody></table>',
+    hint2: '100의 자리 숫자는 ' + hu + '니까 ' + fmt(hu * 100) + '이에요.',
+    solution: ['천의 자리 ' + th + ' → ' + fmt(th * 1000), '백의 자리 ' + hu + ' → ' + fmt(hu * 100), '십의 자리 ' + te + ' → ' + fmt(te * 10), '일의 자리 ' + on + ' → ' + on, '합: ' + good]
+  });
+});
+
+/* 5) 100씩 뛰어 세기 */
+GENS[1].push(function(lv){
+  const th = R(2, 6), hu = R(1, 5), last = R(1, 8);
+  const start = th * 1000 + hu * 100 + last;
+  const times = lv === 1 ? 3 : 4;
+  const ans = start + 100 * times;
+  return choiceQ({
+    id:'u1_skip100_' + start + '_' + times, unit:1, tag:'100씩 뛰어 세기',
+    text:'[[' + fmt(start) + ']]에서 100씩 뛰어 세어 [[' + times + ']]번째 수는?',
+    choices: numChoices(ans, [100, -100, 10, 200, -10]),
+    answer: fmt(ans),
+    hint1: '<div class="cap">100씩 뛰면 <b>백의 자리</b>만 하나씩 커져요.</div><div class="sort-row">' +
+      [0, 1, 2, 3, 4].slice(0, times + 1).map(function(i){ return '<div class="sort-card">' + fmt(start + i * 100) + '</div>'; }).join('') + '</div>',
+    hint2: '100 + 100 + 100 … 하고 ' + times + '번 더해 보세요.',
+    solution: Array.apply(null, Array(times)).map(function(_, i){ return fmt(start + i * 100) + ' → ' + fmt(start + (i + 1) * 100); }).concat(['답: ' + fmt(ans)])
+  });
+});
+
+/* 6) 1000씩 뛰어 세기 */
+GENS[1].push(function(lv){
+  const th = R(1, 5);
+  const start = th * 1000 + R(1, 9) * 100 + R(1, 9) * 10 + R(1, 9);
+  const times = lv === 1 ? 2 : 3;
+  const ans = start + 1000 * times;
+  return choiceQ({
+    id:'u1_skip1000_' + start + '_' + times, unit:1, tag:'1000씩 뛰어 세기',
+    text:'[[' + fmt(start) + ']]에서 1000씩 뛰어 세어 [[' + times + ']]번째 수는?',
+    choices: numChoices(ans, [1000, -1000, 100, -100, 2000]),
+    answer: fmt(ans),
+    hint1: '<div class="cap">1000씩 뛰면 <b>천의 자리</b>가 하나씩 커져요.</div><div class="sort-row">' +
+      [0, 1, 2, 3].slice(0, times + 1).map(function(i){ return '<div class="sort-card">' + fmt(start + i * 1000) + '</div>'; }).join('') + '</div>',
+    hint2: '천의 자리 숫자만 ' + times + '만큼 커져요.',
+    solution: [fmt(start) + ' → ' + fmt(start + 1000) + ' → ' + fmt(ans), '답: ' + fmt(ans)]
+  });
+});
+
+/* 7) 수数组표 빈칸 (★) */
+GENS[1].push(function(lv){
+  const base = R(1, 5) * 1000 + R(1, 6) * 100;
+  const qr = R(0, 3), qc = R(0, 3);
+  const ans = base + qr * 1000 + qc * 100;
+  return choiceQ({
+    id:'u1_array_' + base + '_' + qr + '_' + qc, unit:1, tag:'수 배열표',
+    text:'수 배열표에서 [[★]]에 알맞은 수는? (오른쪽으로 100씩, 아래로 1000씩 커져요)',
+    visual: arrayTableHtml(base, 0, { r:qr, c:qc }),
+    choices: numChoices(ans, [100, -100, 1000, -1000, 10]),
+    answer: fmt(ans),
+    hint1: '<div class="cap">왼쪽 위 수는 ' + fmt(base) + '. 오른쪽으로 한 칸 = <b>+100</b>, 아래로 한 칸 = <b>+1000</b></div>' +
+      '<div class="sort-row">' + '<div class="sort-card">' + fmt(base) + '</div><div class="sort-card">+' + qc + '칸→' + (qc ? '+' + fmt(qc * 100) : '0') + '</div><div class="sort-card">+' + qr + '칸↓' + (qr ? '+' + fmt(qr * 1000) : '0') + '</div></div>',
+    hint2: '★은 ' + (qr + 1) + '번째 줄, ' + (qc + 1) + '번째 칸이에요.',
+    solution: [fmt(base) + ' + ' + fmt(qc * 100) + '(오른쪽) + ' + fmt(qr * 1000) + '(아래) = ' + fmt(ans)]
+  });
+});
+
+/* 8) 수 카드로 가장 큰 네 자리 수 */
+GENS[1].push(function(lv){
+  let cards = shuffle([0, 1, 2, 3, 4, 5, 6, 7, 8, 9]).slice(0, 4);
+  if(lv >= 2 && Math.random() < 0.6 && cards.indexOf(0) < 0) cards[0] = 0;
+  const desc = cards.slice().sort(function(a, b){ return b - a; });
+  const asc = cards.slice().sort(function(a, b){ return a - b; });
+  const big = desc.join('');
+  const wrongs = [asc.join(''), desc[1] + '' + desc[0] + desc[2] + desc[3], Number(big) - 10, Number(big) - 100];
+  return choiceQ({
+    id:'u1_big_' + big, unit:1, tag:'수 카드',
+    text:'수 카드 [[' + cards.join(', ') + ']]을 모두 한 번씩만 써서 만들 수 있는 가장 큰 네 자리 수는?',
+    choices: mkChoices(big, wrongs.map(function(v){ return String(v); })),
+    answer: big,
+    hint1: '<div class="cap">큰 수를 만들려면 <b>큰 숫자부터</b> 앞에 놓아요.</div><div class="sort-row">' +
+      desc.map(function(v){ return '<div class="sort-card">' + v + '</div>'; }).join('') + '</div><div class="cap">왼쪽부터 그대로 쓰면 ' + big + '</div>',
+    hint2: '가장 큰 숫자 ' + desc[0] + '가 천의 자리로 가요.',
+    solution: ['큰 순서로 줄 세우기: ' + desc.join(' → '), '그대로 이어 쓰면 ' + big]
+  });
+});
+
+/* 9) 수 카드로 가장 작은 네 자리 수 */
+GENS[1].push(function(lv){
+  let cards = shuffle([0, 1, 2, 3, 4, 5, 6, 7, 8, 9]).slice(0, 4);
+  if(cards.indexOf(0) < 0) cards[3] = 0;
+  const asc = cards.slice().sort(function(a, b){ return a - b; });
+  const smallArr = asc.slice();
+  if(smallArr[0] === 0){
+    let idx = 0;
+    for(let i = 1; i < smallArr.length; i++){ if(smallArr[i] !== 0){ idx = i; break; } }
+    const t = smallArr[0]; smallArr[0] = smallArr[idx]; smallArr[idx] = t;
+  }
+  const small = smallArr.join('');
+  const desc = cards.slice().sort(function(a, b){ return b - a; });
+  const wrongs = [asc.join(''), desc.join(''), String(Number(small) + 10), String(Number(small) + 100)];
+  return choiceQ({
+    id:'u1_small_' + small, unit:1, tag:'수 카드',
+    text:'수 카드 [[' + cards.join(', ') + ']]을 모두 한 번씩만 써서 만들 수 있는 가장 작은 네 자리 수는?',
+    choices: mkChoices(small, wrongs),
+    answer: small,
+    hint1: '<div class="cap">작은 수를 만들려면 <b>작은 숫자부터</b> 앞에 놓아요. 그런데 <b>0은 맨 앞에 올 수 없어요!</b></div><div class="sort-row">' +
+      asc.map(function(v){ return '<div class="sort-card">' + v + '</div>'; }).join('') + '</div><div class="cap">0 다음에 오는 작은 수를 맨 앞으로 → ' + small + '</div>',
+    hint2: '맨 앞에는 0이 아닌 가장 작은 숫자가 와요.',
+    solution: ['작은 순서: ' + asc.join(' → '), '0은 맨 앞에 못 오니까 그 다음 작은 수를 앞으로', '답: ' + small]
+  });
+});
+
+/* 10) 부등호 */
+GENS[1].push(function(lv){
+  const a = R(3, 7) * 1000 + R(1, 9) * 100 + R(1, 9) * 10 + R(1, 9);
+  const diff = pick([100, 30, 1000, -100, -30, 300]);
+  const b = a + diff;
+  const ans = a > b ? '>' : (a < b ? '<' : '=');
+  return choiceQ({
+    id:'u1_cmp_' + a + '_' + b, unit:1, tag:'수 비교',
+    text:'○ 안에 알맞은 부등호를 고르세요.',
+    visual:'<div style="font-family:Jua;font-size:26px;text-align:center;padding:6px">' + fmt(a) + ' <span style="color:#FF6B57">○</span> ' + fmt(b) + '</div>',
+    choices: mkChoices(ans, ['>', '<', '=']),
+    answer: ans,
+    hint1: '<div class="cap">먼저 <b>천의 자리</b>부터 비교해요. 같으면 백 → 십 → 일 순서로!</div>' +
+      '<div class="sort-row"><div class="sort-card" style="width:auto;padding:6px 10px;font-size:16px">' + fmt(a) + '</div><div class="sort-card" style="width:auto;padding:6px 10px;font-size:16px">' + fmt(b) + '</div></div>',
+    hint2: '천의 자리 숫자를 먼저 보세요.',
+    solution: ['천의 자리부터 차례대로 비교', fmt(a) + ' ' + ans + ' ' + fmt(b)]
+  });
+});
+
+/* 11) 가장 큰 수 찾기 */
+GENS[1].push(function(lv){
+  const th = R(3, 8);
+  const nums = unique([th * 1000 + R(1, 9) * 100 + R(0, 9) * 10 + R(0, 9),
+    th * 1000 + R(1, 9) * 100 + R(0, 9) * 10 + R(0, 9),
+    (th - 1) * 1000 + R(5, 9) * 100 + R(0, 9) * 10 + R(0, 9),
+    th * 1000 + R(1, 9) * 10 + R(0, 9)]);
+  let guard = 0;
+  while(nums.length < 4 && guard++ < 60){
+    const v = th * 1000 + R(1, 9) * 100 + R(0, 9) * 10 + R(0, 9);
+    if(nums.indexOf(v) < 0) nums.push(v);
+  }
+  const sorted = nums.slice().sort(function(a, b){ return b - a; });
+  const ans = sorted[0];
+  return choiceQ({
+    id:'u1_biggest_' + nums.join('_'), unit:1, tag:'가장 큰 수',
+    text:'다음 수 중에서 가장 큰 수는?',
+    visual:'<div class="sort-row">' + nums.map(function(v){ return '<div class="sort-card" style="width:auto;padding:8px 12px;font-size:17px;animation:none">' + fmt(v) + '</div>'; }).join('') + '</div>',
+    choices: mkChoices(fmt(ans), nums.filter(function(v){ return v !== ans; }).map(fmt)),
+    answer: fmt(ans),
+    hint1: '<div class="cap">천의 자리가 큰 수가 먼저!</div><div class="sort-row">' + sorted.map(function(v, i){ return '<div class="sort-card' + (i === 0 ? ' win' : '') + '" style="width:auto;padding:6px 10px;font-size:14px">' + fmt(v) + '<span class="rank">' + (i + 1) + '등</span></div>'; }).join('') + '</div>',
+    hint2: '천의 자리를 먼저 보고, 같으면 백의 자리를 보세요.',
+    solution: ['큰 순서: ' + sorted.map(fmt).join(' > '), '가장 큰 수: ' + fmt(ans)]
+  });
+});
+
+/* 12) 통장 잔액 이야기 */
+GENS[1].push(function(lv){
+  const start = pick([1000, 2000, 3000]);
+  const months = lv === 1 ? 2 : 3;
+  const each = 1000;
+  const ans = start + months * each;
+  return choiceQ({
+    id:'u1_bank_' + start + '_' + months, unit:1, tag:'이야기 문제',
+    text:'[[' + fmt(start) + '원]]이 있던 통장에 ' + months + '달 동안 매달 [[' + fmt(each) + '원]]씩 저금했습니다. 지금 통장 잔액은 얼마일까요?',
+    choices: numChoices(ans, [1000, -1000, months * 100, -months * 100, 2000]),
+    answer: fmt(ans) + '원',
+    hint1: '<div class="cap">저금한 돈부터 구해요. ' + each + '원 × ' + months + '달 = <b>' + fmt(months * each) + '원</b></div>' +
+      '<div class="sort-row"><div class="sort-card" style="width:auto;padding:8px 10px;font-size:15px">' + fmt(start) + '</div><div class="sort-card" style="width:auto;padding:8px 10px;font-size:15px">+' + fmt(months * each) + '</div><div class="sort-card win" style="width:auto;padding:8px 10px;font-size:15px">= ' + fmt(ans) + '</div></div>',
+    hint2: '원래 있던 돈에 저금한 돈을 더해요.',
+    solution: [each + ' × ' + months + ' = ' + fmt(months * each), fmt(start) + ' + ' + fmt(months * each) + ' = ' + fmt(ans) + '원']
+  });
+});
+
+/* 13) 수 읽기 */
+GENS[1].push(function(lv){
+  const n = R(1, 9) * 1000 + R(0, 9) * 100 + R(0, 9) * 10 + R(1, 9);
+  const good = readK(n);
+  const wrongs = [
+    readK(Math.floor(n / 100) * 100),
+    readK(Math.floor(n / 1000)) + '백' + readK(n % 100),
+    readK(n - (n % 100) + 1),
+    readK(n + 100)
+  ];
+  return choiceQ({
+    id:'u1_read_' + n, unit:1, tag:'수 읽기',
+    text:'[[' + fmt(n) + ']]을 바르게 읽은 것은?',
+    choices: mkChoices(good + ' 원', wrongs.map(function(v){ return v + ' 원'; })),
+    answer: good + ' 원',
+    hint1: '<div class="cap">' + fmt(n) + ' = <b>' + Math.floor(n / 1000) + '천 ' + Math.floor((n % 1000) / 100) + '백 ' + Math.floor((n % 100) / 10) + '십 ' + (n % 10) + '</b></div>',
+    hint2: '천 → 백 → 십 → 일 순서로 읽어요.',
+    solution: ['천의 자리 ' + Math.floor(n / 1000) + ' → ' + readK(Math.floor(n / 1000) * 1000), '나머지도 같은 방법으로', '답: ' + good]
+  });
+});
+
+/* 14) 1000과 100으로 나타내기 */
+GENS[1].push(function(lv){
+  const th = R(1, 8), hu = R(1, 9);
+  const n = th * 1000 + hu * 100;
+  const ans = th + '장, ' + hu + '개';
+  const pool = [th + '장, ' + (hu + 1) + '개', (th + 1) + '장, ' + hu + '개', (th - 1) + '장, ' + (hu + 10) + '개', th + '장, ' + (hu * 10) + '개', hu + '장, ' + th + '개', (th + 2) + '장, ' + hu + '개'];
+  return choiceQ({
+    id:'u1_tens_' + n, unit:1, tag:'돈으로 나타내기',
+    text:'1000원짜리 지폐와 100원짜리 동전을 이용하여 [[' + fmt(n) + '원]]을 나타내려면 1000원짜리 지폐는 몇 장, 100원짜리 동전은 몇 개 필요할까요?',
+    choices: mkChoices(ans, pool),
+    answer: ans,
+    hint1: hintMoney(n),
+    hint2: fmt(n) + '은 1000이 ' + th + '개, 100이 ' + hu + '개예요.',
+    solution: ['1000원 × ' + th + '장 = ' + fmt(th * 1000) + '원', '100원 × ' + hu + '개 = ' + fmt(hu * 100) + '원', '합 ' + fmt(n) + '원']
+  });
+});
+
+/* 15) 사이에 있는 수 */
+GENS[1].push(function(lv){
+  const a = R(3, 7) * 1000 + R(1, 9) * 10;
+  const b = a + 30;
+  const good = a + 10;
+  const wrongs = [a - 10, a, b, b + 10];
+  return choiceQ({
+    id:'u1_between_' + a, unit:1, tag:'수 사이',
+    text:'[[' + fmt(a) + ']]보다 크고 [[' + fmt(b) + ']]보다 작은 수는?',
+    choices: mkChoices(fmt(good), wrongs.map(fmt)),
+    answer: fmt(good),
+    hint1: '<div class="sort-row"><div class="sort-card" style="width:auto;padding:6px 10px;font-size:14px">' + fmt(a) + '</div><div class="sort-card win" style="width:auto;padding:6px 10px;font-size:14px">' + fmt(good) + '</div><div class="sort-card" style="width:auto;padding:6px 10px;font-size:14px">' + fmt(b) + '</div></div><div class="cap">사이에 있는 수는 ' + fmt(a) + '보다 크고 ' + fmt(b) + '보다 작아요.</div>',
+    hint2: '십의 자리를 하나 더 크게 만들어 보세요.',
+    solution: [fmt(a) + ' < ' + fmt(good) + ' < ' + fmt(b)]
+  });
+});
+/* =========================================================
+   2단원 · 곱셈구구 (7·8·9단 + 응용)
+   ========================================================= */
+
+function dotArray(rows, cols){
+  let h = '<div style="display:grid;gap:5px;justify-content:center;padding:10px;background:var(--paper-2);border-radius:14px;grid-template-columns:repeat(' + cols + ',14px)">';
+  for(let r = 0; r < rows; r++){
+    for(let c = 0; c < cols; c++) h += '<span style="width:14px;height:14px;border-radius:50%;background:#8E7DFF"></span>';
+  }
+  return h + '</div>';
+}
+function cardPickQ(cards, rule, lv){
+  const pairs = [];
+  for(let i = 0; i < cards.length; i++){
+    for(let j = i + 1; j < cards.length; j++) pairs.push({ a:cards[i], b:cards[j], p:cards[i] * cards[j] });
+  }
+  pairs.sort(function(x, y){ return y.p - x.p; });
+  let tp;
+  if(rule === 'largest') tp = pairs[0];
+  else if(rule === 'smallest') tp = pairs[pairs.length - 1];
+  else if(rule === 'secondLargest') tp = pairs[1];
+  else tp = pairs[pairs.length - 2];
+  const ruleText = {
+    largest:'가장 큰 수',
+    smallest:'가장 작은 수',
+    secondLargest:'둘째로 큰 수',
+    secondSmallest:'둘째로 작은 수'
+  }[rule];
+  const rankList = pairs.slice(0, 3).map(function(p){ return p.a + '×' + p.b + '=' + p.p; });
+  return {
+    id:'u2_cards_' + rule + '_' + cards.join(''), unit:2, type:'cardpick', tag:'수 카드 곱',
+    text:'수 카드 [[' + cards.join(', ') + ']] 중에서 [[' + 2 + ']]장을 골라 곱이 ' + ruleText + '가 되도록 해 보세요.',
+    build:{ cards:cards, rule:rule, target:tp.p },
+    answer: tp.a + '×' + tp.b + '=' + tp.p,
+    hint1: hintSortCards(cards, rule),
+    hint2: '가장 큰 곱부터 차례대로 세어 보고, ' + (rule === 'secondLargest' || rule === 'secondSmallest' ? '두 번째' : '맨 처음') + ' 것을 찾아요.',
+    solution: ['곱을 크기순으로: ' + rankList.join(' , '), ruleText + ' → ' + tp.a + '×' + tp.b + '=' + tp.p],
+    speak:'수 카드 ' + cards.join(', ') + ' 중에서 두 장을 골라 곱이 ' + ruleText + '가 되도록 해 보세요.'
+  };
+}
+function validCards(range, count){
+  for(let attempt = 0; attempt < 80; attempt++){
+    const cards = shuffle(range).slice(0, count);
+    const seen = {}; let dup = false;
+    for(let i = 0; i < cards.length; i++){
+      for(let j = i + 1; j < cards.length; j++){
+        const p = cards[i] * cards[j];
+        if(seen[p]) dup = true;
+        seen[p] = 1;
+      }
+    }
+    if(!dup) return cards;
+  }
+  return [2, 3, 5, 7, 9];
+}
+
+/* 1) 수직선 */
+GENS[2].push(function(lv){
+  const n = pick(lv === 1 ? [2, 3, 4, 5] : [6, 7, 8, 9]);
+  const m = pick([3, 4, 5, 6]);
+  const total = n * m;
+  const maxV = Math.ceil(total / 10) * 10 + 10;
+  return choiceQ({
+    id:'u2_line_' + n + '_' + m, unit:2, tag:'수직선',
+    text:'수직선에서 [[' + n + '×' + m + ']]가 가리키는 수는?',
+    visual: numberLineSvg(maxV, 5),
+    choices: numChoices(total, [n, m, -n, 10, -10]),
+    answer: String(total),
+    hint1: hintNumberLine(n, m),
+    hint2: n + '씩 ' + m + '번 뛰어요.',
+    solution: [n + '씩 ' + m + '번 → ' + n + '×' + m, '= ' + total]
+  });
+});
+
+/* 2) 연필 묶음 */
+GENS[2].push(function(lv){
+  const n = pick([6, 7, 8, 9]);
+  const m = pick([2, 3, 4, 5, 6, 7]);
+  const total = n * m;
+  return choiceQ({
+    id:'u2_pencils_' + n + '_' + m, unit:2, tag:'묶음 곱셈',
+    text:'한 묶음에 [[' + n + ']]자루씩 [[' + m + ']]묶음이 있습니다. 연필은 모두 몇 자루일까요?',
+    visual:'<div style="font-size:24px;text-align:center;letter-spacing:2px">' + ('✏️'.repeat(Math.min(m, 7))) + '</div><div class="cap" style="text-align:center;font-size:12px;color:var(--ink-soft)">한 묶음에 ' + n + '자루씩 ' + m + '묶음</div>',
+    choices: mkChoices(n + '×' + m + '=' + total, [(n + '×' + m + '=' + (total + n)), (n + '×' + m + '=' + (total - n)), (n + '×' + m + '=' + (total + 10)), (n + '×' + m + '=' + (total - 10))]),
+    answer: n + '×' + m + '=' + total,
+    hint1: hintNumberLine(n, m),
+    hint2: n + '이 ' + m + '번 있으면 곱셈으로 ' + n + '×' + m + '!',
+    solution: [n + '씩 ' + m + '묶음 → ' + n + '×' + m, '= ' + total + '자루']
+  });
+});
+
+/* 3) 빈칸 곱셈 */
+GENS[2].push(function(lv){
+  const n = pick([7, 8, 9]);
+  const x = R(2, 9);
+  const total = n * x;
+  const hideSecond = Math.random() < 0.5;
+  const text = hideSecond ? '[[' + n + ']]×□=[[' + total + ']]' : '□×[[' + n + ']]=[[' + total + ']]';
+  const ans = hideSecond ? total / n : total / n;
+  return choiceQ({
+    id:'u2_miss_' + n + '_' + total, unit:2, tag:'곱셈구구',
+    text:'□ 안에 알맞은 수는? ' + text,
+    choices: numChoices(ans, [1, -1, 2, -2]),
+    answer: String(ans),
+    hint1: '<div class="cap">' + n + '단을 떠올려 보세요.</div><div class="sort-row">' +
+      [1, 2, 3, 4, 5, 6, 7, 8, 9].map(function(k){ return '<div class="sort-card" style="width:auto;padding:4px 7px;font-size:13px' + (k === ans ? ';border-color:#FF6B57;background:#FFE6E1;color:#FF6B57' : '') + '">' + n + '×' + k + '=' + (n * k) + '</div>'; }).join('') + '</div>',
+    hint2: n + '에 무엇을 곱하면 ' + total + '이 되는지 세어 보세요.',
+    solution: [n + '×' + ans + '=' + total, '답: ' + ans]
+  });
+});
+
+/* 4) 곱셈 값 */
+GENS[2].push(function(lv){
+  const n = pick([7, 8, 9]);
+  const m = R(2, 9);
+  const total = n * m;
+  const wrongs = [total + n, total - n, n + m, total + 10];
+  return choiceQ({
+    id:'u2_mul_' + n + '_' + m, unit:2, tag:'곱셈구구',
+    text:'[[' + n + '×' + m + ']]의 값은 얼마일까요?',
+    choices: numChoices(total, wrongs.map(function(v){ return v - total; })),
+    answer: String(total),
+    hint1: hintNumberLine(n, m),
+    hint2: n + '씩 ' + m + '번 더해 보세요.',
+    solution: [n + '씩 ' + m + '번: ' + Array.apply(null, Array(m)).map(function(){ return n; }).join(' + '), '= ' + total]
+  });
+});
+
+/* 5~8) 수 카드 : 가장 큰 / 가장 작은 / 둘째로 큰 / 둘째로 작은 곱 */
+['largest', 'smallest', 'secondLargest', 'secondSmallest'].forEach(function(rule){
+  GENS[2].push(function(lv){
+    const range = lv === 1 ? [2, 3, 4, 5, 6, 7] : [2, 3, 4, 5, 6, 7, 8, 9];
+    const cards = validCards(range, 5);
+    return cardPickQ(cards, rule, lv);
+  });
+});
+
+/* 9) 부등호 곱셈 */
+GENS[2].push(function(lv){
+  const n = pick([8, 9, 7]);
+  const k = R(3, 6);
+  const limit = n * k;
+  const ans = k - 1;
+  return choiceQ({
+    id:'u2_ineq_' + n + '_' + limit, unit:2, tag:'부등호',
+    text:'[[' + n + '×□ < ' + limit + ']]에서 □ 안에 들어갈 수 있는 가장 큰 수는?',
+    choices: numChoices(ans, [1, -1, 2, -2]),
+    answer: String(ans),
+    hint1: '<div class="cap">' + n + '단을 하나씩 써 보면 금방 보여요.</div><div class="sort-row">' +
+      [1, 2, 3, 4, 5, 6, 7, 8, 9].map(function(x){
+        const ok = n * x < limit;
+        return '<div class="sort-card" style="width:auto;padding:4px 6px;font-size:12px' + (ok ? ';border-color:#5CBF5C' : ';opacity:.35') + '">' + n + '×' + x + '=' + (n * x) + '</div>';
+      }).join('') + '</div>',
+    hint2: n + '×' + k + '=' + limit + ' 이니까, 그보다 작은 마지막 수를 찾아요.',
+    solution: [n + '×' + k + '=' + limit + ' (같으면 안 돼요)', n + '×' + ans + '=' + (n * ans) + ' < ' + limit, '가장 큰 수: ' + ans]
+  });
+});
+
+/* 10) 바둑돌 거꾸로 배열 */
+GENS[2].push(function(lv){
+  const scen = pick([
+    { per:9, rows:2, newPer:3 },
+    { per:8, rows:3, newPer:4 },
+    { per:6, rows:2, newPer:4 },
+    { per:7, rows:3, newPer:3 },
+    { per:9, rows:3, newPer:9 }
+  ]);
+  const total = scen.per * scen.rows;
+  const ansRows = total / scen.newPer;
+  return choiceQ({
+    id:'u2_regroup_' + scen.per + '_' + scen.rows + '_' + scen.newPer, unit:2, tag:'거꾸로 생각',
+    text:'바둑돌이 한 줄에 [[' + scen.per + ']]개씩 [[' + scen.rows + ']]줄로 놓여 있습니다. 이 바둑돌을 한 줄에 [[' + scen.newPer + ']]개씩 놓으면 몇 줄이 될까요?',
+    visual: dotArray(scen.rows, scen.per),
+    choices: numChoices(ansRows, [1, -1, 2, -2]),
+    answer: ansRows + '줄',
+    hint1: '<div class="cap">먼저 바둑돌이 모두 몇 개인지 구해요.</div><div class="big">' + scen.per + '×' + scen.rows + '=' + total + '개</div>' +
+      '<div class="cap">그다음 ' + scen.newPer + '씩 묶으면 몇 묶음인지 세요: ' + scen.newPer + '×□=' + total + '</div>',
+    hint2: scen.per + '×' + scen.rows + '=' + total + '개예요. ' + scen.newPer + '씩 묶어 보세요.',
+    solution: [scen.per + '×' + scen.rows + '=' + total + '개', scen.newPer + '×' + ansRows + '=' + total, '답: ' + ansRows + '줄']
+  });
+});
+
+/* 11) 귤 상자 거꾸로 */
+GENS[2].push(function(lv){
+  const per = pick([6, 7, 8, 9]);
+  const boxes = pick([2, 3]);
+  const total = per * boxes;
+  const newPer = pick([3, 4]);
+  if(total % newPer !== 0) return GENS[2][9](lv);
+  const ans = total / newPer;
+  return choiceQ({
+    id:'u2_orange_' + per + '_' + boxes + '_' + newPer, unit:2, tag:'거꾸로 생각',
+    text:'귤이 한 상자에 [[' + per + ']]개씩 [[' + boxes + ']]상자 있습니다. 이 귤을 한 상자에 [[' + newPer + ']]개씩 담으면 상자는 몇 개 필요할까요?',
+    choices: numChoices(ans, [1, -1, 2, -2]),
+    answer: ans + '개',
+    hint1: '<div class="cap">귤 전체는 ' + per + '×' + boxes + '=<b>' + total + '개</b></div><div class="cap">' + newPer + '×□=' + total + ' → □=' + ans + '</div>',
+    hint2: '전체 개수를 먼저 구해요.',
+    solution: [per + '×' + boxes + '=' + total + '개', newPer + '×' + ans + '=' + total, '답: ' + ans + '개']
+  });
+});
+
+/* 12) 9단 채우기 */
+GENS[2].push(function(lv){
+  const n = pick([7, 8, 9]);
+  const m = R(2, 9);
+  const total = n * m;
+  return choiceQ({
+    id:'u2_table_' + n + '_' + m, unit:2, tag:n + '단',
+    text:'[[' + n + '×' + m + ']]를 계산한 값으로 알맞은 것은?',
+    visual:'<div class="cap" style="text-align:center">' + n + '단: ' + [1, 2, 3, 4, 5, 6, 7, 8, 9].map(function(k){ return n + '×' + k + '=' + (k === m ? '?' : n * k); }).join(' · ') + '</div>',
+    choices: numChoices(total, [n, m, -n, 10, -10]),
+    answer: String(total),
+    hint1: '<div class="cap">' + n + '×' + (m - 1) + '=' + (n * (m - 1)) + ' 에서 ' + n + '을 한 번 더!</div>',
+    hint2: n + '을 ' + m + '번 더해요.',
+    solution: [n + '×' + (m - 1) + '=' + (n * (m - 1)), n + '×' + m + '=' + (n * (m - 1)) + '+' + n + '=' + total]
+  });
+});
+
+/* 13) 두 가지 방법 */
+GENS[2].push(function(lv){
+  const n = pick([4, 5, 6, 7, 8]);
+  const m = pick([3, 4, 6]);
+  const total = n * m;
+  return choiceQ({
+    id:'u2_two_' + n + '_' + m, unit:2, tag:'두 가지 방법',
+    text:'바둑돌이 한 줄에 [[' + n + ']]개씩 [[' + m + ']]줄 있습니다. 모두 몇 개인지 곱셈식 두 가지로 나타낸 것은?',
+    visual: dotArray(m, n),
+    choices: mkChoices(n + '×' + m + '=' + total + ', ' + m + '×' + n + '=' + total,
+      [n + '×' + m + '=' + total + ', ' + (n + 1) + '×' + m + '=' + total,
+       n + '×' + m + '=' + (total + n) + ', ' + m + '×' + n + '=' + total,
+       n + '+' + m + '=' + (n + m) + ', ' + m + '+' + n + '=' + (n + m)]),
+    answer: n + '×' + m + '=' + total + ', ' + m + '×' + n + '=' + total,
+    hint1: '<div class="cap">가로로 세면 ' + n + '개씩 ' + m + '줄, 세로로 세면 ' + m + '개씩 ' + n + '줄!</div>',
+    hint2: '곱하는 두 수의 순서만 바뀌어도 답은 같아요.',
+    solution: [n + '×' + m + '=' + total, m + '×' + n + '=' + total]
+  });
+});
+
+/* 14) 바둑돌 세기 */
+GENS[2].push(function(lv){
+  const rows = R(3, 8), cols = R(3, 9);
+  const total = rows * cols;
+  return choiceQ({
+    id:'u2_arr_' + rows + '_' + cols, unit:2, tag:'바둑돌 세기',
+    text:'바둑돌이 한 줄에 [[' + cols + ']]개씩 [[' + rows + ']]줄 있습니다. 바둑돌은 모두 몇 개일까요?',
+    visual: dotArray(rows, cols),
+    choices: numChoices(total, [cols, rows, -cols, 10, -10]),
+    answer: String(total),
+    hint1: hintNumberLine(cols, rows),
+    hint2: cols + '개씩 ' + rows + '번!',
+    solution: [cols + '×' + rows + '=' + total]
+  });
+});
+/* =========================================================
+   3단원 · 길이 재기 (m와 cm)
+   ========================================================= */
+
+function lenStr(totalCm){
+  const m = Math.floor(totalCm / 100), c = totalCm % 100;
+  if(m === 0) return c + 'cm';
+  if(c === 0) return m + 'm';
+  return m + 'm ' + c + 'cm';
+}
+function lenPairs(totalCm){
+  const wrongs = [];
+  if(totalCm % 100 === 0) wrongs.push((totalCm / 100) + 'm ' + 10 + 'cm');
+  wrongs.push(lenStr(totalCm + 100));
+  wrongs.push(lenStr(Math.max(1, totalCm - 10)));
+  wrongs.push((Math.floor(totalCm / 100)) + 'm ' + (totalCm % 100).toString().split('').reverse().join('') + 'cm');
+  wrongs.push(lenStr(totalCm + 10));
+  return wrongs;
+}
+
+/* 1) m·cm → cm 환산 */
+GENS[3].push(function(lv){
+  const m = R(1, 9), c = pick([5, 8, 15, 20, 35, 40, 45, 50, 70, 80, 90]);
+  const total = m * 100 + c;
+  return choiceQ({
+    id:'u3_toCm_' + m + '_' + c, unit:3, tag:'m와 cm',
+    text:'[[' + m + 'm ' + c + 'cm]]는 몇 cm일까요?',
+    choices: numChoices(total, [10, -10, 100, -100, 1]),
+    answer: total + 'cm',
+    hint1: '<div class="cap">1m = <b>100cm</b>! 그래서 ' + m + 'm = ' + (m * 100) + 'cm</div>' +
+      '<div class="sort-row"><div class="sort-card" style="width:auto;padding:8px 10px;font-size:15px">' + (m * 100) + '</div><div class="sort-card" style="width:auto;padding:8px 10px;font-size:15px">+' + c + '</div><div class="sort-card win" style="width:auto;padding:8px 10px;font-size:15px">' + total + '</div></div>',
+    hint2: m + 'm를 cm로 바꾸면 ' + (m * 100) + 'cm예요.',
+    solution: [m + 'm = ' + (m * 100) + 'cm', (m * 100) + ' + ' + c + ' = ' + total + 'cm']
+  });
+});
+
+/* 2) cm → m·cm */
+GENS[3].push(function(lv){
+  const m = R(1, 9), c = pick([0, 5, 8, 12, 20, 30, 45, 60, 90]);
+  const total = m * 100 + c;
+  const good = c === 0 ? m + 'm' : m + 'm ' + c + 'cm';
+  return choiceQ({
+    id:'u3_toM_' + total, unit:3, tag:'m와 cm',
+    text:'[[' + total + 'cm]]를 몇 m 몇 cm로 나타내면?',
+    choices: mkChoices(good, [Math.floor(total / 100) + 'm ' + (total % 100 * 10) + 'cm', (Math.floor(total / 100) + 1) + 'm ' + (100 - c) + 'cm', Math.floor(total / 10) + 'm ' + (total % 10) + 'cm']),
+    answer: good,
+    hint1: '<div class="cap">100cm가 모이면 1m! ' + total + 'cm 안에 100cm가 몇 번 들어갈까요?</div>' +
+      '<div class="sort-row"><div class="sort-card" style="width:auto;padding:8px 10px;font-size:15px">100cm = 1m</div><div class="sort-card" style="width:auto;padding:8px 10px;font-size:15px">' + total + 'cm</div></div>',
+    hint2: total + 'cm = ' + (m * 100) + 'cm + ' + c + 'cm',
+    solution: [total + ' ÷ 100 → ' + m + 'm 이고 ' + c + 'cm가 남아요', '답: ' + good]
+  });
+});
+
+/* 3) 자로 재기 (0이 아닌 눈금 시작) */
+GENS[3].push(function(lv){
+  const start = R(1, 5);
+  const length = R(2, 7);
+  const end = start + length;
+  return choiceQ({
+    id:'u3_ruler_' + start + '_' + end, unit:3, tag:'자로 재기',
+    text:'연필의 한쪽 끝이 [[' + start + 'cm]]에, 다른 쪽 끝이 [[' + end + 'cm]]에 있습니다. 연필의 길이는 몇 cm일까요?',
+    visual: rulerSvg(start, end),
+    choices: numChoices(length, [start, end, -1, 1, -2]),
+    answer: length + 'cm',
+    hint1: hintRuler(start, end),
+    hint2: '끝 눈금 ' + end + '에서 시작 눈금 ' + start + '을 빼요.',
+    solution: [end + ' − ' + start + ' = ' + length, '답: ' + length + 'cm']
+  });
+});
+
+/* 4) 길이의 합 (받아올림) */
+GENS[3].push(function(lc){
+  const m1 = R(1, 3), c1 = pick([20, 30, 40, 50, 60]);
+  const m2 = R(1, 3), c2 = R(Math.max(10, 100 - c1), 90);
+  const total = (m1 + m2) * 100 + c1 + c2;
+  const good = lenStr(total);
+  return choiceQ({
+    id:'u3_sum_' + m1 + '_' + c1 + '_' + m2 + '_' + c2, unit:3, tag:'길이의 합',
+    text:'[[' + m1 + 'm ' + c1 + 'cm]]와 [[' + m2 + 'm ' + c2 + 'cm]]를 합하면 얼마일까요?',
+    choices: mkChoices(good, lenPairs(total)),
+    answer: good,
+    hint1: '<div class="cap">cm끼리 더하면 ' + (c1 + c2) + 'cm! 100cm가 넘으면 1m로 올려요.</div>' +
+      '<div class="sort-row"><div class="sort-card" style="width:auto;padding:8px 10px;font-size:14px">' + (m1 * 100 + c1) + 'cm</div><div class="sort-card" style="width:auto;padding:8px 10px;font-size:14px">+' + (m2 * 100 + c2) + 'cm</div><div class="sort-card win" style="width:auto;padding:8px 10px;font-size:14px">' + total + 'cm</div></div>',
+    hint2: 'cm끼리 더해서 100이 되면 1m로 바꿔요.',
+    solution: [c1 + 'cm + ' + c2 + 'cm = ' + (c1 + c2) + 'cm', 'm끼리: ' + m1 + ' + ' + m2 + ' = ' + (m1 + m2) + 'm', (c1 + c2) + 'cm → 1m ' + (c1 + c2 - 100) + 'cm', '합: ' + good]
+  });
+});
+
+/* 5) 길이의 차 (받아내림) */
+GENS[3].push(function(lv){
+  const m1 = R(2, 4), c1 = pick([10, 20, 30, 40]);
+  const m2 = R(1, m1 - 1), c2 = pick([50, 60, 70, 80, 90]);
+  const total = (m1 * 100 + c1) - (m2 * 100 + c2);
+  const good = lenStr(total);
+  return choiceQ({
+    id:'u3_diff_' + m1 + '_' + c1 + '_' + m2 + '_' + c2, unit:3, tag:'길이의 차',
+    text:'[[' + m1 + 'm ' + c1 + 'cm]]에서 [[' + m2 + 'm ' + c2 + 'cm]]를 빼면 얼마일까요?',
+    choices: mkChoices(good, lenPairs(total)),
+    answer: good,
+    hint1: '<div class="cap">cm끼리 뺄 수 없으면 1m를 100cm로 바꿔서 빌려 와요.</div>' +
+      '<div class="sort-row"><div class="sort-card" style="width:auto;padding:8px 10px;font-size:14px">' + (m1 * 100 + c1) + 'cm</div><div class="sort-card" style="width:auto;padding:8px 10px;font-size:14px">−' + (m2 * 100 + c2) + 'cm</div><div class="sort-card win" style="width:auto;padding:8px 10px;font-size:14px">' + total + 'cm</div></div>',
+    hint2: (c1 + 100) + ' − ' + c2 + ' = ' + (c1 + 100 - c2) + 'cm 로 생각해 보세요.',
+    solution: [m1 + 'm ' + c1 + 'cm = ' + (m1 * 100 + c1) + 'cm', m2 + 'm ' + c2 + 'cm = ' + (m2 * 100 + c2) + 'cm', (m1 * 100 + c1) + ' − ' + (m2 * 100 + c2) + ' = ' + total + 'cm', '답: ' + good]
+  });
+});
+
+/* 6) 길이 어림하기 */
+GENS[3].push(function(lv){
+  const items = [
+    { name:'연필', good:'약 15cm', wrongs:['약 15m', '약 1m', '약 1cm'], visual:'✏️' },
+    { name:'교실 문의 높이', good:'약 2m', wrongs:['약 2cm', '약 20cm', '약 20m'], visual:'🚪' },
+    { name:'손톱의 길이', good:'약 1cm', wrongs:['약 1m', '약 10cm', '약 100cm'], visual:'💅' },
+    { name:'운동장 한 바퀴', good:'약 200m', wrongs:['약 200cm', '약 20cm', '약 20m'], visual:'🏃' },
+    { name:'책상의 긴 쪽', good:'약 1m', wrongs:['약 1cm', '약 10m', '약 100m'], visual:'🪑' },
+    { name:'칫솔의 길이', good:'약 18cm', wrongs:['약 18m', '약 1cm', '약 1m'], visual:'🪥' }
+  ];
+  const it = pick(items);
+  return choiceQ({
+    id:'u3_est_' + it.name, unit:3, tag:'길이 어림',
+    text:it.name + '의 길이로 알맞은 것은?',
+    visual:'<div style="font-size:38px;text-align:center">' + it.visual + '</div>',
+    choices: mkChoices(it.good, it.wrongs),
+    answer: it.good,
+    hint1: '<div class="cap">1cm는 손톱 너비, 1m는 양팔을 벌린 길이쯤이에요. ' + it.name + '을 떠올려 보세요.</div>',
+    hint2: '너무 크거나 너무 작은 것은 아닌지 생각해 보세요.',
+    solution: [it.name + ' → ' + it.good]
+  });
+});
+
+/* 7) 알맞은 단위 */
+GENS[3].push(function(lv){
+  const items = [
+    { name:'교실의 세로 길이', good:'m', why:'교실은 몇 걸음씩 길어요' },
+    { name:'지우개의 길이', good:'cm', why:'지우개는 손가락 몇 개 길이' },
+    { name:'버스의 길이', good:'m', why:'버스는 아주 길어요' },
+    { name:'크레파스의 길이', good:'cm', why:'크레파스는 손바닥보다 조금 길어요' },
+    { name:'아파트의 높이', good:'m', why:'건물 높이는 몇 m씩 돼요' },
+    { name:'공책의 너비', good:'cm', why:'공책은 손으로 잴 수 있어요' }
+  ];
+  const it = pick(items);
+  const other = it.good === 'm' ? 'cm' : 'm';
+  return choiceQ({
+    id:'u3_unit_' + it.name, unit:3, tag:'단위 고르기',
+    text:it.name + '를 잴 때 알맞은 단위는?',
+    choices: mkChoices(it.good, [other, it.good === 'm' ? 'km' : 'mm', it.good === 'm' ? 'mm' : 'km']),
+    answer: it.good,
+    hint1: '<div class="cap">' + it.why + '</div><div class="cap">1m = 100cm라는 것도 기억!</div>',
+    hint2: '아주 길면 m, 손으로 잴 수 있으면 cm!',
+    solution: [it.name + ' → ' + it.good]
+  });
+});
+
+/* 8) 길이 비교 */
+GENS[3].push(function(lv){
+  const a = R(1, 5) * 100 + pick([0, 5, 10, 30, 50, 70]);
+  let b = a + pick([100, 30, 10, -10, -30, -100]);
+  if(b <= 0) b = a + 100;
+  const ans = a > b ? '>' : (a < b ? '<' : '=');
+  return choiceQ({
+    id:'u3_cmp_' + a + '_' + b, unit:3, tag:'길이 비교',
+    text:'○ 안에 알맞은 부등호를 고르세요.',
+    visual:'<div style="font-family:Jua;font-size:22px;text-align:center;padding:6px">' + lenStr(a) + ' <span style="color:#FF6B57">○</span> ' + lenStr(b) + '</div>',
+    choices: mkChoices(ans, ['>', '<', '=']),
+    answer: ans,
+    hint1: '<div class="cap">cm로 바꿔서 비교하면 쉬워요!</div><div class="sort-row"><div class="sort-card" style="width:auto;padding:8px 10px;font-size:15px">' + a + 'cm</div><div class="sort-card" style="width:auto;padding:8px 10px;font-size:15px">' + b + 'cm</div></div>',
+    hint2: 'm를 cm로 바꿔서 숫자만 비교해 보세요.',
+    solution: [lenStr(a) + ' = ' + a + 'cm', lenStr(b) + ' = ' + b + 'cm', a + ' ' + ans + ' ' + b]
+  });
+});
+/* =========================================================
+   4단원 · 시각과 시간 (시계·거울·달력)
+   ========================================================= */
+
+function timeChoices(h, m){
+  const cands = [];
+  cands.push(timeText(h, m));
+  cands.push(timeText(h, (m + 1) % 60));
+  cands.push(timeText(h, (m + 55) % 60));
+  cands.push(timeText((h % 12) + 1, m));
+  cands.push(timeText(((h + 10) % 12) + 1, m));
+  cands.push(timeText(h, (m + 5) % 60));
+  return mkChoices(timeText(h, m), cands.slice(1));
+}
+function ampmClockBox(h, m, isPm, cap){
+  return clockBox(h, m, cap || (isPm ? '오후' : '오전'));
+}
+function calendarHtml(month, startDow, days, marks){
+  let h = '<table class="mini-table cal-table"><thead><tr>';
+  ['일', '월', '화', '수', '목', '금', '토'].forEach(function(d){ h += '<th>' + d + '</th>'; });
+  h += '</tr></thead><tbody>';
+  let cell = 0;
+  const rows = Math.ceil((startDow + days) / 7);
+  for(let r = 0; r < rows; r++){
+    h += '<tr>';
+    for(let c = 0; c < 7; c++){
+      if(cell < startDow || cell >= startDow + days){ h += '<td style="color:#C9C2B2">·</td>'; }
+      else{
+        const day = cell - startDow + 1;
+        const hot = marks && marks.indexOf(day) >= 0;
+        h += '<td' + (hot ? ' class="qmark"' : '') + '>' + day + '</td>';
+      }
+      cell++;
+    }
+    h += '</tr>';
+  }
+  return h + '</tbody></table>';
+}
+function durationText(mins){
+  const hh = Math.floor(mins / 60), mm = mins % 60;
+  if(hh === 0) return mm + '분';
+  if(mm === 0) return hh + '시간';
+  return hh + '시간 ' + mm + '분';
+}
+function minutesBetween(h1, m1, h2, m2){
+  return ((h2 % 12) * 60 + m2) - ((h1 % 12) * 60 + m1) + (h2 >= h1 ? 0 : 720);
+}
+
+
+function knuckleSvg(){
+  const high = [1, 3, 5, 7, 8, 10, 12];
+  const x0 = 20, step = 24;
+  let path = '', dots = '', labels = '';
+  for(let i = 0; i < 12; i++){
+    const m = i + 1;
+    const isHigh = high.indexOf(m) >= 0;
+    const x = x0 + i * step;
+    const y = isHigh ? 36 : 56;
+    path += (i === 0 ? 'M' + x + ' ' + y : ' L' + x + ' ' + y);
+    dots += '<circle cx="' + x + '" cy="' + y + '" r="7" fill="' + (isHigh ? '#FFC93C' : '#DFF2FB') + '" stroke="#22332C" stroke-width="1.2"/>';
+    labels += '<text x="' + x + '" y="' + (y - 11) + '" text-anchor="middle" font-size="7.5" font-weight="800" fill="' + (isHigh ? '#B37E00' : '#2E93C9') + '" font-family="sans-serif">' + (m === 2 ? '28' : (isHigh ? '31' : '30')) + '</text>' +
+      '<text x="' + x + '" y="' + (y + 20) + '" text-anchor="middle" font-size="8" font-weight="700" fill="#5F6F66" font-family="sans-serif">' + m + '월</text>';
+  }
+  return '<svg viewBox="0 0 320 100" width="100%" style="max-width:320px" role="img" aria-label="주먹으로 세는 달의 날수">' +
+    '<path d="' + path + '" fill="none" stroke="#22332C" stroke-width="2" stroke-linejoin="round" opacity=".35"/>' +
+    '<text x="160" y="95" text-anchor="middle" font-size="8.5" font-weight="800" fill="#5F6F66" font-family="sans-serif">볼록한 마디 = 31일 · 오목한 곳 = 30일 (2월은 28일)</text>' +
+    dots + labels + '</svg>';
+}
+
+/* 1) 시계 읽기 */
+GENS[4].push(function(lv){
+  const h = R(1, 12);
+  const m = lv === 1 ? R(1, 11) * 5 % 60 : R(1, 59);
+  return choiceQ({
+    id:'u4_read_' + h + '_' + m, unit:4, tag:'시계 읽기',
+    text:'시계가 가리키는 시각은 몇 시 몇 분일까요?',
+    visual:'<div class="clock-wrap">' + clockBox(h, m, '') + '</div>',
+    choices: timeChoices(h, m),
+    answer: timeText(h, m),
+    hint1: hintClock(h, m),
+    hint2: '짧은바늘은 ' + h + ' 근처, 긴바늘은 ' + Math.floor(m / 5) + ' 근처예요.',
+    solution: ['짧은바늘 → ' + h + '시', '긴바늘 → 5분씩 ' + Math.floor(m / 5) + '묶음 + ' + (m % 5) + '분 = ' + m + '분', '답: ' + timeText(h, m)]
+  });
+});
+
+/* 2) 여러 가지 방법으로 읽기 */
+GENS[4].push(function(lv){
+  const h = R(1, 11);
+  const m = pick([5, 10, 15, 20, 25, 35, 40, 45, 50, 55]);
+  const remain = 60 - m;
+  const good = (h + 1) + '시 ' + remain + '분 전';
+  return choiceQ({
+    id:'u4_ways_' + h + '_' + m, unit:4, tag:'여러 가지로 읽기',
+    text:'[[' + h + '시 ' + m + '분]]을 "몇 시 몇 분 전"으로 읽으면?',
+    visual:'<div class="clock-wrap">' + clockBox(h, m, timeText(h, m)) + '</div>',
+    choices: mkChoices(good, [(h + 1) + '시 ' + m + '분 전', (h + 1) + '시 ' + (remain + 5) + '분 전', h + '시 ' + remain + '분 전']),
+    answer: good,
+    hint1: hintFiveMinute(h, m),
+    hint2: '긴바늘이 12까지 ' + remain + '분 남았어요. 그때는 ' + (h + 1) + '시!',
+    solution: ['12까지 ' + remain + '분 남음', '그때 시각은 ' + (h + 1) + '시', '그래서 ' + h + '시 ' + m + '분 = ' + good]
+  });
+});
+
+/* 3) 거울에 비친 시계 */
+GENS[4].push(function(lv){
+  const h = R(1, 11);
+  const m = pick([0, 10, 20, 30, 40, 50]);
+  let total = (h % 12) * 60 + m;
+  let mirrorTotal = (720 - total) % 720;
+  if(mirrorTotal === 0) mirrorTotal = 720;
+  const mh = Math.floor(mirrorTotal / 60) === 0 ? 12 : Math.floor(mirrorTotal / 60);
+  const mm = mirrorTotal % 60;
+  return choiceQ({
+    id:'u4_mirror_' + h + '_' + m, unit:4, tag:'거울 시계',
+    text:'거울에 비친 시계가 [[' + mh + '시 ' + (mm ? mm + '분' : '정각') + ']]을 가리킵니다. 실제 시각은 몇 시 몇 분일까요?',
+    visual:'<div class="clock-wrap">' + clockBox(h, m, '거울 속', { mirror:true }) + '</div>',
+    choices: timeChoices(h, m),
+    answer: timeText(h, m),
+    hint1: hintMirror(h, m),
+    hint2: '거울에서는 좌우가 뒤집혀 보여요. 12시를 기준으로 반대쪽을 생각해 보세요.',
+    solution: ['거울 속 ' + mh + '시 ' + mm + '분', '좌우를 되돌리면 ' + timeText(h, m), '답: ' + timeText(h, m)]
+  });
+});
+
+/* 4) 몇 분 후 */
+GENS[4].push(function(lv){
+  const h = R(1, 11);
+  const m = R(1, 55);
+  const add = pick([5, 10, 15, 20, 25, 35, 40]);
+  const to = addMinutes(h, m, add);
+  return choiceQ({
+    id:'u4_after_' + h + '_' + m + '_' + add, unit:4, tag:'몇 분 후',
+    text:'[[' + h + '시 ' + m + '분]]에서 [[' + add + '분]] 후는 몇 시 몇 분일까요?',
+    visual:'<div class="clock-wrap">' + clockBox(h, m, '지금') + '</div>',
+    choices: timeChoices(to.h, to.m),
+    answer: timeText(to.h, to.m),
+    hint1: hintMinuteMove(h, m, add),
+    hint2: add + '분은 5분씩 ' + Math.floor(add / 5) + '묶음이에요.',
+    solution: [m + '분 + ' + add + '분 = ' + (m + add) + '분', (m + add) >= 60 ? (m + add - 60) + '분이 남고 ' + (h % 12 + 1) + '시로 넘어가요' : '시는 그대로', '답: ' + timeText(to.h, to.m)]
+  });
+});
+
+/* 5) 몇 분 전 */
+GENS[4].push(function(lv){
+  const h = R(2, 12);
+  const m = pick([0, 5, 10, 15, 20, 25, 35, 40, 45, 50]);
+  const sub = pick([10, 15, 20, 25, 30, 40]);
+  const to = addMinutes(h, m, -sub);
+  return choiceQ({
+    id:'u4_before_' + h + '_' + m + '_' + sub, unit:4, tag:'몇 분 전',
+    text:'[[' + h + '시 ' + m + '분]]에서 [[' + sub + '분]] 전은 몇 시 몇 분일까요?',
+    visual:'<div class="clock-wrap">' + clockBox(h, m, '지금') + '</div>',
+    choices: timeChoices(to.h, to.m),
+    answer: timeText(to.h, to.m),
+    hint1: hintMinuteMove(h, m, -sub),
+    hint2: '긴바늘을 거꾸로 ' + sub + '분만큼 돌려 보세요.',
+    solution: [m + '분에서 ' + sub + '분을 빼요', (m - sub) < 0 ? '한 시간을 빌려 ' + (m + 60 - sub) + '분, 시는 하나 줄어요' : (m - sub) + '분, 시는 그대로', '답: ' + timeText(to.h, to.m)]
+  });
+});
+
+/* 6) 시작한 시각 */
+GENS[4].push(function(lv){
+  const endH = R(2, 8);
+  const dur = pick([20, 25, 30, 35, 40, 45, 50]);
+  const start = addMinutes(endH, 0, -dur);
+  return choiceQ({
+    id:'u4_start_' + endH + '_' + dur, unit:4, tag:'시작한 시각',
+    text:'[[' + dur + '분]] 동안 그림을 그렸더니 [[' + endH + '시]]가 되었습니다. 그림을 시작한 시각은 몇 시 몇 분일까요?',
+    visual:'<div class="clock-wrap">' + clockBox(endH, 0, '끝난 시각') + '</div>',
+    choices: timeChoices(start.h, start.m),
+    answer: timeText(start.h, start.m),
+    hint1: hintMinuteMove(endH, 0, -dur),
+    hint2: '끝난 시각에서 ' + dur + '분을 거꾸로 돌려요.',
+    solution: [endH + '시에서 ' + dur + '분 전', '= ' + timeText(start.h, start.m)]
+  });
+});
+
+/* 7) 걸린 시간 */
+GENS[4].push(function(lv){
+  const h1 = pick([9, 10, 11]);
+  const m1 = pick([0, 10, 20, 30]);
+  const m2 = pick([0, 10, 20, 30, 40]);
+  const h2 = h1 + R(1, 2);
+  const mins = (h2 - h1) * 60 + (m2 - m1);
+  const good = durationText(mins);
+  const endLabel = (h2 % 12 === 0 ? 12 : h2 % 12) + '시' + (m2 ? ' ' + m2 + '분' : '');
+  const startLabel = h1 + '시' + (m1 ? ' ' + m1 + '분' : '');
+  return choiceQ({
+    id:'u4_dur_' + h1 + '_' + m1 + '_' + h2 + '_' + m2, unit:4, tag:'걸린 시간',
+    text:'야구 경기가 오전 [[' + startLabel + ']]에 시작해서 오후 [[' + endLabel + ']]에 끝났습니다. 몇 시간 몇 분 동안 했을까요?',
+    visual:'<div class="clock-wrap">' + clockBox(h1, m1, '시작') + '<div style="align-self:center">→</div>' + clockBox(h2 % 12 === 0 ? 12 : h2 % 12, m2, '끝') + '</div>',
+    choices: mkChoices(good, [durationText(mins + 10), durationText(Math.max(5, mins - 10)), durationText(mins + 60)]),
+    answer: good,
+    hint1: '<div class="cap">먼저 <b>시간</b>만큼 흐르면 ' + h2 + '시 ' + m1 + '분! 거기서 몇 분 더 갔는지 세요.</div><div class="sort-row"><div class="sort-card" style="width:auto;padding:8px 10px;font-size:14px">' + h1 + '시 → ' + h2 + '시 = ' + (h2 - h1) + '시간</div><div class="sort-card" style="width:auto;padding:8px 10px;font-size:14px">' + m1 + '분 → ' + m2 + '분</div></div>',
+    hint2: '시간끼리, 분끼리 따로 빼 보세요.',
+    solution: [(h2 - h1) + '시간 ' + (m2 - m1) + '분', '= ' + good]
+  });
+});
+
+/* 8) 만난 시각 */
+GENS[4].push(function(lv){
+  const endH = pick([1, 2, 3]);
+  const durH = pick([1, 1, 2]);
+  const durM = pick([10, 20, 30, 40, 50]);
+  const total = durH * 60 + durM;
+  const start = addMinutes(endH + 12, 0, -total);
+  const good = timeText(start.h, start.m);
+  return choiceQ({
+    id:'u4_meet_' + endH + '_' + total, unit:4, tag:'만난 시각',
+    text:'[[' + durationText(total) + ']] 동안 친구를 만나고 [[' + endH + '시]]에 헤어졌습니다. 친구를 만난 시각은 몇 시 몇 분일까요?',
+    visual:'<div class="clock-wrap">' + clockBox(endH, 0, '헤어진 시각') + '</div>',
+    choices: timeChoices(start.h, start.m),
+    answer: good,
+    hint1: hintMinuteMove((endH + 12) % 12 || 12, 0, -total),
+    hint2: durationText(total) + ' 전을 거꾸로 세어 보세요.',
+    solution: [endH + '시에서 ' + durationText(total) + ' 전', '= ' + good]
+  });
+});
+
+/* 9) 달력 요일 */
+GENS[4].push(function(lv){
+  const months = [
+    { month:10, days:31, start:4 },
+    { month:6, days:30, start:1 },
+    { month:5, days:31, start:5 },
+    { month:11, days:30, start:0 }
+  ];
+  const mo = pick(months);
+  const d1 = R(1, 10);
+  const gap = R(7, 20);
+  const d2 = Math.min(mo.days, d1 + gap);
+  const dow1 = (mo.start + d1 - 1) % 7;
+  const dow2 = (mo.start + d2 - 1) % 7;
+  const good = WEEKDAYS[dow2];
+  return choiceQ({
+    id:'u4_cal_' + mo.month + '_' + d1 + '_' + d2, unit:4, tag:'달력',
+    text:mo.month + '월 [[' + d1 + '일]]이 ' + WEEKDAYS[dow1] + '입니다. ' + mo.month + '월 [[' + d2 + '일]]은 무슨 요일일까요?',
+    visual: calendarHtml(mo.month, mo.start, mo.days, [d1, d2]),
+    choices: mkChoices(good, shuffle(WEEKDAYS.filter(function(w){ return w !== good; })).slice(0, 3)),
+    answer: good,
+    hint1: '<div class="cap">7일마다 같은 요일이 와요. ' + (d2 - d1) + '일은 7일씩 ' + Math.floor((d2 - d1) / 7) + '번 + ' + ((d2 - d1) % 7) + '일이에요.</div>',
+    hint2: '7일씩 건너뛰면 요일이 그대로예요.',
+    solution: [d1 + '일이 ' + WEEKDAYS[dow1], (d2 - d1) + '일 뒤 → 7×' + Math.floor((d2 - d1) / 7) + ' + ' + ((d2 - d1) % 7), '답: ' + good]
+  });
+});
+
+/* 10) 주일과 일 */
+GENS[4].push(function(lv){
+  const weeks = R(2, 4);
+  const days = R(1, 6);
+  const total = weeks * 7 + days;
+  const good = weeks + '주일 ' + days + '일';
+  return choiceQ({
+    id:'u4_week_' + total, unit:4, tag:'주일과 일',
+    text:'[[' + total + '일]]은 몇 주일하고 며칠일까요?',
+    choices: mkChoices(good, [(weeks + 1) + '주일 ' + days + '일', weeks + '주일 ' + ((days + 1) % 7) + '일', (weeks - 1) + '주일 ' + (days + 7) + '일']),
+    answer: good,
+    hint1: '<div class="cap">1주일 = <b>7일</b>. ' + total + '일 안에 7일이 몇 번 들어가는지 세요.</div><div class="cap">7×' + weeks + '=' + (weeks * 7) + ' 이고 ' + days + '일 남아요.</div>',
+    hint2: '7일씩 묶어 보세요.',
+    solution: ['7 × ' + weeks + ' = ' + (weeks * 7) + '일', total + ' − ' + (weeks * 7) + ' = ' + days + '일', '답: ' + good]
+  });
+});
+
+/* 11) 개월과 년 */
+GENS[4].push(function(lv){
+  const years = R(1, 3);
+  const months = R(1, 11);
+  const total = years * 12 + months;
+  const good = years + '년 ' + months + '개월';
+  return choiceQ({
+    id:'u4_month_' + total, unit:4, tag:'개월과 년',
+    text:'[[' + total + '개월]]은 몇 년 몇 개월일까요?',
+    choices: mkChoices(good, [(years + 1) + '년 ' + months + '개월', years + '년 ' + (months + 1) + '개월', (years - 1) + '년 ' + (months + 12) + '개월']),
+    answer: good,
+    hint1: '<div class="cap">1년 = <b>12개월</b>. 12 × ' + years + ' = ' + (years * 12) + '개월, ' + months + '개월 남아요.</div>',
+    hint2: '12개월씩 묶으면 1년이에요.',
+    solution: ['12 × ' + years + ' = ' + (years * 12), total + ' − ' + (years * 12) + ' = ' + months, '답: ' + good]
+  });
+});
+
+/* 12) 30일·31일 */
+GENS[4].push(function(lv){
+  const set30 = [4, 6, 9, 11];
+  const set31 = [1, 3, 5, 7, 8, 10, 12];
+  const ask30 = Math.random() < 0.5;
+  const good = ask30 ? pick(set30) + '월' : pick(set31) + '월';
+  const wrongPool = ask30 ? set31 : set30;
+  const wrongs = shuffle(wrongPool).slice(0, 3).map(function(m){ return m + '월'; });
+  return choiceQ({
+    id:'u4_mdays_' + good, unit:4, tag:'달력의 날수',
+    text:(ask30 ? '30일까지 있는 달' : '31일까지 있는 달') + '은?',
+    choices: mkChoices(good, wrongs),
+    answer: good,
+    hint1: '<div class="hint-anim">' + knuckleSvg() + '<div class="cap">주먹을 쥐고 마디는 31일, 오목한 곳은 30일! (2월만 28일)</div>' +
+      '<div class="sort-row">' + [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].map(function(m){
+        const d = (m === 2) ? 28 : (set30.indexOf(m) >= 0 ? 30 : 31);
+        return '<div class="sort-card" style="width:auto;padding:3px 5px;font-size:11px' + (m === Number(good.replace('월', '')) ? ';border-color:#FF6B57;color:#FF6B57' : '') + '">' + m + '월<br>' + d + '</div>';
+      }).join('') + '</div></div>',
+    hint2:'31일까지 있는 달은 1·3·5·7·8·10·12월이에요.',
+    solution: ['31일: 1,3,5,7,8,10,12월', '30일: 4,6,9,11월', '답: ' + good]
+  });
+});
+
+/* 13) 날짜 더하기 */
+GENS[4].push(function(lv){
+  const cases = [
+    { from:21, month:11, add:15, days:30 },
+    { from:18, month:10, add:16, days:31 },
+    { from:12, month:9, add:25, days:30 },
+    { from:5, month:5, add:28, days:31 }
+  ];
+  const c = pick(cases);
+  let targetMonth = c.month, targetDay = c.from + c.add;
+  if(targetDay > c.days){ targetDay -= c.days; targetMonth = c.month === 12 ? 1 : c.month + 1; }
+  const good = targetMonth + '월 ' + targetDay + '일';
+  return choiceQ({
+    id:'u4_date_' + c.month + '_' + c.from + '_' + c.add, unit:4, tag:'날짜',
+    text:c.month + '월 [[' + c.from + '일]]에서 [[' + c.add + '일]]이 지나면 며칠일까요?',
+    choices: mkChoices(good, [(c.month) + '월 ' + (c.from + c.add) + '일', targetMonth + '월 ' + (targetDay + 1) + '일', targetMonth + '월 ' + Math.abs(targetDay - 1) + '일']),
+    answer: good,
+    hint1: '<div class="cap">' + c.month + '월은 ' + c.days + '일까지 있어요. 넘치면 다음 달로 넘어가요.</div><div class="cap">' + c.from + ' + ' + c.add + ' = ' + (c.from + c.add) + '일</div>',
+    hint2: c.days + '일을 넘으면 다음 달이에요.',
+    solution: [c.from + ' + ' + c.add + ' = ' + (c.from + c.add), (c.from + c.add) + ' > ' + c.days + ' 이니까 ' + c.days + '일을 빼요', '답: ' + good]
+  });
+});
+
+/* 14) 낮과 밤 시간 */
+GENS[4].push(function(lv){
+  const startH = pick([6, 7, 8, 9]);
+  const endH = pick([4, 5, 6]);
+  const mins = (12 - startH + endH) * 60;
+  const good = durationText(mins);
+  return choiceQ({
+    id:'u4_day_' + startH + '_' + endH, unit:4, tag:'하루의 시간',
+    text:'오전 [[' + startH + '시]]부터 오후 [[' + endH + '시]]까지는 몇 시간일까요?',
+    choices: mkChoices(good, [durationText(mins + 60), durationText(mins - 60), Math.abs(endH - startH) + '시간']),
+    answer: good,
+    hint1: '<div class="cap">오전 ' + startH + '시 → 낮 12시 = ' + (12 - startH) + '시간</div><div class="cap">낮 12시 → 오후 ' + endH + '시 = ' + endH + '시간</div>',
+    hint2: '낮 12시를 넘나드는지 꼭 확인하세요!',
+    solution: ['오전 ' + startH + '시 ~ 낮 12시: ' + (12 - startH) + '시간', '낮 12시 ~ 오후 ' + endH + '시: ' + endH + '시간', '합: ' + good]
+  });
+});
+
+/* 15) 버스 시간표 */
+GENS[4].push(function(lv){
+  const baseH = pick([9, 10, 11, 14]);
+  const m1 = pick([0, 10, 20, 30, 40]);
+  const gap = pick([15, 20, 25, 30, 35, 40]);
+  const m2 = m1 + gap;
+  const good = durationText(gap);
+  return choiceQ({
+    id:'u4_bus_' + baseH + '_' + m1 + '_' + gap, unit:4, tag:'걸린 시간',
+    text:'버스가 ' + baseH + '시 [[' + m1 + '분]]에 출발해서 ' + (m2 >= 60 ? (baseH + 1) + '시 ' + (m2 - 60) + '분' : baseH + '시 ' + m2 + '분') + '에 도착했습니다. 버스가 달린 시간은?',
+    choices: mkChoices(good, [durationText(gap + 5), durationText(gap - 5), durationText(gap + 60)]),
+    answer: good,
+    hint1: '<div class="cap">' + m1 + '분에서 ' + gap + '분이 흐르면 ' + (m1 + gap) + '분! 60분이 넘으면 시가 하나 커져요.</div>',
+    hint2: '분끼리 빼 보세요. ' + (m2 >= 60 ? '시가 넘어갔어요!' : ''),
+    solution: [m2 >= 60 ? '60분을 넘어 ' + (baseH + 1) + '시 ' + (m2 - 60) + '분' : baseH + '시 ' + m2 + '분', '걸린 시간: ' + good]
+  });
+});
+
+/* 16) 하루는 몇 시간 */
+GENS[4].push(function(lv){
+  const items = [
+    { q:'하루는 몇 시간일까요?', good:'24시간', wrongs:['12시간', '20시간', '30시간'] },
+    { q:'1시간은 몇 분일까요?', good:'60분', wrongs:['30분', '100분', '50분'] },
+    { q:'1년은 몇 개월일까요?', good:'12개월', wrongs:['10개월', '24개월', '365개월'] },
+    { q:'1주일은 몇 일일까요?', good:'7일', wrongs:['5일', '10일', '30일'] }
+  ];
+  const it = pick(items);
+  return choiceQ({
+    id:'u4_basic_' + it.good, unit:4, tag:'시간의 단위',
+    text:it.q,
+    choices: mkChoices(it.good, it.wrongs),
+    answer: it.good,
+    hint1: '<div class="cap">1일 = 24시간, 1시간 = 60분, 1주일 = 7일, 1년 = 12개월</div>',
+    hint2: '시계와 달력을 떠올려 보세요.',
+    solution: ['답: ' + it.good]
+  });
+});
+/* =========================================================
+   5단원 · 표와 그래프
+   ========================================================= */
+
+const SURVEYS = [
+  { title:'좋아하는 과일', labels:['사과', '귤', '포도', '딸기'] },
+  { title:'좋아하는 운동', labels:['축구', '야구', '농구', '수영'] },
+  { title:'좋아하는 계절', labels:['봄', '여름', '가을', '겨울'] },
+  { title:'기르고 싶은 동물', labels:['강아지', '고양이', '토끼', '햄스터'] },
+  { title:'좋아하는 색', labels:['빨강', '파랑', '노랑', '초록'] }
+];
+function surveyWithCounts(){
+  const s = pick(SURVEYS);
+  const counts = [];
+  for(let i = 0; i < s.labels.length; i++) counts.push(R(2, 8));
+  return { s:s, counts:counts };
+}
+function surveyTable(s, counts, qIndex){
+  const rows = [];
+  let total = 0;
+  for(let i = 0; i < s.labels.length; i++){
+    const v = counts[i];
+    total += v;
+    rows.push([s.labels[i], (qIndex === i ? '?' : v + '명')]);
+  }
+  rows.push(['합계', fmt(total) + '명']);
+  return tableHtml(['항목', '학생 수'], rows);
+}
+
+/* 1) 표에서 가장 많은 것 */
+GENS[5].push(function(lv){
+  const data = surveyWithCounts();
+  const max = Math.max.apply(null, data.counts);
+  const idx = data.counts.indexOf(max);
+  return choiceQ({
+    id:'u5_most_' + data.s.title + '_' + data.counts.join(''), unit:5, tag:'표 읽기',
+    text:data.s.title + '을 조사한 표입니다. 가장 많은 학생이 고른 것은?',
+    visual: surveyTable(data.s, data.counts, -1),
+    choices: mkChoices(data.s.labels[idx], shuffle(data.s.labels.filter(function(l){ return l !== data.s.labels[idx]; })).slice(0, 3)),
+    answer: data.s.labels[idx] + ' (' + max + '명)',
+    hint1: '<div class="cap">표에서 <b>가장 큰 수</b>를 찾아보세요. ' + data.s.labels[idx] + '이 ' + max + '명으로 가장 많아요.</div>',
+    hint2: '숫자를 크기순으로 늘어놓아 보세요.',
+    solution: [data.s.labels.map(function(l, i){ return l + ' ' + data.counts[i] + '명'; }).join(' / '), '가장 많은 것: ' + data.s.labels[idx]]
+  });
+});
+
+/* 2) 표의 빠진 칸 (합계 이용) */
+GENS[5].push(function(lv){
+  const data = surveyWithCounts();
+  const total = data.counts.reduce(function(a, b){ return a + b; }, 0);
+  const qi = R(0, data.s.labels.length - 1);
+  const ans = data.counts[qi];
+  return choiceQ({
+    id:'u5_miss_' + data.s.title + '_' + qi + '_' + data.counts.join(''), unit:5, tag:'빠진 칸 찾기',
+    text:data.s.title + ' 표에서 [[' + data.s.labels[qi] + ']] 칸이 지워졌습니다. 합계가 ' + total + '명일 때 지워진 수는?',
+    visual: surveyTable(data.s, data.counts, qi),
+    choices: numChoices(ans, [1, -1, 2, -2, 10]),
+    answer: ans + '명',
+    hint1: '<div class="cap">합계에서 나머지 항목을 모두 빼면 돼요.</div><div class="cap">' + total + ' − (' + data.s.labels.filter(function(l, i){ return i !== qi; }).map(function(l, i2){ const ii = data.s.labels.indexOf(l); return data.counts[ii]; }).join(' + ') + ') = ' + ans + '</div>',
+    hint2: total + '명에서 다른 항목을 다 빼 보세요.',
+    solution: ['합계 ' + total + '명', '나머지 항목을 더하면 ' + (total - ans) + '명', total + ' − ' + (total - ans) + ' = ' + ans + '명']
+  });
+});
+
+/* 3) 그래프 읽기 */
+GENS[5].push(function(lv){
+  const data = surveyWithCounts();
+  const max = Math.max.apply(null, data.counts);
+  const min = Math.min.apply(null, data.counts);
+  const idx = data.counts.indexOf(max);
+  return choiceQ({
+    id:'u5_graph_' + data.counts.join(''), unit:5, tag:'그래프 읽기',
+    text:'그래프에서 가장 많은 학생이 고른 것은 몇 명일까요?',
+    visual: graphStatic(data.s.labels, data.counts),
+    choices: numChoices(max, [1, -1, 2, -2]),
+    answer: max + '명',
+    hint1: hintGraph(data.s.labels, data.counts, max, ['가장 긴 막대를 찾아요.', '한 칸은 1명!']),
+    hint2: '가장 높이 쌓인 막대를 보세요.',
+    solution: ['가장 긴 막대: ' + data.s.labels[idx], '칸 수를 세면 ' + max + '명']
+  });
+});
+
+/* 4) 그래프 직접 채우기 */
+GENS[5].push(function(lv){
+  const data = surveyWithCounts();
+  const max = Math.max.apply(null, data.counts);
+  return {
+    id:'u5_fill_' + data.counts.join(''), unit:5, type:'graphfill', tag:'그래프 채우기',
+    text:'표를 보고 그래프를 똑같이 채워 보세요. 첫 번째 막대는 이미 채워져 있어요.',
+    visual: surveyTable(data.s, data.counts, -1),
+    build:{ labels:data.s.labels, counts:data.counts, max:max, prefill:1 },
+    answer: data.s.labels.map(function(l, i){ return l + ' ' + data.counts[i] + '명'; }).join(', '),
+    hint1: hintGraph(data.s.labels, data.counts, max, ['표의 수만큼 ×를 찍어요.', '한 칸 = 1명!']),
+    hint2: '표의 숫자를 하나씩 세면서 눌러 보세요.',
+    solution: data.s.labels.map(function(l, i){ return l + ': ' + data.counts[i] + '칸'; }),
+    speak:'표를 보고 그래프를 똑같이 채워 보세요.'
+  };
+});
+
+/* 5) 찢어진 그래프 (조건 추론) */
+GENS[5].push(function(lv){
+  const a = R(5, 9);
+  const gap = pick([1, 2, 3]);
+  const b = a - gap;
+  const labels = ['A반', 'B반'];
+  const shown = [a, b];
+  const ans = b;
+  return choiceQ({
+    id:'u5_torn_' + a + '_' + gap, unit:5, tag:'찢어진 그래프',
+    text:'그래프가 찢어져 B반 막대가 보이지 않습니다. [[' + 'B반은 A반보다 ' + gap + '명이 적습니다' + ']]. B반은 몇 명일까요?',
+    visual: graphStatic(['A반', 'B반'], [a, -1], a) + '<div class="cap" style="text-align:center;font-size:12px;color:var(--ink-soft)">B반 막대는 찢어져 없어요</div>',
+    choices: numChoices(ans, [gap, -gap, 1, -1, 2]),
+    answer: ans + '명',
+    hint1: hintGraph(['A반', 'B반'], [a, b], a, ['A반은 ' + a + '명', 'B반은 A반보다 ' + gap + '명 적어요', '그래서 ' + a + ' − ' + gap + ' = ' + b + '명!']),
+    hint2: 'A반 ' + a + '명에서 ' + gap + '명을 빼요.',
+    solution: ['A반 = ' + a + '명', 'B반 = A반 − ' + gap + ' = ' + b + '명']
+  });
+});
+
+/* 6) 두 반 비교 */
+GENS[5].push(function(lv){
+  const a = R(4, 9);
+  const b = a + pick([1, 2, 3]);
+  const diff = b - a;
+  const good = 'B반이 ' + diff + '명 더 많아요';
+  return choiceQ({
+    id:'u5_cmp_' + a + '_' + b, unit:5, tag:'표 비교',
+    text:'두 반 학생 수를 조사한 표입니다. 알맞은 말은?',
+    visual: tableHtml(['반', '학생 수'], [['A반', a + '명'], ['B반', b + '명']]),
+    choices: mkChoices(good, ['A반이 ' + diff + '명 더 많아요', 'B반이 ' + (diff + 1) + '명 더 많아요', '두 반이 같아요']),
+    answer: good,
+    hint1: '<div class="cap">B반 ' + b + '명 − A반 ' + a + '명 = ' + diff + '명</div>',
+    hint2: '큰 수에서 작은 수를 빼면 차이가 나와요.',
+    solution: [b + ' − ' + a + ' = ' + diff, good]
+  });
+});
+
+/* 7) 그래프 → 표 */
+GENS[5].push(function(lv){
+  const data = surveyWithCounts();
+  const qi = R(0, data.s.labels.length - 1);
+  return choiceQ({
+    id:'u5_g2t_' + data.counts.join('') + '_' + qi, unit:5, tag:'그래프를 표로',
+    text:'그래프를 표로 나타낼 때, [[' + data.s.labels[qi] + ']] 칸에 알맞은 수는?',
+    visual: graphStatic(data.s.labels, data.counts),
+    choices: numChoices(data.counts[qi], [1, -1, 2, -2]),
+    answer: data.counts[qi] + '명',
+    hint1: hintGraph(data.s.labels, data.counts, Math.max.apply(null, data.counts), [data.s.labels[qi] + ' 막대의 칸을 세어 보세요.']),
+    hint2: '막대의 칸 수를 하나씩 세어 보세요.',
+    solution: [data.s.labels[qi] + ' 막대는 ' + data.counts[qi] + '칸', '= ' + data.counts[qi] + '명']
+  });
+});
+
+/* 8) 합계 구하기 */
+GENS[5].push(function(lv){
+  const data = surveyWithCounts();
+  const total = data.counts.reduce(function(a, b){ return a + b; }, 0);
+  return choiceQ({
+    id:'u5_total_' + data.counts.join(''), unit:5, tag:'합계',
+    text:'표의 합계 칸에 알맞은 수는?',
+    visual: tableHtml(['항목', '학생 수'], data.s.labels.map(function(l, i){ return [l, data.counts[i] + '명']; }).concat([['합계', '?']])),
+    choices: numChoices(total, [1, -1, 2, -2, 10]),
+    answer: total + '명',
+    hint1: '<div class="cap">모든 항목을 더하면 합계! ' + data.counts.join(' + ') + ' = ' + total + '</div>',
+    hint2: '차례대로 더해 보세요.',
+    solution: [data.counts.join(' + ') + ' = ' + total + '명']
+  });
+});
+/* =========================================================
+   6단원 · 규칙 찾기 (무늬·쌓기·표)
+   ========================================================= */
+
+const SHAPE_NAMES = { circle:'동그라미', triangle:'세모', square:'네모', star:'별', heart:'하트', diamond:'마름모' };
+function shapeChoices(correctKind, wrongKinds, colors){
+  const list = [{ t:SHAPE_NAMES[correctKind] || '모양', h:shapeSvg(correctKind, colors[0], 38), ok:true }];
+  wrongKinds.forEach(function(k, i){
+    if(k !== correctKind) list.push({ t:SHAPE_NAMES[k] || '모양', h:shapeSvg(k, colors[(i + 1) % colors.length], 38), ok:false });
+  });
+  return shuffle(list).slice(0, 4);
+}
+function stairsHtml(levels){
+  let h = '<div style="display:flex;align-items:flex-end;gap:8px;justify-content:center;padding:10px">';
+  for(let lv = 1; lv <= levels; lv++){
+    h += '<div style="display:flex;flex-direction:column;gap:2px">';
+    for(let r = 0; r < lv; r++){
+      h += '<div style="width:14px;height:9px;border-radius:2px;background:#8E7DFF;border:1px solid rgba(0,0,0,.15)"></div>';
+    }
+    h += '</div>';
+  }
+  return h + '</div>';
+}
+
+/* 1) 무늬 다음 칸 */
+GENS[6].push(function(lv){
+  const kinds = shuffle(['circle', 'triangle', 'square', 'star', 'heart', 'diamond']);
+  const len = R(2, 3);
+  const pattern = kinds.slice(0, len);
+  const colors = ['#FF6B57', '#3FAEE0', '#FFC93C', '#8E7DFF', '#5CBF5C'];
+  const count = pick([6, 7, 8]);
+  const seq = [];
+  for(let i = 0; i < count; i++) seq.push(pattern[i % len]);
+  const ans = pattern[count % len];
+  const opts = shuffle(kinds.filter(function(k){ return k !== ans; })).slice(0, 3);
+  return choiceQ({
+    id:'u6_pattern_' + pattern.join('') + '_' + count, unit:6, tag:'무늬 규칙',
+    text:'무늬가 규칙대로 이어집니다. 빈칸에 올 모양은?',
+    visual: '<div style="display:flex;gap:6px;justify-content:center;flex-wrap:wrap;align-items:center">' +
+      seq.map(function(k, i){ return shapeSvg(k, colors[i % colors.length], 32); }).join('') +
+      '<span style="font-family:Jua;font-size:24px;color:#FF6B57">?</span></div>',
+    choices: shapeChoices(ans, opts, colors),
+    answer: SHAPE_NAMES[ans],
+    hint1: '<div class="cap">같은 <b>덩어리</b>가 몇 번 반복되는지 찾아보세요.</div><div class="sort-row">' +
+      pattern.map(function(k){ return '<div class="sort-card" style="width:auto;padding:4px 6px">' + shapeSvg(k, colors[0], 26) + '</div>'; }).join('') + '</div><div class="cap">이 덩어리가 계속 반복돼요!</div>',
+    hint2: '덩어리를 동그라미로 묶어 세어 보세요.',
+    solution: ['반복 덩어리: ' + pattern.map(function(k){ return SHAPE_NAMES[k]; }).join(' → '), '답: ' + SHAPE_NAMES[ans]]
+  });
+});
+
+/* 2) 색깔 무늬 */
+GENS[6].push(function(lv){
+  const cols = shuffle(['#FF6B57', '#3FAEE0', '#FFC93C', '#5CBF5C', '#8E7DFF', '#F08FB5']);
+  const len = R(2, 3);
+  const pattern = cols.slice(0, len);
+  const count = pick([5, 6, 7]);
+  const seq = [];
+  for(let i = 0; i < count; i++) seq.push(pattern[i % len]);
+  const ans = pattern[count % len];
+  const opts = shuffle(cols.filter(function(c){ return c !== ans; })).slice(0, 3);
+  const COLOR_NAMES = { '#FF6B57':'빨강', '#3FAEE0':'파랑', '#FFC93C':'노랑', '#5CBF5C':'초록', '#8E7DFF':'보라', '#F08FB5':'분홍' };
+  const list = [{ t:COLOR_NAMES[ans] || '이 색', h:shapeSvg('circle', ans, 38), ok:true }];
+  opts.forEach(function(c, i){ list.push({ t:COLOR_NAMES[c] || '다른 색', h:shapeSvg('circle', c, 38), ok:false }); });
+  return choiceQ({
+    id:'u6_color_' + pattern.join('').replace(/#/g, '') + '_' + count, unit:6, tag:'색깔 규칙',
+    text:'색깔이 규칙대로 반복됩니다. 다음에 올 색은?',
+    visual:'<div style="display:flex;gap:6px;justify-content:center;flex-wrap:wrap">' +
+      seq.map(function(c){ return shapeSvg('circle', c, 30); }).join('') +
+      '<span style="font-family:Jua;font-size:24px;color:#FF6B57">?</span></div>',
+    choices: shuffle(list),
+    answer: (COLOR_NAMES[ans] || '이 색') + ' 동그라미',
+    hint1:'<div class="cap">색이 몇 개씩 묶여 반복되는지 세어 보세요.</div>',
+    hint2:'색 덩어리의 첫 색으로 다시 시작해요.',
+    solution:['반복되는 색 묶음을 찾아요', '답: ' + ans]
+  });
+});
+
+/* 3) 계단 쌓기 */
+GENS[6].push(function(lv){
+  const start = R(1, 2);
+  const levels = 3;
+  const shown = [start, start + 1, start + 2];
+  const totalAt = function(n){ return n * (n + 1) / 2; };
+  const ans = totalAt(start + 3);
+  return choiceQ({
+    id:'u6_stairs_' + start, unit:6, tag:'쌓기 규칙',
+    text:'블록을 한 층씩 늘려 쌓았습니다. 다음 모양의 블록은 모두 몇 개일까요?',
+    visual: stairsHtml(start + 2) + '<div class="cap" style="text-align:center;font-size:12px;color:var(--ink-soft)">' + shown.map(function(n){ return n + '층: ' + totalAt(n) + '개'; }).join(' · ') + '</div>',
+    choices: numChoices(ans, [1, -1, 2, 3, -3]),
+    answer: ans + '개',
+    hint1:'<div class="cap">층이 하나 늘 때마다 블록이 몇 개씩 늘어나는지 세어 보세요.</div>' +
+      '<div class="sort-row">' + [0, 1, 2].map(function(i){
+        const n = start + i;
+        return '<div class="sort-card" style="width:auto;padding:6px 8px;font-size:13px">' + n + '층<br>' + totalAt(n) + '개</div>';
+      }).join('') + '</div><div class="cap">늘어나는 수: ' + [0, 1].map(function(i){ return totalAt(start + i + 1) - totalAt(start + i); }).join(', ') + ' …</div>',
+    hint2:'이전 모양에서 몇 개가 늘었는지 더해 보세요.',
+    solution:['3층: ' + totalAt(start + 2) + '개', '4층에서는 ' + (start + 3) + '개가 더 늘어요' , totalAt(start + 2) + ' + ' + (start + 3) + ' = ' + ans + '개']
+  });
+});
+
+/* 4) 수의 규칙 */
+GENS[6].push(function(lv){
+  const step = pick([2, 3, 4, 5]);
+  const start = R(1, 6);
+  const seq = [start, start + step, start + step * 2, start + step * 3];
+  const ans = start + step * 4;
+  return choiceQ({
+    id:'u6_num_' + start + '_' + step, unit:6, tag:'수의 규칙',
+    text:'수의 규칙을 찾아 빈칸에 알맞은 수를 구해 보세요.',
+    visual:'<div class="sort-row">' + seq.map(function(v){ return '<div class="sort-card" style="width:auto;padding:8px 12px;font-size:18px;animation:none">' + v + '</div>'; }).join('') + '<div class="sort-card win" style="width:auto;padding:8px 12px;font-size:18px">?</div></div>',
+    choices: numChoices(ans, [step, -step, 1, -1, 2]),
+    answer: ans + '',
+    hint1:'<div class="cap">옆으로 갈 때 얼마씩 커지는지 보세요. ' + seq[0] + ' → ' + seq[1] + ' 는 <b>+' + step + '</b>!</div>',
+    hint2:'두 수의 차이를 구해 보세요.',
+    solution:[seq[1] + ' − ' + seq[0] + ' = ' + step + '씩 커져요', seq[3] + ' + ' + step + ' = ' + ans]
+  });
+});
+
+/* 5) 덧셈표 규칙 */
+GENS[6].push(function(lv){
+  const base = R(1, 5);
+  const r = R(1, 4), c = R(1, 4);
+  const ans = (base + r) + (base + c);
+  const head = ['+'];
+  for(let i = 1; i <= 4; i++) head.push(String(base + i));
+  const rows = [];
+  for(let i = 1; i <= 4; i++){
+    const row = [String(base + i)];
+    for(let j = 1; j <= 4; j++) row.push((i === r && j === c) ? '?' : String((base + i) + (base + j)));
+    rows.push(row);
+  }
+  return choiceQ({
+    id:'u6_add_' + base + '_' + r + '_' + c, unit:6, tag:'덧셈표 규칙',
+    text:'덧셈표에서 [[' + '?' + ']] 칸에 알맞은 수는?',
+    visual: tableHtml(head, rows),
+    choices: numChoices(ans, [1, -1, 2, -2, 10]),
+    answer: String(ans),
+    hint1:'<div class="cap">표의 맨 위 수와 맨 왼쪽 수를 더하면 칸의 수가 돼요!</div><div class="cap">' + (base + r) + ' + ' + (base + c) + ' = ' + ans + '</div>',
+    hint2:'가로줄 머리와 세로줄 머리를 더해요.',
+    solution:[(base + r) + ' + ' + (base + c) + ' = ' + ans]
+  });
+});
+
+/* 6) 곱셈표 규칙 */
+GENS[6].push(function(lv){
+  const base = R(2, 5);
+  const r = R(1, 4), c = R(1, 4);
+  const ans = (base + r) * (base + c);
+  const head = ['×'];
+  for(let i = 1; i <= 4; i++) head.push(String(base + i));
+  const rows = [];
+  for(let i = 1; i <= 4; i++){
+    const row = [String(base + i)];
+    for(let j = 1; j <= 4; j++) row.push((i === r && j === c) ? '?' : String((base + i) * (base + j)));
+    rows.push(row);
+  }
+  return choiceQ({
+    id:'u6_mul_' + base + '_' + r + '_' + c, unit:6, tag:'곱셈표 규칙',
+    text:'곱셈표에서 [[' + '?' + ']] 칸에 알맞은 수는?',
+    visual: tableHtml(head, rows),
+    choices: numChoices(ans, [1, -1, base, -base, 2]),
+    answer: String(ans),
+    hint1:'<div class="cap">맨 위 수와 맨 왼쪽 수를 <b>곱하면</b> 칸의 수가 돼요. ' + (base + r) + ' × ' + (base + c) + ' = ' + ans + '</div>',
+    hint2:'가로줄 머리와 세로줄 머리를 곱해요.',
+    solution:[(base + r) + ' × ' + (base + c) + ' = ' + ans]
+  });
+});
+
+/* 7) 규칙 설명 고르기 */
+GENS[6].push(function(lv){
+  const step = pick([2, 3, 5, 10]);
+  const start = R(1, 9);
+  const seq = [start, start + step, start + step * 2, start + step * 3, start + step * 4];
+  const good = step + '씩 커지는 규칙';
+  return choiceQ({
+    id:'u6_rule_' + start + '_' + step, unit:6, tag:'규칙 설명',
+    text:'[' + seq.join(', ') + '] 와 같이 이어지는 수의 규칙은?',
+    choices: mkChoices(good, [step + '씩 작아지는 규칙', (step + 1) + '씩 커지는 규칙', '두 배씩 커지는 규칙']),
+    answer: good,
+    hint1:'<div class="cap">' + seq[0] + ' → ' + seq[1] + ' 는 ' + step + '만큼 커졌어요. 다음도 같은지 확인!</div>',
+    hint2:'이웃한 두 수의 차이를 구해 보세요.',
+    solution:[seq[1] + ' − ' + seq[0] + ' = ' + step, '같은 크기씩 커지고 있어요', '답: ' + good]
+  });
+});
+/* =========================================================
+   화면 이동 · 라운드 · 채점 · 보상
+   ========================================================= */
+const SCREENS = ['home', 'unit', 'quiz', 'clear', 'book', 'wrong'];
+let current = null;
+
+function hexA(hex, a){
+  const n = parseInt(String(hex).replace('#', ''), 16);
+  return 'rgba(' + ((n >> 16) & 255) + ',' + ((n >> 8) & 255) + ',' + (n & 255) + ',' + a + ')';
+}
+function show(name){
+  SCREENS.forEach(function(id){
+    const el = document.getElementById('screen-' + id);
+    if(el) el.classList.toggle('is-active', id === name);
+  });
+  stopSpeak();
+  try{ window.scrollTo(0, 0); }catch(e){}
+}
+function updateWallet(){
+  const s = document.getElementById('starCount');
+  const c = document.getElementById('coinCount');
+  if(s) s.textContent = state.stars;
+  if(c) c.textContent = state.coins;
+  const bc = document.getElementById('bookCount');
+  if(bc) bc.textContent = state.collection.length + '/' + CREATURES.length;
+  const bc2 = document.getElementById('bookCount2');
+  if(bc2) bc2.textContent = state.collection.length;
+  const wc = document.getElementById('wrongCount');
+  if(wc) wc.textContent = state.wrong.length;
+  const wc2 = document.getElementById('wrongCount2');
+  if(wc2) wc2.textContent = state.wrong.length;
+}
+
+/* ---------------- 지도 ---------------- */
+function renderMap(){
+  const map = document.getElementById('map');
+  if(!map) return;
+  map.innerHTML = UNITS.map(function(u){
+    const us = state.units[String(u.id)] || { rounds:0, solved:0, stars:0 };
+    const pct = Math.min(100, Math.round((us.rounds / 6) * 100));
+    return '<button class="island" data-unit="' + u.id + '" style="--tone:' + u.tone + ';--tint:' + hexA(u.tone, .16) + '">' +
+      '<span class="island-emoji">' + u.emoji + '</span>' +
+      '<div class="island-body">' +
+        '<div class="island-top"><span class="island-no">' + u.id + '단원</span><span class="island-name">' + u.name + '</span></div>' +
+        '<div class="island-desc">' + u.place + ' · ' + u.desc + '</div>' +
+        '<div class="island-bar"><i style="width:' + pct + '%"></i></div>' +
+        '<div class="island-meta"><span>' + us.rounds + '라운드 · ' + us.solved + '문제</span><span>⭐ ' + us.stars + '</span></div>' +
+      '</div></button>';
+  }).join('');
+  updateWallet();
+}
+
+/* ---------------- 단원 화면 ---------------- */
+function openUnit(id){
+  const u = unitById(id);
+  const el = document.getElementById('unitTitle');
+  if(el) el.textContent = u.id + '단원 · ' + u.name;
+  const panel = document.getElementById('conceptPanel');
+  if(panel) panel.style.setProperty('--tone', u.tone);
+  const c = CONCEPTS[id];
+  document.getElementById('conceptTitle').textContent = c ? c.title : '개념 놀이';
+  document.getElementById('conceptLead').textContent = c ? c.lead : '';
+  document.getElementById('conceptHintLine').textContent = c ? c.hintLine : '';
+  const body = document.getElementById('conceptBody');
+  body.innerHTML = '';
+  if(c) c.render(body);
+  const us = state.units[String(id)] || { rounds:0, solved:0, stars:0 };
+  document.getElementById('unitStars').textContent = us.stars;
+  document.getElementById('unitStat').textContent = us.rounds + '라운드 클리어 · ' + us.solved + '문제 해결';
+  const sb = document.getElementById('startRoundBtn');
+  sb.textContent = us.rounds === 0 ? '탐험 시작! (5문제)' : '한 라운드 더! (5문제)';
+  current = { unit:id };
+  show('unit');
+}
+
+/* ---------------- 라운드 만들기 ---------------- */
+function makeRound(unit, n){
+  const gens = GENS[unit] || [];
+  const used = {};
+  const out = [];
+  const levels = [1, 1, 2, 2, 3];
+  let guard = 0;
+  while(out.length < n && guard++ < 300){
+    const level = levels[Math.min(out.length, levels.length - 1)];
+    const q = gens[Math.floor(Math.random() * gens.length)](level);
+    if(!q || used[q.id]) continue;
+    used[q.id] = 1;
+    state.seen[q.id] = (state.seen[q.id] || 0) + 1;
+    out.push(q);
+  }
+  return out;
+}
+function startRound(unit){
+  const qs = makeRound(unit, 5);
+  current = { unit:unit, qs:qs, idx:0, correct:0, streak:0, combo:0, hints:0, retry:false, firstWrong:0, answered:false };
+  show('quiz');
+  renderQuestion();
+}
+function startRetry(){
+  if(!state.wrong.length){ show('wrong'); return; }
+  const qs = state.wrong.slice(0, 5).map(function(q){ return q; });
+  current = { unit:qs[0].unit, qs:qs, idx:0, correct:0, streak:0, combo:0, hints:0, retry:true, firstWrong:0, answered:false };
+  show('quiz');
+  renderQuestion();
+}
+
+/* ---------------- 문제 화면 ---------------- */
+const PRAISE = ['완벽해요!', '정답이에요!', '와, 멋져요!', '정말 잘했어요!', '역시 민서!', '해냈어요!'];
+function renderQuestion(){
+  const q = current.qs[current.idx];
+  if(!q){ if(!current.finished) finishRound(); return; }
+  current.answered = false;
+  current.firstWrong = 0;
+  current.hintLevel = 0;
+  current.picks = [];
+  current.sel = [];
+  current.filled = null;
+  const u = unitById(q.unit);
+  document.getElementById('qTag').textContent = u.id + '단원 ' + u.name + ' · ' + (q.confidence ? '자신감 회복 문제' : q.tag);
+  document.getElementById('qText').innerHTML = rich(q.text);
+  document.getElementById('qVisual').innerHTML = q.visual || '';
+  document.getElementById('qAnswer').innerHTML = '';
+  const hintBox = document.getElementById('hintBox');
+  hintBox.hidden = true; hintBox.innerHTML = '';
+  const hintBtn = document.getElementById('hintBtn');
+  hintBtn.disabled = false; hintBtn.style.opacity = '';
+  hintBtn.textContent = '💡 도와줘!';
+  const check = document.getElementById('checkBtn');
+  check.hidden = true; check.textContent = '확인';
+  document.getElementById('roundLabel').textContent = (current.retry ? '오답 다시 도전' : (current.qs.filter(function(x){ return !x.confidence; }).length >= 5 ? '오늘의 탐험' : '탐험')) + ' · ' + (current.idx + 1) + '/' + current.qs.length;
+  const dots = document.getElementById('dots');
+  let dh = '';
+  for(let i = 0; i < current.qs.length; i++){
+    dh += '<i class="' + (i < current.idx ? 'done' : (i === current.idx ? 'now' : '')) + '"></i>';
+  }
+  dots.innerHTML = dh;
+  document.getElementById('quizStars').textContent = '⭐' + current.correct;
+  renderAnswer(q);
+  if(q.confidence){
+    setTimeout(function(){ speak('자신감 회복 문제예요. 쉬운 문제니까 천천히 해 봐요.'); }, 260);
+  }
+}
+
+function renderAnswer(q){
+  const box = document.getElementById('qAnswer');
+  const check = document.getElementById('checkBtn');
+  box.innerHTML = '';
+  if(q.type === 'choice'){
+    q.choices.forEach(function(c, i){
+      const b = document.createElement('button');
+      b.className = 'opt';
+      b.setAttribute('data-i', String(i));
+      b.innerHTML = '<span class="key">' + (i + 1) + '</span><span>' + (c.h ? c.h : esc(c.t)) + '</span>';
+      b.addEventListener('click', function(){ handleChoice(i, b); });
+      box.appendChild(b);
+    });
+  }
+  else if(q.type === 'money'){ renderMoney(q, box, check); }
+  else if(q.type === 'cardpick'){ renderCards(q, box, check); }
+  else if(q.type === 'graphfill'){ renderGraphFill(q, box, check); }
+}
+
+/* ---------- 돈 ---------- */
+function renderMoney(q, box, check){
+  const target = q.build.target;
+  box.innerHTML = '<div class="money-stage">' +
+    '<div>목표 <span class="money-target">' + fmt(target) + '원</span></div>' +
+    '<div class="money-total">지금 <b id="moneyNow">0</b>원</div>' +
+    '<div class="palette">' +
+      '<button class="bill b1000" data-add="1000">1,000<small>원</small></button>' +
+      '<button class="bill coin coin100" data-add="100">100</button>' +
+      '<button class="bill coin coin10" data-add="10">10</button>' +
+      '<button class="bill coin coin1" data-add="1">1</button>' +
+    '</div>' +
+    '<div class="picked" id="moneyPicked"></div>' +
+    '<div class="money-actions"><button class="mini-btn" data-undo="1">하나 빼기</button>' +
+    '<button class="mini-btn" data-clear="1">처음부터</button></div>' +
+    '</div>';
+  check.hidden = false;
+  function paint(){
+    const sum = current.picks.reduce(function(a, b){ return a + b; }, 0);
+    const now = document.getElementById('moneyNow');
+    if(now) now.textContent = fmt(sum);
+    const picked = box.querySelector('#moneyPicked');
+    picked.innerHTML = current.picks.map(function(v){
+      return '<span class="tag ' + (v === 1000 ? 'p1000' : 'coin') + '">' + fmt(v) + '원</span>';
+    }).join('');
+  }
+  box.querySelector('.palette').addEventListener('click', function(e){
+    const b = e.target.closest('[data-add]');
+    if(!b) return;
+    current.picks.push(Number(b.getAttribute('data-add')));
+    sndTap();
+    paint();
+  });
+  box.querySelector('.money-actions').addEventListener('click', function(e){
+    if(e.target.closest('[data-undo]')){ current.picks.pop(); sndTap(); paint(); }
+    if(e.target.closest('[data-clear]')){ current.picks = []; sndTap(); paint(); }
+  });
+  paint();
+}
+
+/* ---------- 수 카드 ---------- */
+function renderCards(q, box, check){
+  const cards = q.build.cards;
+  box.innerHTML = '<div class="cards-stage">' +
+    '<div class="cap" style="font-size:12.5px;color:var(--ink-soft)">카드 두 장을 골라 보세요</div>' +
+    '<div class="card-row">' + cards.map(function(v, i){
+      return '<button class="ncard" data-card="' + i + '">' + v + '</button>';
+    }).join('') + '</div>' +
+    '<div class="pick-readout" id="pickRead">두 장을 고르면 곱이 보여요</div></div>';
+  check.hidden = false;
+  function paint(){
+    $$('[data-card]', box).forEach(function(b){
+      b.classList.toggle('sel', current.sel.indexOf(Number(b.getAttribute('data-card'))) >= 0);
+    });
+    const read = box.querySelector('#pickRead');
+    if(current.sel.length === 2){
+      const a = cards[current.sel[0]], b = cards[current.sel[1]];
+      read.innerHTML = a + ' × ' + b + ' = <b>' + (a * b) + '</b>';
+    }else{
+      read.textContent = current.sel.length === 0 ? '두 장을 고르면 곱이 보여요' : '한 장 더 골라 보세요';
+    }
+  }
+  box.querySelector('.card-row').addEventListener('click', function(e){
+    const b = e.target.closest('[data-card]');
+    if(!b) return;
+    const i = Number(b.getAttribute('data-card'));
+    const at = current.sel.indexOf(i);
+    if(at >= 0) current.sel.splice(at, 1);
+    else{
+      if(current.sel.length >= 2) current.sel.shift();
+      current.sel.push(i);
+    }
+    sndTap();
+    paint();
+  });
+  paint();
+}
+
+/* ---------- 그래프 채우기 ---------- */
+function renderGraphFill(q, box, check){
+  const b = q.build;
+  const max = b.max;
+  const prefill = b.prefill || 0;
+  current.filled = b.counts.map(function(v, i){ return i < prefill ? v : 0; });
+  box.innerHTML = '<div class="graph-stage"><div class="gf-row" id="gfRow"></div></div><div class="cap" style="text-align:center;font-size:12px;color:var(--ink-soft);margin-top:6px">네모를 누르면 그 높이까지 채워져요. 다시 누르면 줄어요.</div>';
+  check.hidden = false;
+  function paint(){
+    const row = box.querySelector('#gfRow');
+    let h = '';
+    for(let c = 0; c < b.labels.length; c++){
+      h += '<div class="gf-col"><div class="gf-cells">';
+      for(let r = 0; r < max; r++){
+        const on = r < current.filled[c];
+        const locked = c < prefill;
+        h += '<div class="gf-cell' + (on ? ' on' : '') + (locked ? ' locked' : '') + '" data-c="' + c + '" data-r="' + r + '">' + (on ? '×' : '') + '</div>';
+      }
+      h += '</div><div class="gf-label">' + esc(b.labels[c]) + '</div><div class="gf-count">' + current.filled[c] + '</div></div>';
+    }
+    row.innerHTML = h;
+  }
+  box.querySelector('#gfRow').addEventListener('click', function(e){
+    const cell = e.target.closest('.gf-cell');
+    if(!cell || cell.classList.contains('locked')) return;
+    const c = Number(cell.getAttribute('data-c'));
+    const r = Number(cell.getAttribute('data-r'));
+    current.filled[c] = (current.filled[c] === r + 1) ? r : r + 1;
+    sndTap();
+    paint();
+  });
+  paint();
+}
+
+/* ---------------- 채점 ---------------- */
+function handleChoice(i, btn){
+  if(current.answered) return;
+  const q = current.qs[current.idx];
+  const c = q.choices[i];
+  if(c.ok){
+    current.answered = true;
+    btn.classList.add('correct');
+    sndCorrect();
+    finishQuestion(true);
+  }else{
+    sndWrong();
+    btn.classList.add('wrong');
+    setTimeout(function(){ btn.classList.remove('wrong'); }, 400);
+    btn.disabled = true;
+    btn.style.opacity = '.4';
+    current.firstWrong++;
+    if(current.firstWrong === 1){
+      showHint(1, true);
+      hintPulse();
+    }else{
+      current.answered = true;
+      $$('.opt', document.getElementById('qAnswer')).forEach(function(b, idx2){
+        if(q.choices[idx2] && q.choices[idx2].ok) b.classList.add('correct');
+      });
+      finishQuestion(false);
+    }
+  }
+}
+function checkInteractive(){
+  if(current.answered) return;
+  const q = current.qs[current.idx];
+  let ok = false;
+  if(q.type === 'money'){
+    const sum = current.picks.reduce(function(a, b){ return a + b; }, 0);
+    ok = sum === q.build.target;
+  }else if(q.type === 'cardpick'){
+    if(current.sel.length !== 2){ flashCheck('카드 두 장을 골라 주세요!'); return; }
+    const a = q.build.cards[current.sel[0]], b = q.build.cards[current.sel[1]];
+    ok = (a * b) === q.build.target;
+  }else if(q.type === 'graphfill'){
+    ok = q.build.counts.every(function(v, i){ return current.filled[i] === v; });
+  }
+  if(ok){
+    current.answered = true;
+    sndCorrect();
+    finishQuestion(true);
+  }else{
+    sndWrong();
+    current.firstWrong++;
+    if(current.firstWrong === 1){
+      showHint(1, true);
+      hintPulse();
+    }else{
+      current.answered = true;
+      finishQuestion(false);
+    }
+  }
+}
+function flashCheck(msg){
+  const b = document.getElementById('checkBtn');
+  b.textContent = msg;
+  b.style.background = '#FF6B57';
+  setTimeout(function(){ b.textContent = '확인'; b.style.background = ''; }, 1400);
+}
+function hintPulse(){
+  const h = document.getElementById('hintBtn');
+  h.style.animation = 'glowPulse 1.2s 2';
+  setTimeout(function(){ h.style.animation = ''; }, 2600);
+}
+
+/* ---------------- 힌트 사다리 ---------------- */
+function showHint(level, auto){
+  const q = current.qs[current.idx];
+  const box = document.getElementById('hintBox');
+  const btn = document.getElementById('hintBtn');
+  if(!q) return;
+  current.hintLevel = Math.max(current.hintLevel || 0, level);
+  current.hints = Math.max(current.hints || 0, level);
+  let html = '';
+  if(level === 1){
+    if(q.confidence) html = '<h4>💡 이렇게 하면 쉬워요</h4><div>' + (q.hint1 || '천천히 하나씩 세어 보세요.') + '</div>';
+    else html = '<h4>💡 그림 힌트</h4><div>' + (q.hint1 || '차근차근 그림처럼 생각해 보세요.') + '</div>';
+    if(auto) html = '<div class="hint-auto">아깝다! 💡 그림 힌트를 보고 같이 찾아볼까?</div>' + html;
+  }else if(level === 2){
+    if(q.type === 'choice'){
+      const idxs = q.choices.map(function(c, i){ return c.ok ? -1 : i; }).filter(function(i){ return i >= 0; });
+      const kill = shuffle(idxs).slice(0, q.choices.length <= 3 ? 1 : 2);
+      $$('.opt', document.getElementById('qAnswer')).forEach(function(b, i){
+        if(kill.indexOf(i) >= 0){ b.classList.add('dim'); b.disabled = true; }
+      });
+      html = '<h4>✂️ 반반 찬스</h4>' +
+        (q.hint2 && q.hint2 !== 'fifty' ? '<div style="margin-bottom:6px">' + q.hint2 + '</div>' : '') +
+        '<div>틀린 보기를 지웠어요. 남은 보기에서 골라 보세요!</div>';
+    }else{
+      html = '<h4>💡 한 번 더</h4><div>' + (q.hint2 || '') + '</div>';
+    }
+    btn.textContent = '🧭 같이 풀기';
+  }else{
+    html = '<h4>🧭 같이 풀어요</h4><ol>' + (q.solution || []).map(function(s){ return '<li>' + s + '</li>'; }).join('') + '</ol>';
+    btn.disabled = true; btn.style.opacity = '.5'; btn.textContent = '힌트 다 봤어요';
+  }
+  box.innerHTML = html;
+  box.hidden = false;
+  if(level === 1){
+    btn.textContent = q.type === 'choice' ? '✂️ 반반 찬스' : '💡 한 번 더';
+  }
+  // 거울 힌트 : 잠시 뒤 좌우 반전이 풀린다
+  const mirror = document.getElementById('mirrorCard');
+  if(mirror){
+    setTimeout(function(){
+      mirror.classList.add('flipped');
+      const n2 = document.getElementById('mirrorNote');
+      if(n2) n2.innerHTML = '거울을 들어냈더니 <b>이렇게</b> 보여요!';
+    }, 800);
+  }
+  if(!auto){
+    try{ box.scrollIntoView({ behavior:'smooth', block:'center' }); }catch(e){}
+  }
+}
+
+/* ---------------- 결과 시트 ---------------- */
+function finishQuestion(ok){
+  const q = current.qs[current.idx];
+  if(!q || current.finished) return;
+  const u = unitById(q.unit);
+  const us = unitState(q.unit);
+  const emoji = document.getElementById('sheetEmoji');
+  const title = document.getElementById('sheetTitle');
+  const body = document.getElementById('sheetBody');
+  const btn = document.getElementById('sheetBtn');
+  if(ok){
+    const combo = current.combo + 1;
+    const bonus = combo >= 3 ? 3 : 0;
+    state.stars += 1;
+    state.coins += 5 + bonus;
+    us.solved += 1;
+    us.stars += 1;
+    current.correct += 1;
+    current.combo = combo;
+    current.streak = 0;
+    removeWrong(q.id);
+    const praise = q.confidence ? '자신감 회복! ' + pick(PRAISE) : pick(PRAISE);
+    emoji.textContent = q.confidence ? '🌈' : (combo >= 3 ? '🔥' : '🎉');
+    title.innerHTML = praise + (combo >= 2 ? '<span class="combo-badge">' + combo + '콤보</span>' : '');
+    body.innerHTML = '<b>⭐ 1개 · 🪙 ' + (5 + bonus) + '개</b>를 받았어요.' +
+      (q.solution && q.solution.length ? '<div class="sol"><b>이렇게 풀어요</b><br>' + q.solution.join('<br>') + '</div>' : '');
+    sndCoin();
+    sparkle(window.innerWidth / 2, window.innerHeight * 0.55);
+  }else{
+    current.streak += 1;
+    current.combo = 0;
+    if(!current.retry) addWrong(q);
+    emoji.textContent = '🤝';
+    title.textContent = '괜찮아요, 같이 풀어 봐요';
+    body.innerHTML = '<div class="praise">여기까지 온 것만으로도 대단해요!</div>' +
+      '<div class="sol"><b>같이 풀어 보면</b><br>' + (q.solution || []).map(function(s, i){ return (i + 1) + '. ' + s; }).join('<br>') + '</div>' +
+      '<div style="margin-top:8px">정답은 <b>' + esc(q.answer) + '</b> 이에요.</div>';
+    sndWrong();
+  }
+  saveState();
+  updateWallet();
+  document.getElementById('quizStars').textContent = '⭐' + current.correct;
+  const sheet = document.getElementById('sheet');
+  sheet.hidden = false;
+  btn.textContent = (current.idx >= current.qs.length - 1) ? '라운드 마치기 →' : '다음 문제 →';
+  btn.onclick = function(){
+    sheet.hidden = true;
+    nextQuestion();
+  };
+}
+
+function nextQuestion(){
+  stopSpeak();
+  current.idx += 1;
+  if(current.idx >= current.qs.length){ finishRound(); return; }
+  if(current.streak >= 2 && !current.retry){
+    const q = makeRound(current.unit, 1)[0];
+    if(q){
+      q.confidence = true;
+      q.hint1 = q.hint1 || '그림처럼 하나씩 세어 보세요.';
+      current.qs.splice(current.idx, 0, q);
+      current.streak = 0;
+    }
+  }
+  renderQuestion();
+}
+
+/* ---------------- 라운드 끝 ---------------- */
+let pendingCreature = null;
+function finishRound(){
+  if(current.finished) return;
+  current.finished = true;
+  const unit = current.unit;
+  const us = unitState(unit);
+  us.rounds += 1;
+  state.rounds += 1;
+  let newCreature = null;
+  if(!current.retry) newCreature = unlockCreature();
+  pendingCreature = newCreature;
+  saveState();
+  updateWallet();
+  const u = unitById(unit);
+  document.getElementById('clearTitle').textContent = current.retry ? '오답 정리 완료!' : '라운드 클리어!';
+  document.getElementById('clearStats').innerHTML =
+    '<span class="st">⭐ ' + current.correct + '</span>' +
+    '<span class="st">🪙 ' + (current.correct * 5) + '</span>' +
+    '<span class="st">' + u.name + '</span>';
+  const card = document.getElementById('unlockCard');
+  if(newCreature){
+    card.innerHTML = '<h4>보물상자가 나타났어요!</h4>' +
+      '<div class="chest-wrap"><button class="chest-btn" id="chestBtn">🎁</button>' +
+      '<div class="chest-hint">눌러서 열어 보세요!</div></div>';
+    document.getElementById('chestBtn').addEventListener('click', function(){ openChest(newCreature); });
+  }else if(current.retry){
+    card.innerHTML = '<h4>오답을 다시 풀었어요</h4><div class="name">한 번 더 해내는 힘!</div><div class="fact">틀린 문제를 다시 맞히면 진짜 내 것이 돼요.</div>';
+  }else{
+    card.innerHTML = '<h4>친구를 모두 만났어요</h4><div class="name">보너스 코인 +20</div><div class="fact">도감이 가득 찼어요! 언제든 다시 놀러 와요.</div>';
+    state.coins += 20; saveState(); updateWallet();
+  }
+  const nextBtn = document.getElementById('nextRoundBtn');
+  nextBtn.textContent = current.retry ? '한 번 더 풀기' : '한 번 더!';
+  nextBtn.onclick = function(){ if(current.retry) startRetry(); else startRound(unit); };
+  show('clear');
+  sndFanfare();
+  confetti(46);
+}
+function openChest(item){
+  const c = item.c;
+  const card = document.getElementById('unlockCard');
+  const btn = document.getElementById('chestBtn');
+  if(btn) btn.classList.add('shaking');
+  setTimeout(function(){
+    sndFanfare();
+    confetti(30);
+    card.innerHTML = '<h4>' + (c.rare ? '희귀 친구가 깨어났어요! ★' : '새 친구가 깨어났어요!') + '</h4>' +
+      '<div class="reveal-creature" style="width:160px;margin:0 auto">' + creatureArt(c.kind, c.color) + '</div>' +
+      '<div class="name">' + c.name + '</div>' +
+      '<div class="fact">' + c.fact + '</div>' +
+      '<div class="cap" style="font-size:11.5px;color:var(--ink-faint);margin-top:6px">도감에서 언제든 만날 수 있어요</div>';
+    speak(c.name + '가 깨어났어요! ' + c.fact);
+  }, 950);
+}
+function unlockCreature(){
+  const pool = [];
+  for(let i = 0; i < CREATURES.length; i++){
+    if(state.collection.indexOf(CREATURES[i].name) < 0) pool.push({ c:CREATURES[i], i:i });
+  }
+  if(!pool.length) return null;
+  const item = pool[Math.floor(Math.random() * pool.length)];
+  state.collection.push(item.c.name);
+  saveState();
+  return item;
+}
+
+/* ---------------- 오답 노트 ---------------- */
+function addWrong(q){
+  const copy = JSON.parse(JSON.stringify(q));
+  copy.confidence = false;
+  state.wrong = state.wrong.filter(function(w){ return w.id !== q.id; });
+  state.wrong.unshift(copy);
+  if(state.wrong.length > 8) state.wrong = state.wrong.slice(0, 8);
+  saveState();
+  updateWallet();
+}
+function removeWrong(id){
+  const before = state.wrong.length;
+  state.wrong = state.wrong.filter(function(w){ return w.id !== id; });
+  if(state.wrong.length !== before){ saveState(); updateWallet(); }
+}
+function renderWrong(){
+  const wrap = document.getElementById('wrongWrap');
+  if(!state.wrong.length){
+    wrap.innerHTML = '<div class="empty-note">아직 오답이 없어요.<br>틀린 문제는 여기에 모여서<br>나중에 다시 도전할 수 있어요! 🌱</div>';
+    return;
+  }
+  wrap.innerHTML = '<div class="wrong-list">' + state.wrong.map(function(q){
+    const u = unitById(q.unit);
+    return '<div class="wrong-item"><div class="wt">' + u.id + '단원 · ' + esc(q.tag) + '</div>' +
+      '<div class="wx">' + rich(q.text) + '</div>' +
+      '<div class="wa">정답: <b>' + esc(q.answer) + '</b></div></div>';
+  }).join('') + '</div>' +
+    '<button class="primary round-retry" id="retryBtn">이 문제들 다시 도전! (' + Math.min(5, state.wrong.length) + '문제)</button>';
+  document.getElementById('retryBtn').onclick = startRetry;
+}
+
+/* ---------------- 도감 ---------------- */
+function renderBook(){
+  const grid = document.getElementById('bookGrid');
+  grid.innerHTML = CREATURES.map(function(c){
+    const owned = state.collection.indexOf(c.name) >= 0;
+    const u = unitById(c.unit);
+    return '<div class="crt' + (owned ? '' : ' locked') + '" style="--tone:' + u.tone + '">' +
+      '<span class="cunit">' + c.unit + '단원</span>' +
+      '<div class="art">' + creatureArt(c.kind, c.color) + '</div>' +
+      '<div class="cname">' + (owned ? c.name : '???') + '</div>' +
+      '<div class="cfact">' + (owned ? (c.rare ? '희귀★ ' : '') + c.fact : '라운드를 끝내면 깨어나요') + '</div></div>';
+  }).join('');
+  updateWallet();
+}
+
+/* ---------------- 이펙트 ---------------- */
+function confetti(n){
+  const colors = ['#FF6B57', '#FFC93C', '#3FAEE0', '#5CBF5C', '#8E7DFF', '#F08FB5'];
+  const wrap = document.createElement('div');
+  wrap.className = 'confetti';
+  for(let i = 0; i < n; i++){
+    const el = document.createElement('i');
+    el.style.left = (Math.random() * 100) + 'vw';
+    el.style.background = colors[Math.floor(Math.random() * colors.length)];
+    el.style.animationDuration = (1.5 + Math.random() * 1.6) + 's';
+    el.style.animationDelay = (Math.random() * 0.6) + 's';
+    wrap.appendChild(el);
+  }
+  document.body.appendChild(wrap);
+  setTimeout(function(){ if(wrap.parentNode) wrap.parentNode.removeChild(wrap); }, 3400);
+}
+function sparkle(x, y){
+  for(let i = 0; i < 9; i++){
+    const s = document.createElement('span');
+    s.className = 'sparkle';
+    s.textContent = pick(['✨', '⭐', '💫']);
+    s.style.left = (x + (Math.random() * 40 - 20)) + 'px';
+    s.style.top = (y + (Math.random() * 40 - 20)) + 'px';
+    s.style.setProperty('--dx', (Math.random() * 200 - 100) + 'px');
+    s.style.setProperty('--dy', (Math.random() * -180 - 20) + 'px');
+    document.body.appendChild(s);
+    setTimeout(function(){ if(s.parentNode) s.parentNode.removeChild(s); }, 1000);
+  }
+}
+/* =========================================================
+   시작 · 버튼 연결
+   ========================================================= */
+function currentQuestion(){ return current && current.qs ? current.qs[current.idx] : null; }
+
+function boot(){
+  state = loadState();
+  initTTS();
+  renderMap();
+  renderBook();
+  renderWrong();
+  updateWallet();
+
+  const soundBtn = document.getElementById('soundBtn');
+  if(soundBtn){
+    soundBtn.textContent = soundOn ? '🔊' : '🔇';
+    soundBtn.addEventListener('click', toggleSound);
+  }
+
+  document.getElementById('map').addEventListener('click', function(e){
+    const b = e.target.closest('[data-unit]');
+    if(!b) return;
+    sndTap();
+    openUnit(Number(b.getAttribute('data-unit')));
+  });
+
+  document.getElementById('openBook').addEventListener('click', function(){
+    renderBook(); sndTap(); show('book');
+  });
+  document.getElementById('openWrong').addEventListener('click', function(){
+    renderWrong(); sndTap(); show('wrong');
+  });
+  $$('[data-go]').forEach(function(b){
+    b.addEventListener('click', function(){
+      stopSpeak();
+      const target = b.getAttribute('data-go');
+      if(target === 'home'){ renderMap(); show('home'); }
+      else show(target);
+    });
+  });
+
+  document.getElementById('startRoundBtn').addEventListener('click', function(){
+    if(!current || !current.unit) return;
+    sndTap();
+    startRound(current.unit);
+  });
+
+  document.getElementById('readBtn').addEventListener('click', function(){
+    const q = currentQuestion();
+    if(!q) return;
+    const btn = document.getElementById('readBtn');
+    const text = q.speak || plain(q.text);
+    btn.classList.add('playing');
+    const done = speak(text, function(){ btn.classList.remove('playing'); });
+    if(!done){
+      btn.classList.remove('playing');
+      btn.textContent = '🔇 이 기기에서는 읽기가 안 돼요';
+      setTimeout(function(){ btn.textContent = '🔊 문제 읽어주기'; }, 2200);
+    }
+    if(!window.speechSynthesis){ btn.textContent = '🔇 읽기 지원 안 됨'; }
+  });
+
+  document.getElementById('hintBtn').addEventListener('click', function(){
+    if(!currentQuestion()) return;
+    const next = Math.min(3, (current.hintLevel || 0) + 1);
+    current.hintLevel = next;
+    sndTap();
+    showHint(next, false);
+  });
+
+  document.getElementById('checkBtn').addEventListener('click', function(){
+    checkInteractive();
+  });
+
+  let backArm = false;
+  document.getElementById('quizBack').addEventListener('click', function(){
+    const btn = document.getElementById('quizBack');
+    if(!backArm){
+      backArm = true;
+      btn.textContent = '↩';
+      btn.title = '한 번 더 누르면 지도로 돌아가요';
+      const q = document.getElementById('qTag');
+      const old = q.textContent;
+      q.textContent = '한 번 더 누르면 지도로 돌아가요 (이번 라운드는 저장 안 돼요)';
+      setTimeout(function(){
+        backArm = false;
+        btn.textContent = '←';
+        q.textContent = old;
+      }, 2600);
+    }else{
+      stopSpeak();
+      backArm = false;
+      btn.textContent = '←';
+      renderMap();
+      show('home');
+    }
+  });
+
+  document.addEventListener('visibilitychange', function(){
+    if(document.hidden) stopSpeak();
+  });
+
+  // 저장된 진행이 있으면 첫 화면에 살짝 안내
+  if(state.rounds > 0){
+    const foot = document.querySelector('.foot-note');
+    if(foot) foot.textContent = '지금까지 ' + state.rounds + '라운드 · ⭐' + state.stars + ' · 친구 ' + state.collection.length + '명';
+  }
+}
+
+if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+else boot();
+</script>
+</body>
+</html>
