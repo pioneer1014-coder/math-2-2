@@ -347,8 +347,6 @@ table.mini-table td.qmark{color:var(--coral);font-weight:900}
 @media (prefers-reduced-motion:reduce){
   *{animation-duration:.001s !important;transition-duration:.001s !important}
 }
-</style>
-<style>
 /* ---------- 애니메이션 힌트 / 보상 이펙트 ---------- */
 @keyframes blinkTick{0%,100%{opacity:.12}45%,55%{opacity:1}}
 @keyframes fadeStep{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
@@ -416,6 +414,130 @@ table.mini-table td.qmark{color:var(--coral);font-weight:900}
 /* 달력은 좁은 화면에서도 한 줄에 들어가게 */
 table.mini-table.cal-table{width:100%;table-layout:fixed}
 table.mini-table.cal-table th,table.mini-table.cal-table td{min-width:0;padding:4px 2px;font-size:12px}
+
+/* ---------- 지도 : 단계 점 ---------- */
+.island-stages{display:flex;align-items:center;gap:4px;margin-top:5px;flex-wrap:wrap}
+.island-stages i{width:13px;height:13px;border-radius:50%;border:2px solid var(--line);background:var(--paper-2);display:block}
+.island-stages i.on{background:var(--tone,var(--jungle));border-color:var(--tone,var(--jungle))}
+.island-stages i.gold{box-shadow:0 0 0 3px rgba(255,201,60,.35)}
+.island-stamp{font-size:10.5px;font-weight:800;color:var(--ink-faint);margin-left:3px}
+
+/* ---------- 누적 복습 카드 ---------- */
+.review-card{display:flex;align-items:center;gap:10px;width:100%;margin:14px 0 10px;padding:12px 14px;border-radius:20px;
+  text-align:left;background:linear-gradient(135deg,#FFF6DD,#E9F7FF 70%);border:3px solid var(--line);box-shadow:var(--shadow)}
+@media (prefers-color-scheme:dark){.review-card{background:linear-gradient(135deg,#3A3320,#20303A 70%)}}
+.review-card:active{transform:translateY(3px);box-shadow:var(--shadow-sm)}
+.review-card.done{background:linear-gradient(135deg,#E5F7E1,#F4FBEF);border-color:var(--leaf)}
+@media (prefers-color-scheme:dark){.review-card.done{background:linear-gradient(135deg,#22361F,#1E2E1B)}}
+.rc-emoji{flex:none;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font-size:23px;background:#fff;border:2px solid var(--line)}
+@media (prefers-color-scheme:dark){.rc-emoji{background:var(--paper-2)}}
+.rc-body{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.25}
+.rc-body b{font-family:var(--font-title);font-size:16.5px;font-weight:400}
+.rc-body small{font-size:11.5px;color:var(--ink-soft);margin-top:1px}
+.rc-go{flex:none;font-size:12px;font-weight:800;color:var(--jungle-deep);background:#fff;border:2px solid var(--line);border-radius:999px;padding:4px 9px}
+@media (prefers-color-scheme:dark){.rc-go{background:var(--paper-2)}}
+
+/* ---------- 문제 수 고르기 ---------- */
+.size-row{display:flex;align-items:center;gap:8px;margin:2px 0 12px;flex-wrap:wrap}
+.size-label{font-size:11.5px;font-weight:800;color:var(--ink-faint);letter-spacing:.01em}
+.seg{display:inline-flex;gap:4px;padding:4px;border-radius:999px;background:var(--paper);border:2px solid var(--line);box-shadow:var(--shadow-sm);flex-wrap:wrap}
+.seg button{padding:6px 11px;border-radius:999px;font-size:12.5px;font-weight:800;color:var(--ink-soft);white-space:nowrap}
+.seg button.on{background:var(--jungle);color:#fff;box-shadow:0 2px 0 rgba(0,0,0,.14)}
+
+/* ---------- 4단계 스테이지 ---------- */
+.unit-lead{font-size:13px;color:var(--ink-soft);padding:0 2px 2px;line-height:1.5}
+.unit-lead b{color:var(--jungle-deep)}
+.stage-list{display:flex;flex-direction:column;gap:10px}
+.stage-card{position:relative;padding:12px 13px 11px;border-radius:20px;background:var(--paper);border:3px solid var(--line);
+  box-shadow:var(--shadow);cursor:pointer;transition:transform .14s ease, box-shadow .14s ease;overflow:hidden}
+.stage-card::after{content:"";position:absolute;right:-30px;top:-30px;width:104px;height:104px;border-radius:50%;background:var(--tint,var(--sun-soft));opacity:.75;pointer-events:none}
+.stage-card:active{transform:translateY(3px);box-shadow:var(--shadow-sm)}
+.stage-card.stamped{border-color:var(--leaf)}
+.stage-card.here{border-color:var(--sun-deep);box-shadow:0 0 0 3px rgba(255,201,60,.28),var(--shadow)}
+.sc-top{position:relative;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.sc-emoji{font-size:20px;line-height:1}
+.sc-no{font-size:10.5px;font-weight:900;color:#fff;background:var(--tone,var(--jungle));padding:2px 8px;border-radius:999px}
+.sc-name{font-family:var(--font-title);font-size:17px}
+.sc-count{margin-left:auto;font-size:11px;font-weight:800;color:var(--ink-soft);background:var(--paper-2);border:1.5px solid var(--line);border-radius:999px;padding:2px 8px}
+.sc-desc{position:relative;font-size:12px;color:var(--ink-soft);margin-top:2px}
+.sc-bar{position:relative;height:8px;border-radius:999px;background:var(--line-soft);margin-top:8px;overflow:hidden}
+.sc-bar i{display:block;height:100%;width:0;border-radius:999px;background:var(--tone,var(--jungle));transition:width .5s ease}
+.sc-meta{position:relative;display:flex;align-items:center;gap:8px;margin-top:5px;font-size:11px;font-weight:700;color:var(--ink-faint);flex-wrap:wrap}
+.sc-meta .ok{color:var(--leaf);font-weight:900}
+.sc-meta .gold{color:var(--sun-deep);font-weight:900}
+.sc-repeat{position:relative;margin-top:8px;width:100%;padding:8px;border-radius:12px;font-size:12.5px;font-weight:800;
+  color:var(--jungle-deep);background:var(--jungle-soft);border:2px dashed rgba(31,138,112,.45)}
+.sc-repeat:active{transform:translateY(2px)}
+.unit-extra{display:flex;flex-direction:column;gap:8px;margin-top:2px}
+.ghost-btn.wide{width:100%}
+.concept-details{margin-top:6px;border-radius:20px;border:2px dashed var(--line);background:var(--paper-2);padding:2px 4px}
+.concept-details>summary{cursor:pointer;list-style:none;padding:11px 10px;font-family:var(--font-title);font-size:14px;color:var(--ink-soft)}
+.concept-details>summary::-webkit-details-marker{display:none}
+.concept-details[open]>summary{border-bottom:2px dashed var(--line);margin-bottom:4px}
+.concept-details .concept-panel{border:0;box-shadow:none;background:transparent}
+.clear-sub{font-size:13.5px;color:var(--ink-soft);margin-top:-4px}
+
+/* ---------- 학부모 모드 ---------- */
+.parent-entry{display:flex;justify-content:center;margin-top:14px}
+.parent-link{padding:6px 12px;border-radius:999px;font-size:11.5px;font-weight:700;color:var(--ink-faint);
+  background:transparent;border:1.5px dashed var(--line);opacity:.75}
+.parent-link:active{opacity:1;background:var(--paper-2)}
+.parent-main{padding-bottom:20px}
+.gate-card{background:var(--paper);border:3px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:16px 15px 18px}
+.gate-head{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.gate-emoji{font-size:22px}
+.gate-head h3{font-size:17px}
+.gate-lead{font-size:12.5px;color:var(--ink-soft);line-height:1.6;margin-bottom:12px}
+.gate-q{font-size:16px;font-weight:700;line-height:1.5;background:var(--paper-2);border-radius:14px;padding:12px 13px;margin-bottom:10px}
+.gate-input{width:100%;padding:13px 14px;border-radius:14px;border:2.5px solid var(--line);background:var(--paper);
+  font-size:17px;font-family:inherit;color:var(--ink)}
+.gate-input:focus{outline:none;border-color:var(--jungle)}
+.gate-actions{display:flex;gap:8px;margin-top:10px}
+.gate-actions .primary{flex:1}
+.gate-msg{font-size:12.5px;font-weight:700;color:var(--coral);margin-top:8px;min-height:18px;text-align:center}
+.gate-msg.ok{color:var(--leaf)}
+.panel-sec{background:var(--paper);border:2.5px solid var(--line);border-radius:20px;padding:14px;margin-bottom:11px;box-shadow:var(--shadow-sm)}
+.panel-sec h3{font-size:15px;margin-bottom:8px;display:flex;align-items:center;gap:6px}
+.panel-stats{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.panel-stat{background:var(--paper-2);border-radius:12px;padding:8px 10px}
+.panel-stat span{display:block;font-size:11px;color:var(--ink-faint);font-weight:700}
+.panel-stat b{font-family:var(--font-title);font-size:17px;font-weight:400;color:var(--ink)}
+.panel-note{font-size:11.5px;color:var(--ink-soft);line-height:1.55;margin-top:8px}
+.panel-row{display:flex;gap:8px;flex-wrap:wrap}
+.panel-row .seg{flex:1}
+.toggle-btn{display:flex;align-items:center;justify-content:space-between;width:100%;padding:12px 13px;border-radius:14px;
+  background:var(--paper-2);border:2px solid var(--line);font-weight:800;font-size:13.5px;margin-top:4px}
+.toggle-btn .state{font-size:11.5px;font-weight:900;padding:2px 9px;border-radius:999px;background:var(--line-soft);color:var(--ink-faint)}
+.toggle-btn.on{border-color:var(--leaf);background:var(--leaf-soft)}
+.toggle-btn.on .state{background:var(--leaf);color:#fff}
+.danger-btn{width:100%;padding:12px 13px;border-radius:14px;background:var(--coral-soft);border:2px solid rgba(255,107,87,.45);
+  color:#B23B29;font-weight:800;font-size:13px;text-align:left}
+@media (prefers-color-scheme:dark){.danger-btn{color:#FFB3A7}}
+.danger-btn:active{transform:translateY(2px)}
+.danger-btn small{display:block;font-weight:600;font-size:11px;opacity:.8;margin-top:2px}
+.confirm-box{margin-top:8px;padding:11px 12px;border-radius:14px;background:var(--coral-soft);border:2px dashed rgba(255,107,87,.5)}
+.confirm-box p{font-size:12.5px;font-weight:700;color:#B23B29;margin-bottom:8px}
+@media (prefers-color-scheme:dark){.confirm-box p{color:#FFB3A7}}
+.confirm-box .panel-row button{flex:1;padding:9px;border-radius:11px;font-weight:800;font-size:12.5px}
+.confirm-box .yes{background:var(--coral);color:#fff}
+.confirm-box .no{background:var(--paper);border:2px solid var(--line)}
+.sheet-actions{display:flex;gap:9px;margin-top:4px}
+.sheet-actions .primary,.sheet-actions .ghost-btn{flex:1;border-style:solid}
+
+/* ---------- 직접 입력 (숫자 키패드) ---------- */
+.input-stage{background:var(--paper-2);border-radius:18px;border:2px dashed var(--line);padding:12px;text-align:center}
+.input-display{display:flex;align-items:center;justify-content:center;gap:6px;min-height:56px;border-radius:14px;
+  background:#fff;border:2.5px solid var(--line);font-family:var(--font-title);font-size:30px;color:var(--jungle-deep)}
+@media (prefers-color-scheme:dark){.input-display{background:var(--paper)}}
+.input-display.empty{color:var(--ink-faint);font-size:18px}
+.input-display .suffix{font-size:18px;color:var(--ink-soft)}
+.keypad{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:10px;max-width:280px;margin-left:auto;margin-right:auto}
+.keypad button{padding:12px 0;border-radius:12px;background:#fff;border:2px solid var(--line);font-family:var(--font-title);font-size:20px;
+  box-shadow:0 3px 0 rgba(34,51,44,.10);color:var(--ink)}
+@media (prefers-color-scheme:dark){.keypad button{background:var(--paper)}}
+.keypad button:active{transform:translateY(2px);box-shadow:none}
+.keypad button.k-zero{grid-column:2}
+.keypad button.k-del{font-size:16px;color:var(--coral)}
 </style>
 </head>
 <body>
@@ -435,14 +557,30 @@ table.mini-table.cal-table th,table.mini-table.cal-table td{min-width:0;padding:
       <div class="hero">
         <span class="hero-badge">7세 탐험대장 민서</span>
         <h1>오늘은 어느 섬에 갈까?</h1>
-        <p>문제 5개를 풀면 잠든 친구가 한 명씩 깨어나요.</p>
+        <p>섬마다 4단계 · <b>45문제</b> 문제집 코스가 있어요.</p>
       </div>
+
+      <button class="review-card" id="reviewBtn">
+        <span class="rc-emoji">🔄</span>
+        <span class="rc-body">
+          <b>오늘의 누적 복습</b>
+          <small id="reviewInfo">배운 단원을 섞어 랜덤 15문제</small>
+        </span>
+        <span class="rc-go" id="reviewGo">시작 →</span>
+      </button>
+
+      <div class="size-row">
+        <span class="size-label">한 세트 문제 수</span>
+        <div class="seg" data-size-wrap></div>
+      </div>
+
       <div class="map" id="map"></div>
       <div class="home-links">
         <button class="ghost-btn" id="openBook">📖 친구 도감 <b id="bookCount">0/12</b></button>
         <button class="ghost-btn" id="openWrong">📝 오답 노트 <b id="wrongCount">0</b></button>
       </div>
       <p class="foot-note">별을 모아 친구를 깨워요 · 진행은 이 기기에 저절로 저장돼요</p>
+      <div class="parent-entry"><button class="parent-link" id="parentBtn">🔒 학부모 모드</button></div>
     </main>
   </section>
 
@@ -454,21 +592,30 @@ table.mini-table.cal-table th,table.mini-table.cal-table td{min-width:0;padding:
       <div class="unit-stars"><span id="unitStars">0</span> ⭐</div>
     </header>
     <main class="unit-main">
-      <div class="concept-panel" id="conceptPanel">
-        <div class="panel-head">
-          <span class="panel-badge" id="conceptBadge">10초 몸풀기</span>
-          <h3 id="conceptTitle">개념 놀이</h3>
-        </div>
-        <div class="concept-body">
-          <p class="concept-lead" id="conceptLead">손가락으로 만져 보며 개념을 먼저 느껴 보세요.</p>
-          <div class="concept-stage" id="conceptBody"></div>
-          <p class="concept-hintline" id="conceptHintLine"></p>
-        </div>
+      <p class="unit-lead" id="unitLead"></p>
+      <div class="stage-list" id="stageList"></div>
+      <div class="size-row">
+        <span class="size-label">다시 풀 때 문제 수</span>
+        <div class="seg" data-size-wrap></div>
       </div>
-      <div class="unit-cta">
-        <button class="primary big" id="startRoundBtn">탐험 시작! (5문제)</button>
+      <div class="unit-extra">
+        <button class="ghost-btn wide" id="freePracticeBtn">🎲 자유 연습 · 모든 유형 섞기</button>
         <div class="unit-stat" id="unitStat"></div>
       </div>
+      <details class="concept-details" id="conceptDetails">
+        <summary>🌿 개념 놀이 (10초 몸풀기)</summary>
+        <div class="concept-panel" id="conceptPanel">
+          <div class="panel-head">
+            <span class="panel-badge" id="conceptBadge">10초 몸풀기</span>
+            <h3 id="conceptTitle">개념 놀이</h3>
+          </div>
+          <div class="concept-body">
+            <p class="concept-lead" id="conceptLead">손가락으로 만져 보며 개념을 먼저 느껴 보세요.</p>
+            <div class="concept-stage" id="conceptBody"></div>
+            <p class="concept-hintline" id="conceptHintLine"></p>
+          </div>
+        </div>
+      </details>
     </main>
   </section>
 
@@ -510,10 +657,12 @@ table.mini-table.cal-table th,table.mini-table.cal-table td{min-width:0;padding:
   <section class="screen" id="screen-clear">
     <main class="clear-main">
       <h2 id="clearTitle">라운드 클리어!</h2>
+      <p class="clear-sub" id="clearSub"></p>
       <div class="clear-stats" id="clearStats"></div>
       <div class="unlock" id="unlockCard"></div>
       <div class="clear-actions">
-        <button class="primary" id="nextRoundBtn">한 번 더!</button>
+        <button class="primary" id="nextRoundBtn">다음 단계 →</button>
+        <button class="ghost-btn" id="repeatBtn">🔁 다시 풀기</button>
         <button class="ghost-btn" data-go="home">지도로</button>
       </div>
     </main>
@@ -532,6 +681,19 @@ table.mini-table.cal-table th,table.mini-table.cal-table td{min-width:0;padding:
     <div class="book-grid" id="bookGrid"></div>
   </section>
 
+  <!-- PARENT -->
+  <section class="screen" id="screen-parent">
+    <header class="subbar">
+      <button class="back" data-go="home" aria-label="지도로">←</button>
+      <h2>학부모 모드</h2>
+      <div class="unit-stars" id="parentLockTag">🔒</div>
+    </header>
+    <main class="parent-main">
+      <div id="parentGate"></div>
+      <div id="parentPanel" hidden></div>
+    </main>
+  </section>
+
   <!-- WRONG NOTE -->
   <section class="screen" id="screen-wrong">
     <header class="subbar">
@@ -542,6 +704,19 @@ table.mini-table.cal-table th,table.mini-table.cal-table td{min-width:0;padding:
     <div id="wrongWrap"></div>
   </section>
 
+</div>
+
+<!-- 오늘 학습 한도 -->
+<div class="sheet" id="limitSheet" hidden>
+  <div class="sheet-inner">
+    <div class="sheet-emoji">🌙</div>
+    <h3>오늘 몫을 다 했어요!</h3>
+    <div class="sheet-body" id="limitBody"></div>
+    <div class="sheet-actions">
+      <button class="ghost-btn" id="limitParentBtn">🔒 학부모 모드</button>
+      <button class="primary" id="limitCloseBtn">지도로</button>
+    </div>
+  </div>
 </div>
 <script>
 /* =========================================================
@@ -584,7 +759,8 @@ const STATE_KEY = 'mt22_state_v1';
 const SOUND_KEY = 'mt22_sound_v1';
 
 function defaultState(){
-  return { stars:0, coins:0, rounds:0, units:{}, collection:[], wrong:[], seen:{}, bestStreak:0, last:null };
+  return { stars:0, coins:0, rounds:0, units:{}, stage:{}, collection:[], wrong:[], seen:{},
+    bestStreak:0, last:null, setSize:10, review:{}, free:{}, limit:40, daily:{ date:'', solved:0, freed:false } };
 }
 let state = defaultState();
 
@@ -599,6 +775,12 @@ function loadState(){
     if(!Array.isArray(s.collection)) s.collection = [];
     if(!Array.isArray(s.wrong)) s.wrong = [];
     if(!s.seen || typeof s.seen !== 'object') s.seen = {};
+    if(!s.stage || typeof s.stage !== 'object') s.stage = {};
+    if(!s.review || typeof s.review !== 'object') s.review = {};
+    if(!s.free || typeof s.free !== 'object') s.free = {};
+    if([5, 10, 20].indexOf(Number(s.setSize)) < 0) s.setSize = 10;
+    if([0, 20, 40, 60].indexOf(Number(s.limit)) < 0) s.limit = 40;
+    if(!s.daily || typeof s.daily !== 'object') s.daily = { date:'', solved:0, freed:false };
     return s;
   }catch(e){ return defaultState(); }
 }
@@ -609,6 +791,23 @@ function unitState(id){
   const k = String(id);
   if(!state.units[k]) state.units[k] = { rounds:0, solved:0, tries:0, stars:0, hintUsed:0 };
   return state.units[k];
+}
+function stageState(id, n){
+  const k = String(id) + '-' + String(n);
+  if(!state.stage[k]) state.stage[k] = { tries:0, clears:0, best:0, bestTotal:0, solved:0, stamp:false };
+  const s = state.stage[k];
+  if(typeof s.best !== 'number') s.best = 0;
+  if(typeof s.bestTotal !== 'number') s.bestTotal = 0;
+  return s;
+}
+function stagePeek(id, n){
+  return state.stage[String(id) + '-' + String(n)] || null;
+}
+const EMPTY_STAGE = { tries:0, clears:0, best:0, bestTotal:0, solved:0, stamp:false, bestRate:0 };
+function todayKey(){
+  const d = new Date();
+  function p(v){ return (v < 10 ? '0' : '') + v; }
+  return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate());
 }
 
 /* ---------------- 소리 ---------------- */
@@ -1023,6 +1222,20 @@ function choiceQ(opts){
   q.speak = q.speak || (plain(q.text) + ' ' + q.choices.map(function(c, i){ return (i + 1) + '번 ' + c.t; }).join(', '));
   return q;
 }
+/* 직접 입력 문제 : 숫자 키패드로 답을 쓴다 */
+function inputQ(opts){
+  const q = {
+    id: opts.id, unit: opts.unit, type: 'input', tag: opts.tag,
+    text: opts.text, visual: opts.visual || '',
+    build: { value: opts.value, suffix: opts.suffix || '' },
+    answer: String(opts.answer || (fmt(opts.value) + (opts.suffix || ''))),
+    hint1: opts.hint1 || '', hint2: opts.hint2 || '',
+    solution: opts.solution || [], speak: opts.speak || '',
+    maxLen: opts.maxLen || 5
+  };
+  q.speak = q.speak || (plain(q.text) + ' 답을 숫자로 써 보세요.');
+  return q;
+}
 function mkChoices(correct, wrongs){
   const list = [{ t: String(correct), ok: true }];
   const seen = {}; seen[String(correct)] = 1;
@@ -1252,6 +1465,35 @@ const UNITS = [
   { id:6, name:'규칙 찾기', place:'규칙 언덕', emoji:'🔮', tone:'#D94E92', desc:'무늬와 표의 비밀' }
 ];
 function unitById(id){ for(let i = 0; i < UNITS.length; i++){ if(UNITS[i].id === id) return UNITS[i]; } return UNITS[0]; }
+
+/* ---------------- 4단계 문제집 커리큘럼 ---------------- */
+const STAGES = [
+  { n:1, name:'개념 쏙쏙', emoji:'🌱', count:10, lvs:[1], desc:'기초 개념·원리를 손으로 먼저' },
+  { n:2, name:'기본 탄탄', emoji:'💪', count:10, lvs:[1, 2], desc:'교과서 기본 유형을 반복해서' },
+  { n:3, name:'응용 쑥쑥', emoji:'🚀', count:10, lvs:[2, 3], desc:'문장제·서술형·함정 문제' },
+  { n:4, name:'단원평가', emoji:'🏆', count:15, lvs:[1, 2, 3], desc:'단원 종합 + 지난 단원 복습' }
+];
+function stageByN(n){ return STAGES[clamp(n, 1, 4) - 1]; }
+const COURSE_PER_UNIT = STAGES.reduce(function(a, s){ return a + s.count; }, 0);
+const COURSE_TOTAL = COURSE_PER_UNIT * 6;
+function stagePct(unitId, n){
+  const s = stagePeek(unitId, n) || EMPTY_STAGE;
+  if(typeof s.bestRate === 'number' && s.bestRate > 0) return clamp(Math.round(s.bestRate * 100), 0, 100);
+  if(!s.bestTotal) return 0;
+  return clamp(Math.round((s.best / s.bestTotal) * 100), 0, 100);
+}
+function stageGold(unitId, n){
+  const s = stagePeek(unitId, n) || EMPTY_STAGE;
+  return !!(s.stamp && s.bestTotal && s.best >= Math.ceil(s.bestTotal * 0.9));
+}
+function unitStamps(unitId){
+  let c = 0;
+  for(let i = 0; i < STAGES.length; i++){
+    const s = stagePeek(unitId, STAGES[i].n);
+    if(s && s.stamp) c++;
+  }
+  return c;
+}
 
 const CREATURES = [
   { kind:'brachio', name:'목기린', color:'#6BCB77', unit:1, fact:'1000원이 10장 모이면 1만 원!' },
@@ -1835,6 +2077,184 @@ GENS[1].push(function(lv){
   });
 });
 /* =========================================================
+   1단원 확장 · 네 자리 수 (실전 문제집 유형)
+   ========================================================= */
+
+/* 1) 한글 말 → 수 */
+GENS[1].push(function(lv){
+  const th = R(1, 9), hu = R(0, 9), te = R(0, 9), on = R(lv === 1 ? 0 : 1, 9);
+  const n = th * 1000 + hu * 100 + te * 10 + on;
+  const say = readK(n);
+  const wrongs = [n + 1000, n + 100, n - 100, n + 10, n - 10].filter(function(v){ return v > 0; }).map(fmt);
+  return choiceQ({
+    id:'u1x_kor_' + n, unit:1, tag:'말을 수로',
+    text:'[[' + say + ']]을 숫자로 바르게 쓴 것은?',
+    choices: mkChoices(fmt(n), wrongs),
+    answer: fmt(n),
+    hint1:'<div class="cap">' + say + ' = <b>' + th + '천 ' + hu + '백 ' + te + '십 ' + on + '</b></div>' +
+      '<table class="mini-table"><tbody><tr><td>천</td><td>백</td><td>십</td><td>일</td></tr>' +
+      '<tr><td>' + th + '</td><td>' + hu + '</td><td>' + te + '</td><td>' + on + '</td></tr></tbody></table>',
+    hint2:'천 자리부터 차례대로 숫자를 써 넣어요.',
+    solution:[say + ' → ' + th + '천 ' + hu + '백 ' + te + '십 ' + on, '= ' + fmt(n)]
+  });
+});
+
+/* 2) 10씩 뛰어 세기 */
+GENS[1].push(function(lv){
+  const start = R(1, 8) * 1000 + R(1, 8) * 100 + R(1, 8) * 10 + R(1, 9);
+  const times = lv === 1 ? 3 : R(4, 6);
+  const ans = start + 10 * times;
+  return choiceQ({
+    id:'u1x_skip10_' + start + '_' + times, unit:1, tag:'10씩 뛰어 세기',
+    text:'[[' + fmt(start) + ']]에서 10씩 뛰어 세어 [[' + times + ']]번째 수는?',
+    choices: numChoices(ans, [10, -10, 100, -100, 1]),
+    answer: fmt(ans),
+    hint1:'<div class="cap">10씩 뛰면 <b>십의 자리</b>만 하나씩 커져요.</div><div class="sort-row">' +
+      [0, 1, 2, 3, 4, 5, 6].slice(0, times + 1).map(function(i){ return '<div class="sort-card" style="width:auto;padding:4px 7px;font-size:13px">' + fmt(start + i * 10) + '</div>'; }).join('') + '</div>',
+    hint2:'10 + 10 + 10 … 하고 ' + times + '번 더해요.',
+    solution:[fmt(start) + ' → ' + fmt(start + 10) + ' → …', '답: ' + fmt(ans)]
+  });
+});
+
+/* 3) 가장 작은 수 찾기 */
+GENS[1].push(function(lv){
+  const th = R(2, 8);
+  const nums = unique([
+    th * 1000 + R(1, 9) * 100 + R(0, 9) * 10 + R(0, 9),
+    th * 1000 + R(1, 9) * 100 + R(0, 9) * 10 + R(0, 9),
+    (th + 1) * 1000 + R(1, 9) * 100 + R(0, 9) * 10 + R(0, 9),
+    th * 1000 + R(1, 9) * 10 + R(0, 9)
+  ]);
+  let guard = 0;
+  while(nums.length < 4 && guard++ < 60){
+    const v = th * 1000 + R(1, 9) * 100 + R(0, 9) * 10 + R(0, 9);
+    if(nums.indexOf(v) < 0) nums.push(v);
+  }
+  const sorted = nums.slice().sort(function(a, b){ return a - b; });
+  const ans = sorted[0];
+  return choiceQ({
+    id:'u1x_smallest_' + nums.join('_'), unit:1, tag:'가장 작은 수',
+    text:'다음 수 중에서 가장 작은 수는?',
+    visual:'<div class="sort-row">' + nums.map(function(v){ return '<div class="sort-card" style="width:auto;padding:8px 12px;font-size:17px;animation:none">' + fmt(v) + '</div>'; }).join('') + '</div>',
+    choices: mkChoices(fmt(ans), nums.filter(function(v){ return v !== ans; }).map(fmt)),
+    answer: fmt(ans),
+    hint1:'<div class="cap">천의 자리가 작은 수가 먼저예요. 같으면 백 → 십 → 일!</div><div class="sort-row">' +
+      sorted.map(function(v, i){ return '<div class="sort-card' + (i === 0 ? ' win' : '') + '" style="width:auto;padding:5px 8px;font-size:13px">' + fmt(v) + '<span class="rank">' + (i + 1) + '등</span></div>'; }).join('') + '</div>',
+    hint2:'천의 자리부터 차례대로 비교해요.',
+    solution:['작은 순서: ' + sorted.map(fmt).join(' < '), '가장 작은 수: ' + fmt(ans)]
+  });
+});
+
+/* 4) 네 수를 큰 수부터 차례대로 */
+GENS[1].push(function(lv){
+  const th = R(2, 7);
+  const nums = unique([
+    th * 1000 + R(1, 9) * 100 + R(0, 9) * 10 + R(0, 9),
+    th * 1000 + R(1, 9) * 100 + R(0, 9) * 10 + R(0, 9),
+    (th - 1) * 1000 + R(2, 9) * 100 + R(0, 9) * 10 + R(0, 9),
+    (th + 1) * 1000 + R(1, 9) * 100 + R(0, 9) * 10 + R(0, 9)
+  ]);
+  let guard = 0;
+  while(nums.length < 4 && guard++ < 60){
+    const v = th * 1000 + R(1, 9) * 100 + R(0, 9) * 10 + R(0, 9);
+    if(nums.indexOf(v) < 0) nums.push(v);
+  }
+  if(nums.length < 4) return GENS[1][11](lv);
+  const sorted = nums.slice().sort(function(a, b){ return b - a; });
+  const good = sorted.map(fmt).join(' > ');
+  function swapOrder(i, j){
+    const a = sorted.slice(); const t = a[i]; a[i] = a[j]; a[j] = t;
+    return a.map(fmt).join(' > ');
+  }
+  return choiceQ({
+    id:'u1x_order_' + nums.join('_'), unit:1, tag:'수를 크기순으로',
+    text:'네 수를 [[' + '큰 수부터' + ']] 차례대로 나타낸 것은?',
+    visual:'<div class="sort-row">' + nums.map(function(v){ return '<div class="sort-card" style="width:auto;padding:8px 12px;font-size:16px;animation:none">' + fmt(v) + '</div>'; }).join('') + '</div>',
+    choices: mkChoices(good, [sorted.slice().reverse().map(fmt).join(' > '), swapOrder(0, 1), swapOrder(1, 2), swapOrder(2, 3), nums.map(fmt).join(' > ')]),
+    answer: good,
+    hint1:'<div class="cap">천의 자리가 가장 큰 수부터 앞에 놓아요.</div><div class="sort-row">' +
+      sorted.map(function(v, i){ return '<div class="sort-card" style="width:auto;padding:5px 8px;font-size:13px">' + fmt(v) + '<span class="rank">' + (i + 1) + '번째</span></div>'; }).join('') + '</div>',
+    hint2:'천 → 백 → 십 → 일 자리 순서로 크기를 비교해요.',
+    solution:['큰 수부터: ' + sorted.map(fmt).join(' → '), '답: ' + good]
+  });
+});
+
+/* 5) 100이 10개, 1000이 10개 */
+GENS[1].push(function(lv){
+  const items = [
+    { q:'100이 10개 모이면 얼마일까요?', good:'1000', wrongs:['100', '10000', '110'] },
+    { q:'1000이 10개 모이면 얼마일까요?', good:'10000', wrongs:['1000', '1100', '100000'] },
+    { q:'100이 25개 모이면 얼마일까요?', good:'2500', wrongs:['250', '25000', '125'] },
+    { q:'10이 30개 모이면 얼마일까요?', good:'300', wrongs:['30', '3000', '130'] }
+  ];
+  const it = pick(items);
+  return choiceQ({
+    id:'u1x_bundle_' + it.good, unit:1, tag:'몇 개씩 모으면',
+    text:it.q,
+    choices: mkChoices(it.good, it.wrongs),
+    answer:it.good,
+    hint1:'<div class="cap">10개씩 모이면 <b>한 자리 위</b>로 올라가요.</div><div class="cap">10이 10개 → 100, 100이 10개 → 1000, 1000이 10개 → 10000</div>',
+    hint2:'0의 개수를 세어 보세요.',
+    solution:[it.q, '답: ' + it.good]
+  });
+});
+
+/* 6) 가게 이야기 (거스름돈) */
+GENS[1].push(function(lv){
+  const price = R(1, 4) * 1000 + pick([200, 300, 400, 500, 700]);
+  const paid = Math.ceil((price + 500) / 1000) * 1000;
+  const ans = paid - price;
+  return choiceQ({
+    id:'u1x_shop_' + price + '_' + paid, unit:1, tag:'이야기 문제',
+    text:'문구점에서 [[' + fmt(price) + '원]]짜리 공책을 사고 [[' + fmt(paid) + '원]]을 냈습니다. 거스름돈은 얼마일까요?',
+    visual: moneyChips({ b1000: Math.min(9, paid / 1000) }) ,
+    choices: numChoices(ans, [100, -100, 1000, -1000, 10]),
+    answer: fmt(ans) + '원',
+    hint1:'<div class="cap">거스름돈 = 낸 돈 − 물건 값</div><div class="sort-row"><div class="sort-card" style="width:auto;padding:8px 10px;font-size:15px">' + fmt(paid) + '</div><div class="sort-card" style="width:auto;padding:8px 10px;font-size:15px">− ' + fmt(price) + '</div><div class="sort-card win" style="width:auto;padding:8px 10px;font-size:15px">' + fmt(ans) + '</div></div>',
+    hint2:fmt(paid) + '에서 ' + fmt(price) + '을 빼요.',
+    solution:[fmt(paid) + ' − ' + fmt(price) + ' = ' + fmt(ans) + '원']
+  });
+});
+
+/* 7) 말을 수로 직접 쓰기 */
+GENS[1].push(function(lv){
+  const th = R(1, 9), hu = R(0, 9), te = R(0, 9), on = R(1, 9);
+  const n = th * 1000 + hu * 100 + te * 10 + on;
+  return inputQ({
+    id:'u1x_input_' + n, unit:1, tag:'직접 쓰기',
+    text:'[[' + readK(n) + ']]을 숫자로 써 보세요.',
+    value:n, suffix:'',
+    hint1:'<div class="cap">' + th + '천 ' + hu + '백 ' + te + '십 ' + on + ' → 천·백·십·일 자리에 차례대로!</div>' +
+      '<table class="mini-table"><tbody><tr><td>천</td><td>백</td><td>십</td><td>일</td></tr><tr><td>' + th + '</td><td>' + hu + '</td><td>' + te + '</td><td>' + on + '</td></tr></tbody></table>',
+    hint2:th + '천은 ' + fmt(th * 1000) + '이에요.',
+    solution:[readK(n) + ' = ' + fmt(n)]
+  });
+});
+
+/* 8) 자릿값 묻기 */
+GENS[1].push(function(lv){
+  const n = R(1, 9) * 1000 + R(1, 9) * 100 + R(1, 9) * 10 + R(1, 9);
+  const places = [
+    { i:0, name:'천의 자리', v:Math.floor(n / 1000) },
+    { i:1, name:'백의 자리', v:Math.floor((n % 1000) / 100) },
+    { i:2, name:'십의 자리', v:Math.floor((n % 100) / 10) },
+    { i:3, name:'일의 자리', v:n % 10 }
+  ];
+  const p = pick(places);
+  const mul = [1000, 100, 10, 1][p.i];
+  const ans = p.v * mul;
+  return choiceQ({
+    id:'u1x_place_' + n + '_' + p.i, unit:1, tag:'자릿값',
+    text:'[[' + fmt(n) + ']]에서 ' + p.name + ' 숫자의 자릿값은 얼마일까요?',
+    choices: numChoices(ans, [mul, -mul, 10 * mul, -10 * mul, 1, -1]),
+    answer: fmt(ans),
+    hint1:'<div class="cap">' + p.name + ' 숫자는 <b>' + p.v + '</b>. 자릿값은 숫자 × 자리값!</div>' +
+      '<div class="sort-row"><div class="sort-card" style="width:auto;padding:6px 9px;font-size:14px">' + p.v + '</div><div class="sort-card" style="width:auto;padding:6px 9px;font-size:14px">× ' + fmt(mul) + '</div><div class="sort-card win" style="width:auto;padding:6px 9px;font-size:14px">' + fmt(ans) + '</div></div>',
+    hint2:p.v + ' × ' + fmt(mul) + ' 을 계산해요.',
+    solution:[fmt(n) + '의 ' + p.name + ' 숫자: ' + p.v, p.v + ' × ' + fmt(mul) + ' = ' + fmt(ans)]
+  });
+});
+/* =========================================================
    2단원 · 곱셈구구 (7·8·9단 + 응용)
    ========================================================= */
 
@@ -2088,6 +2508,156 @@ GENS[2].push(function(lv){
   });
 });
 /* =========================================================
+   2단원 확장 · 곱셈구구 응용 (실전 문제집 유형)
+   ========================================================= */
+
+/* 1) 간식 봉지 문장제 */
+GENS[2].push(function(lv){
+  const things = [
+    { name:'사탕', unit:'개', emoji:'🍬' },
+    { name:'귤', unit:'개', emoji:'🍊' },
+    { name:'쿠키', unit:'개', emoji:'🍪' },
+    { name:'딸기', unit:'개', emoji:'🍓' }
+  ];
+  const t = pick(things);
+  const per = lv === 1 ? pick([3, 4, 5]) : pick([6, 7, 8, 9]);
+  const bags = lv === 1 ? R(2, 5) : R(3, 8);
+  const total = per * bags;
+  return choiceQ({
+    id:'u2x_snack_' + per + '_' + bags, unit:2, tag:'문장제',
+    text:'한 봉지에 ' + t.name + '이 [[' + per + t.unit + ']]씩 들어 있습니다. ' + bags + '봉지에는 ' + t.name + '이 모두 몇 ' + t.unit + '일까요?',
+    visual:'<div style="font-size:22px;text-align:center;letter-spacing:2px">' + t.emoji.repeat(Math.min(bags, 8)) + '</div><div class="cap" style="text-align:center;font-size:12px;color:var(--ink-soft)">한 봉지에 ' + per + t.unit + '씩 ' + bags + '봉지</div>',
+    choices: numChoices(total, [per, bags, -per, 10, -10]),
+    answer: total + t.unit,
+    hint1:'<div class="cap">' + per + t.unit + '씩 <b>' + bags + '번</b> 있으면 곱셈!</div>' +
+      '<div class="sort-row"><div class="sort-card" style="width:auto;padding:8px 10px;font-size:16px">' + per + ' × ' + bags + '</div><div class="sort-card win" style="width:auto;padding:8px 10px;font-size:16px">= ' + total + '</div></div>',
+    hint2:per + '을 ' + bags + '번 더해요.',
+    solution:[per + ' × ' + bags + ' = ' + total, '답: ' + total + t.unit]
+  });
+});
+
+/* 2) 9단의 비밀 */
+GENS[2].push(function(lv){
+  const m = R(2, 9);
+  const p = 9 * m;
+  const tens = Math.floor(p / 10), ones = p % 10;
+  return choiceQ({
+    id:'u2x_nine_' + m, unit:2, tag:'9단의 비밀',
+    text:'[[' + '9 × ' + m + ' = ' + p + ']]입니다. ' + p + '의 십의 자리 숫자와 일의 자리 숫자를 더하면 얼마일까요?',
+    choices: mkChoices('9', [String(tens), String(ones), String(tens + ones + 1), String(9 * m - 9)]),
+    answer:'9',
+    hint1:'<div class="cap">9단의 답은 <b>십의 자리 + 일의 자리 = 9</b>가 되는 신기한 규칙이 있어요.</div>' +
+      '<div class="sort-row"><div class="sort-card" style="width:auto;padding:6px 9px;font-size:15px">' + tens + '</div><div class="sort-card" style="width:auto;padding:6px 9px;font-size:15px">+</div><div class="sort-card" style="width:auto;padding:6px 9px;font-size:15px">' + ones + '</div><div class="sort-card win" style="width:auto;padding:6px 9px;font-size:15px">' + (tens + ones) + '</div></div>',
+    hint2:tens + ' + ' + ones + '을 계산해요.',
+    solution:['9 × ' + m + ' = ' + p, tens + ' + ' + ones + ' = ' + (tens + ones), '답: ' + (tens + ones)]
+  });
+});
+
+/* 3) 몇 배 */
+GENS[2].push(function(lv){
+  const n = pick([2, 3, 4, 5, 6, 7, 8]);
+  const m = R(2, 9);
+  return choiceQ({
+    id:'u2x_times_' + n + '_' + m, unit:2, tag:'몇 배',
+    text:'[[' + n + ']]의 [[' + m + ']]배는 얼마일까요?',
+    choices: numChoices(n * m, [n, m, -n, 10, -10]),
+    answer: String(n * m),
+    hint1:'<div class="cap">' + n + '의 ' + m + '배 = ' + n + '을 ' + m + '번 더한 것 = <b>' + n + ' × ' + m + '</b></div>',
+    hint2:'"' + m + '배"는 같은 수를 ' + m + '번 더한다는 뜻이에요.',
+    solution:[n + ' × ' + m + ' = ' + (n * m)]
+  });
+});
+
+/* 4) 두 곱 비교 */
+GENS[2].push(function(lv){
+  const a1 = pick([6, 7, 8, 9]), a2 = R(2, 9);
+  let b1 = pick([6, 7, 8, 9]), b2 = R(2, 9);
+  let guard = 0;
+  while(a1 * a2 === b1 * b2 && guard++ < 30){ b1 = pick([2, 3, 4, 5, 6, 7, 8, 9]); b2 = R(2, 9); }
+  const pa = a1 * a2, pb = b1 * b2;
+  const good = pa > pb ? '왼쪽이 ' + (pa - pb) + '만큼 더 커요' : '오른쪽이 ' + (pb - pa) + '만큼 더 커요';
+  return choiceQ({
+    id:'u2x_cmp_' + a1 + '_' + a2 + '_' + b1 + '_' + b2, unit:2, tag:'곱 비교',
+    text:'두 곱을 비교한 것으로 알맞은 것은?',
+    visual:'<div style="font-family:Jua;font-size:23px;text-align:center;padding:8px">' + a1 + '×' + a2 + ' <span style="color:#FF6B57">○</span> ' + b1 + '×' + b2 + '</div>',
+    choices: mkChoices(good, [pa > pb ? '오른쪽이 ' + (pa - pb) + '만큼 더 커요' : '왼쪽이 ' + (pb - pa) + '만큼 더 커요', '두 곱이 같아요', '왼쪽이 ' + (pa + 1) + '만큼 더 커요']),
+    answer: good,
+    hint1:'<div class="cap">먼저 두 곱을 각각 계산해요.</div><div class="sort-row"><div class="sort-card" style="width:auto;padding:7px 10px;font-size:15px">' + a1 + '×' + a2 + '=' + pa + '</div><div class="sort-card" style="width:auto;padding:7px 10px;font-size:15px">' + b1 + '×' + b2 + '=' + pb + '</div></div>',
+    hint2:'두 답을 빼서 얼마나 차이가 나는지 봐요.',
+    solution:[a1 + '×' + a2 + '=' + pa, b1 + '×' + b2 + '=' + pb, '차이: ' + Math.abs(pa - pb)]
+  });
+});
+
+/* 5) □ × □ = 값 */
+GENS[2].push(function(lv){
+  const pairs = [[6, 7], [7, 8], [6, 8], [7, 9], [8, 9], [6, 9]];
+  const p = pick(pairs);
+  const total = p[0] * p[1];
+  const good = p[0] + '과 ' + p[1];
+  const wrongs = shuffle([[6, 9], [7, 8], [8, 9], [6, 8], [7, 9], [5, 9]].filter(function(w){ return w[0] * w[1] !== total; })).slice(0, 3).map(function(w){ return w[0] + '과 ' + w[1]; });
+  return choiceQ({
+    id:'u2x_factor_' + total, unit:2, tag:'두 수 찾기',
+    text:'[[' + '□ × □ = ' + total + ']]입니다. □에 들어갈 두 수로 알맞은 것은? (작은 수부터)',
+    choices: mkChoices(good, wrongs.concat(['8과 8', '9와 9'])),
+    answer: good,
+    hint1:'<div class="cap">' + total + '이 되는 곱을 곱셈구구에서 찾아보세요.</div><div class="cap">' + p[0] + '단을 세어 보면 ' + p[0] + ' × ' + p[1] + ' = ' + total + '!</div>',
+    hint2:total + '을 두 수의 곱으로 만들어 보세요.',
+    solution:[p[0] + ' × ' + p[1] + ' = ' + total, '답: ' + good]
+  });
+});
+
+/* 6) 곱셈 값 직접 입력 */
+GENS[2].push(function(lv){
+  const n = pick([6, 7, 8, 9]);
+  const m = R(2, 9);
+  return inputQ({
+    id:'u2x_input_' + n + '_' + m, unit:2, tag:'직접 계산',
+    text:'[[' + n + ' × ' + m + ']]의 값을 숫자로 써 보세요.',
+    value:n * m, suffix:'',
+    hint1:'<div class="cap">' + n + ' × ' + (m - 1) + ' = ' + (n * (m - 1)) + ' 에서 ' + n + '을 한 번 더!</div>',
+    hint2:n + '씩 ' + m + '번 더해요.',
+    solution:[n + ' × ' + m + ' = ' + (n * m)]
+  });
+});
+
+/* 7) 5단 손가락 */
+GENS[2].push(function(lv){
+  const m = R(3, 9);
+  return choiceQ({
+    id:'u2x_five_' + m, unit:2, tag:'5단',
+    text:'한 손에 손가락이 5개씩 있습니다. 손 [[' + m + ']]개에 있는 손가락은 모두 몇 개일까요?',
+    visual:'<div style="font-size:24px;text-align:center;letter-spacing:1px">' + '🖐️'.repeat(Math.min(m, 9)) + '</div>',
+    choices: numChoices(5 * m, [m, 5, -5, 10, -10]),
+    answer: String(5 * m),
+    hint1:'<div class="cap">5씩 ' + m + '번 → <b>5 × ' + m + '</b></div><div class="sort-row">' +
+      [1, 2, 3, 4, 5, 6, 7, 8, 9].map(function(k){ return '<div class="sort-card" style="width:auto;padding:3px 6px;font-size:11px' + (k === m ? ';border-color:#FF6B57;color:#FF6B57' : '') + '">5×' + k + '=' + (5 * k) + '</div>'; }).join('') + '</div>',
+    hint2:'5단은 5, 10, 15, 20 … 이렇게 커져요.',
+    solution:['5 × ' + m + ' = ' + (5 * m)]
+  });
+});
+
+/* 8) 어느 쪽이 더 많을까 */
+GENS[2].push(function(lv){
+  const a1 = pick([6, 7, 8]), a2 = R(2, 5);
+  let b1 = pick([7, 8, 9]), b2 = R(2, 4);
+  let guard = 0;
+  while(a1 * a2 === b1 * b2 && guard++ < 30){ b2 = R(2, 4); }
+  const pa = a1 * a2, pb = b1 * b2;
+  const big = pa > pb ? 'A' : 'B';
+  const diff = Math.abs(pa - pb);
+  const good = big + '가 ' + diff + '개 더 많아요';
+  return choiceQ({
+    id:'u2x_storycmp_' + a1 + '_' + a2 + '_' + b1 + '_' + b2, unit:2, tag:'문장제 비교',
+    text:'A는 ' + a1 + '개씩 ' + a2 + '묶음, B는 ' + b1 + '개씩 ' + b2 + '묶음입니다. 알맞은 말은?',
+    visual: tableHtml(['묶음', '한 묶음', '묶음 수'], [['A', a1 + '개', a2], ['B', b1 + '개', b2]]),
+    choices: mkChoices(good, [(big === 'A' ? 'B' : 'A') + '가 ' + diff + '개 더 많아요', 'A와 B가 같아요', big + '가 ' + (diff + 1) + '개 더 많아요']),
+    answer: good,
+    hint1:'<div class="cap">A = ' + a1 + '×' + a2 + ' = <b>' + pa + '개</b>, B = ' + b1 + '×' + b2 + ' = <b>' + pb + '개</b></div>',
+    hint2:'각각 몇 개인지 먼저 구해요.',
+    solution:['A: ' + a1 + '×' + a2 + '=' + pa, 'B: ' + b1 + '×' + b2 + '=' + pb, good]
+  });
+});
+/* =========================================================
    3단원 · 길이 재기 (m와 cm)
    ========================================================= */
 
@@ -2254,6 +2824,132 @@ GENS[3].push(function(lv){
     hint1: '<div class="cap">cm로 바꿔서 비교하면 쉬워요!</div><div class="sort-row"><div class="sort-card" style="width:auto;padding:8px 10px;font-size:15px">' + a + 'cm</div><div class="sort-card" style="width:auto;padding:8px 10px;font-size:15px">' + b + 'cm</div></div>',
     hint2: 'm를 cm로 바꿔서 숫자만 비교해 보세요.',
     solution: [lenStr(a) + ' = ' + a + 'cm', lenStr(b) + ' = ' + b + 'cm', a + ' ' + ans + ' ' + b]
+  });
+});
+/* =========================================================
+   3단원 확장 · 길이 재기 (실전 문제집 유형)
+   ========================================================= */
+
+/* 1) cm끼리 더하기 */
+GENS[3].push(function(lv){
+  const a = R(11, 25) * 10 + pick([0, 5]);
+  const b = R(5, 15) * 10 + pick([0, 5]);
+  const total = a + b;
+  const good = lenStr(total);
+  return choiceQ({
+    id:'u3x_sum_' + a + '_' + b, unit:3, tag:'cm끼리 더하기',
+    text:'[[' + a + 'cm]]와 [[' + b + 'cm]]를 합하면 얼마일까요?',
+    choices: mkChoices(good, lenPairs(total)),
+    answer: good,
+    hint1:'<div class="cap">cm끼리 더한 뒤, 100cm가 넘으면 <b>1m</b>로 바꿔요.</div>' +
+      '<div class="sort-row"><div class="sort-card" style="width:auto;padding:7px 10px;font-size:14px">' + a + '</div><div class="sort-card" style="width:auto;padding:7px 10px;font-size:14px">+' + b + '</div><div class="sort-card win" style="width:auto;padding:7px 10px;font-size:14px">' + total + 'cm</div></div>',
+    hint2:a + ' + ' + b + ' = ' + total + 'cm, 100cm는 1m예요.',
+    solution:[a + ' + ' + b + ' = ' + total + 'cm', total + 'cm = ' + good]
+  });
+});
+
+/* 2) cm끼리 빼기 */
+GENS[3].push(function(lv){
+  const a = R(20, 40) * 10 + pick([0, 5]);
+  const b = R(5, 15) * 10 + pick([0, 5]);
+  const total = a - b;
+  const good = lenStr(total);
+  return choiceQ({
+    id:'u3x_diff_' + a + '_' + b, unit:3, tag:'cm끼리 빼기',
+    text:'[[' + a + 'cm]]에서 [[' + b + 'cm]]를 빼면 얼마일까요?',
+    choices: mkChoices(good, lenPairs(total)),
+    answer: good,
+    hint1:'<div class="cap">' + a + ' − ' + b + ' = ' + total + 'cm</div><div class="cap">100cm보다 크면 몇 m 몇 cm로 나누어 써요.</div>',
+    hint2:a + '에서 ' + b + '를 빼요.',
+    solution:[a + ' − ' + b + ' = ' + total + 'cm', '답: ' + good]
+  });
+});
+
+/* 3) 길이의 몇 배 */
+GENS[3].push(function(lv){
+  const m = R(1, 3), c = pick([10, 20, 25, 30, 40, 50]);
+  const times = R(2, 4);
+  const totalCm = (m * 100 + c) * times;
+  const good = lenStr(totalCm);
+  return choiceQ({
+    id:'u3x_times_' + m + '_' + c + '_' + times, unit:3, tag:'길이의 몇 배',
+    text:'[[' + m + 'm ' + c + 'cm]]인 끈을 ' + times + '배 길게 이으면 몇 m 몇 cm일까요?',
+    choices: mkChoices(good, lenPairs(totalCm)),
+    answer: good,
+    hint1:'<div class="cap">cm로 바꿔서 ' + times + '배!</div><div class="cap">' + (m * 100 + c) + 'cm × ' + times + ' = ' + totalCm + 'cm</div>',
+    hint2:'m는 m끼리, cm는 cm끼리 ' + times + '배 해도 돼요.',
+    solution:[m + 'm ' + c + 'cm = ' + (m * 100 + c) + 'cm', (m * 100 + c) + ' × ' + times + ' = ' + totalCm + 'cm', '답: ' + good]
+  });
+});
+
+/* 4) 리본 자르기 */
+GENS[3].push(function(lv){
+  const whole = R(3, 6);
+  const useM = R(1, whole - 1), useC = pick([10, 20, 30, 40, 50, 60, 70, 80, 90]);
+  const total = whole * 100 - (useM * 100 + useC);
+  const good = lenStr(total);
+  return choiceQ({
+    id:'u3x_ribbon_' + whole + '_' + useM + '_' + useC, unit:3, tag:'문장제',
+    text:'[[' + whole + 'm]]인 리본을 ' + useM + 'm ' + useC + 'cm만큼 잘라 썼습니다. 남은 리본은 몇 m 몇 cm일까요?',
+    choices: mkChoices(good, lenPairs(total)),
+    answer: good,
+    hint1:'<div class="cap">전체 ' + (whole * 100) + 'cm에서 쓴 길이 ' + (useM * 100 + useC) + 'cm를 빼요.</div>' +
+      '<div class="sort-row"><div class="sort-card" style="width:auto;padding:7px 10px;font-size:14px">' + (whole * 100) + '</div><div class="sort-card" style="width:auto;padding:7px 10px;font-size:14px">−' + (useM * 100 + useC) + '</div><div class="sort-card win" style="width:auto;padding:7px 10px;font-size:14px">' + total + '</div></div>',
+    hint2:'cm로 바꿔서 빼면 쉬워요.',
+    solution:[whole + 'm = ' + (whole * 100) + 'cm', (whole * 100) + ' − ' + (useM * 100 + useC) + ' = ' + total + 'cm', '답: ' + good]
+  });
+});
+
+/* 5) 길이를 작은 것부터 */
+GENS[3].push(function(lv){
+  const base = R(80, 160);
+  const lens = unique([base, base + 15, base - 20, base + 100]);
+  const sorted = lens.slice().sort(function(a, b){ return a - b; });
+  const good = sorted.map(lenStr).join(' < ');
+  function swapOrder(i, j){
+    const a = sorted.slice(); const t = a[i]; a[i] = a[j]; a[j] = t;
+    return a.map(lenStr).join(' < ');
+  }
+  return choiceQ({
+    id:'u3x_order_' + lens.join('_'), unit:3, tag:'길이 순서',
+    text:'네 길이를 [[' + '짧은 것부터' + ']] 차례대로 나타낸 것은?',
+    visual:'<div class="sort-row">' + shuffle(lens).map(function(v){ return '<div class="sort-card" style="width:auto;padding:7px 10px;font-size:14px;animation:none">' + lenStr(v) + '</div>'; }).join('') + '</div>',
+    choices: mkChoices(good, [sorted.slice().reverse().map(lenStr).join(' < '), swapOrder(0, 1), swapOrder(1, 2), swapOrder(2, 3), lens.map(lenStr).join(' < ')]),
+    answer: good,
+    hint1:'<div class="cap">모두 cm로 바꿔서 숫자를 비교해요.</div><div class="sort-row">' +
+      sorted.map(function(v, i){ return '<div class="sort-card" style="width:auto;padding:5px 8px;font-size:13px">' + lenStr(v) + '<span class="rank">' + (i + 1) + '</span></div>'; }).join('') + '</div>',
+    hint2:'1m는 100cm예요. 숫자로 바꿔 보세요.',
+    solution:[sorted.map(function(v){ return lenStr(v) + '=' + v + 'cm'; }).join(', '), '답: ' + good]
+  });
+});
+
+/* 6) 몇 cm인지 직접 입력 */
+GENS[3].push(function(lv){
+  const m = R(1, 9), c = pick([5, 10, 15, 25, 30, 45, 60, 75, 90]);
+  return inputQ({
+    id:'u3x_input_' + m + '_' + c, unit:3, tag:'직접 쓰기',
+    text:'[[' + m + 'm ' + c + 'cm]]는 몇 cm일까요?',
+    value:m * 100 + c, suffix:'cm',
+    hint1:'<div class="cap">1m = 100cm 이니까 ' + m + 'm = ' + (m * 100) + 'cm</div>',
+    hint2:(m * 100) + ' + ' + c + '을 계산해요.',
+    solution:[m + 'm = ' + (m * 100) + 'cm', (m * 100) + ' + ' + c + ' = ' + (m * 100 + c) + 'cm']
+  });
+});
+
+/* 7) 걸음으로 재기 */
+GENS[3].push(function(lv){
+  const step = pick([40, 45, 50, 55, 60]);
+  const n = R(3, 8);
+  const total = step * n;
+  const good = lenStr(total);
+  return choiceQ({
+    id:'u3x_step_' + step + '_' + n, unit:3, tag:'문장제',
+    text:'한 걸음에 [[' + step + 'cm]]씩 걷습니다. ' + n + '걸음 걸으면 몇 m 몇 cm일까요?',
+    choices: mkChoices(good, lenPairs(total)),
+    answer: good,
+    hint1:'<div class="cap">' + step + 'cm씩 ' + n + '번 → ' + step + ' × ' + n + ' = ' + total + 'cm</div>',
+    hint2:'100cm가 넘으면 m로 바꿔요.',
+    solution:[step + ' × ' + n + ' = ' + total + 'cm', total + 'cm = ' + good]
   });
 });
 /* =========================================================
@@ -2637,6 +3333,166 @@ GENS[4].push(function(lv){
   });
 });
 /* =========================================================
+   4단원 확장 · 시각과 시간 (실전 문제집 유형)
+   ========================================================= */
+
+/* 1) 오후 시각 = 낮 12시에서 몇 시간 뒤 */
+GENS[4].push(function(lv){
+  const h = R(1, 8);
+  return choiceQ({
+    id:'u4x_pm_' + h, unit:4, tag:'오전과 오후',
+    text:'오후 [[' + h + '시]]는 낮 12시에서 몇 시간 지난 시각일까요?',
+    choices: numChoices(h, [12, -1, 1, 2, 12 - h]),
+    answer: h + '시간',
+    hint1:'<div class="cap">낮 12시 → 오후 1시 → 오후 2시 … 이렇게 세어요.</div>' +
+      '<div class="sort-row">' + [0, 1, 2, 3].slice(0, Math.min(h, 3) + 1).map(function(k){ return '<div class="sort-card" style="width:auto;padding:5px 8px;font-size:12px">오후 ' + (k === 0 ? '12' : k) + '시</div>'; }).join('') + '</div>',
+    hint2:'낮 12시에서 오후 ' + h + '시까지 ' + h + '시간이에요.',
+    solution:['낮 12시 + ' + h + '시간 = 오후 ' + h + '시']
+  });
+});
+
+/* 2) 12시를 넘어가는 몇 분 후 */
+GENS[4].push(function(lv){
+  const h = pick([10, 11, 12]);
+  const m = pick([35, 40, 45, 50, 55]);
+  const add = pick([10, 15, 20, 25, 30]);
+  const to = addMinutes(h, m, add);
+  return choiceQ({
+    id:'u4x_cross_' + h + '_' + m + '_' + add, unit:4, tag:'몇 분 후',
+    text:'[[' + h + '시 ' + m + '분]]에서 [[' + add + '분]] 후는 몇 시 몇 분일까요?',
+    visual:'<div class="clock-wrap">' + clockBox(h, m, '지금') + '</div>',
+    choices: timeChoices(to.h, to.m),
+    answer: timeText(to.h, to.m),
+    hint1: hintMinuteMove(h, m, add),
+    hint2:'60분이 넘으면 시가 하나 커져요. 12시 다음은 1시!',
+    solution:[m + ' + ' + add + ' = ' + (m + add) + '분', (m + add) >= 60 ? '60분이 넘어 ' + (h % 12) + '시에서 ' + (h % 12 + 1) + '시로 넘어가요' : '시는 그대로', '답: ' + timeText(to.h, to.m)]
+  });
+});
+
+/* 3) 두 시각 사이 (몇 분) */
+GENS[4].push(function(lv){
+  const h = R(9, 11);
+  const m1 = pick([5, 10, 15, 20, 25, 30]);
+  const gap = pick([15, 20, 25, 30, 35, 40, 45]);
+  const total = m1 + gap;
+  const h2 = total >= 60 ? h + 1 : h;
+  const m2 = total % 60;
+  const good = durationText(gap);
+  return choiceQ({
+    id:'u4x_between_' + h + '_' + m1 + '_' + gap, unit:4, tag:'두 시각 사이',
+    text:'[[' + h + '시 ' + m1 + '분]]부터 [[' + h2 + '시 ' + (m2 ? m2 + '분' : '') + ']]까지는 몇 분일까요?',
+    visual:'<div class="clock-wrap">' + clockBox(h, m1, '시작') + '<div style="align-self:center">→</div>' + clockBox(h2, m2, '끝') + '</div>',
+    choices: mkChoices(good, [durationText(gap + 5), durationText(Math.max(5, gap - 5)), durationText(gap + 60)]),
+    answer: good,
+    hint1:'<div class="cap">' + h + '시 ' + m1 + '분에서 ' + gap + '분이 지나면 ' + h2 + '시 ' + m2 + '분!</div>',
+    hint2:'긴바늘이 움직인 만큼을 세요.',
+    solution:['시작 ' + m1 + '분 + ' + gap + '분 = ' + total + '분', total >= 60 ? '= ' + h2 + '시 ' + m2 + '분까지' : '', '걸린 시간: ' + good]
+  });
+});
+
+/* 4) 시간표 읽기 */
+GENS[4].push(function(lv){
+  const startH = pick([9, 10, 11]);
+  const startM = pick([0, 10, 20, 30, 40, 50]);
+  const dur = pick([30, 35, 40, 45, 50]);
+  const end = addMinutes(startH, startM, dur);
+  const good = durationText(dur);
+  return choiceQ({
+    id:'u4x_schedule_' + startH + '_' + startM + '_' + dur, unit:4, tag:'시간표',
+    text:'수업이 ' + startH + '시 ' + (startM ? startM + '분' : '') + '에 시작해서 ' + end.h + '시 ' + (end.m ? end.m + '분' : '') + '에 끝났습니다. 수업 시간은?',
+    visual: tableHtml(['교시', '시간'], [['수업', startH + '시 ' + startM + '분 ~ ' + end.h + '시 ' + end.m + '분']]),
+    choices: mkChoices(good, [durationText(dur + 5), durationText(dur - 5), durationText(dur + 60)]),
+    answer: good,
+    hint1:'<div class="cap">' + startH + '시 ' + startM + '분에서 ' + end.h + '시 ' + end.m + '분까지 몇 분인지 세요.</div>',
+    hint2:startM + '분 + ' + dur + '분 = ' + (startM + dur) + '분',
+    solution:['시작 ' + startM + '분 + ' + dur + '분 = ' + (startM + dur) + '분', '= ' + good]
+  });
+});
+
+/* 5) 달력 : 몇 주일 뒤 */
+GENS[4].push(function(lv){
+  const month = pick([1, 3, 5, 7, 8, 10, 12]);
+  const day = R(1, 10);
+  const weeks = R(2, 3);
+  const ans = day + weeks * 7;
+  return choiceQ({
+    id:'u4x_weeks_' + month + '_' + day + '_' + weeks, unit:4, tag:'달력',
+    text:'[[' + month + '월 ' + day + '일]]에서 ' + weeks + '주일 뒤는 [[' + month + '월]] 며칠일까요?',
+    choices: numChoices(ans, [7, -7, 1, -1, 14]),
+    answer: month + '월 ' + ans + '일',
+    hint1:'<div class="cap">1주일 = <b>7일</b>. ' + weeks + '주일 = ' + (weeks * 7) + '일</div><div class="cap">' + day + ' + ' + (weeks * 7) + ' = ' + ans + '일</div>',
+    hint2:'7일씩 ' + weeks + '번 건너뛰어요.',
+    solution:[day + ' + ' + (weeks * 7) + ' = ' + ans, '답: ' + month + '월 ' + ans + '일']
+  });
+});
+
+/* 6) 달력 : 며칠 전 요일 */
+GENS[4].push(function(lv){
+  const dow = R(2, 6);
+  const back = R(2, 6);
+  const ansDow = ((dow - back) % 7 + 7) % 7;
+  return choiceQ({
+    id:'u4x_daybefore_' + dow + '_' + back, unit:4, tag:'달력',
+    text:'오늘은 [[' + WEEKDAYS[dow] + ']]입니다. ' + back + '일 전은 무슨 요일일까요?',
+    visual: '<div class="cap" style="text-align:center">' + WEEKDAYS.join(' · ') + '</div>',
+    choices: mkChoices(WEEKDAYS[ansDow], shuffle(WEEKDAYS.filter(function(w){ return w !== WEEKDAYS[ansDow]; })).slice(0, 4)),
+    answer: WEEKDAYS[ansDow],
+    hint1:'<div class="cap">요일은 7개가 돌고 돌아요. ' + back + '일 전은 <b>일주일 전 → ' + Math.max(0, back - 7) + '일 전</b>과 같아요.</div>',
+    hint2:'요일표에서 ' + back + '칸 왼쪽으로 가요.',
+    solution:[WEEKDAYS[dow] + '에서 ' + back + '일 전', '답: ' + WEEKDAYS[ansDow]]
+  });
+});
+
+/* 7) 몇 분인지 직접 입력 */
+GENS[4].push(function(lv){
+  const h = R(1, 3), m = pick([10, 15, 20, 30, 40, 45, 50]);
+  return inputQ({
+    id:'u4x_input_' + h + '_' + m, unit:4, tag:'직접 쓰기',
+    text:'[[' + h + '시간 ' + m + '분]]은 모두 몇 분일까요?',
+    value:h * 60 + m, suffix:'분',
+    hint1:'<div class="cap">1시간 = 60분!</div><div class="cap">' + h + ' × 60 = ' + (h * 60) + ' 에 ' + m + '분을 더해요.</div>',
+    hint2:(h * 60) + ' + ' + m + '을 계산해요.',
+    solution:[h + '시간 = ' + (h * 60) + '분', (h * 60) + ' + ' + m + ' = ' + (h * 60 + m) + '분']
+  });
+});
+
+/* 8) 낮 12시와 밤 12시 */
+GENS[4].push(function(lv){
+  const items = [
+    { q:'하루가 새로 시작되는 시각은?', good:'밤 12시', wrongs:['낮 12시', '오전 6시', '오후 6시'] },
+    { q:'해가 가장 높이 떠 있는 낮의 시각은?', good:'낮 12시', wrongs:['밤 12시', '오전 9시', '오후 3시'] },
+    { q:'하루는 몇 시간일까요?', good:'24시간', wrongs:['12시간', '30시간', '60시간'] },
+    { q:'오전 12시를 다른 말로 하면?', good:'밤 12시', wrongs:['낮 12시', '오후 12시', '아침 12시'] }
+  ];
+  const it = pick(items);
+  return choiceQ({
+    id:'u4x_noon_' + it.good, unit:4, tag:'하루의 시간',
+    text:it.q,
+    choices: mkChoices(it.good, it.wrongs),
+    answer: it.good,
+    hint1:'<div class="cap">밤 12시에 하루가 시작해서 낮 12시를 지나 다시 밤 12시가 되면 하루가 끝나요. 하루 = 24시간!</div>',
+    hint2:'시계는 12까지밖에 없어서 하루에 두 바퀴를 돌아요.',
+    solution:['답: ' + it.good]
+  });
+});
+
+/* 9) 말로 설명한 시계 읽기 */
+GENS[4].push(function(lv){
+  const h = R(1, 11);
+  const m = R(1, 11) * 5;
+  const num = Math.floor(m / 5);
+  return choiceQ({
+    id:'u4x_words_' + h + '_' + m, unit:4, tag:'시계 읽기',
+    text:'짧은바늘은 [[' + h + ']]시를 지나 [[' + (h + 1 === 13 ? 1 : h + 1) + ']]시 쪽으로 조금 갔고, 긴바늘은 숫자 [[' + num + ']]을 가리킵니다. 몇 시 몇 분일까요?',
+    visual:'<div class="clock-wrap">' + clockBox(h, m, '') + '</div>',
+    choices: timeChoices(h, m),
+    answer: timeText(h, m),
+    hint1: hintClock(h, m),
+    hint2:'긴바늘이 숫자 ' + num + '이면 ' + num + ' × 5 = ' + m + '분!',
+    solution:['짧은바늘 → ' + h + '시', '긴바늘 숫자 ' + num + ' → ' + num + ' × 5 = ' + m + '분', '답: ' + timeText(h, m)]
+  });
+});
+/* =========================================================
    5단원 · 표와 그래프
    ========================================================= */
 
@@ -2802,6 +3658,144 @@ GENS[5].push(function(lv){
     hint1: '<div class="cap">모든 항목을 더하면 합계! ' + data.counts.join(' + ') + ' = ' + total + '</div>',
     hint2: '차례대로 더해 보세요.',
     solution: [data.counts.join(' + ') + ' = ' + total + '명']
+  });
+});
+/* =========================================================
+   5단원 확장 · 표와 그래프 (실전 문제집 유형)
+   ========================================================= */
+
+/* 1) 두 항목의 차이 */
+GENS[5].push(function(lv){
+  const data = surveyWithCounts();
+  const i = R(0, 3);
+  let j = R(0, 3);
+  let guard = 0;
+  while((j === i || data.counts[j] === data.counts[i]) && guard++ < 30) j = R(0, 3);
+  if(data.counts[j] === data.counts[i]) return GENS[5][0](lv);
+  const a = data.counts[i], b = data.counts[j];
+  const diff = Math.abs(a - b);
+  const good = data.s.labels[i] + '이 ' + data.s.labels[j] + '보다 ' + diff + '명 더 많아요';
+  const goodIsLess = a < b;
+  const realGood = goodIsLess ? data.s.labels[j] + '이 ' + data.s.labels[i] + '보다 ' + diff + '명 더 많아요' : good;
+  return choiceQ({
+    id:'u5x_diff_' + data.s.title + '_' + i + '_' + j + '_' + data.counts.join(''), unit:5, tag:'표 비교',
+    text:data.s.title + '을 조사한 표입니다. 두 항목의 수를 비교한 말로 알맞은 것은?',
+    visual: surveyTable(data.s, data.counts, -1),
+    choices: mkChoices(realGood, [
+      (goodIsLess ? data.s.labels[i] : data.s.labels[j]) + '이 ' + (goodIsLess ? data.s.labels[j] : data.s.labels[i]) + '보다 ' + diff + '명 더 많아요',
+      data.s.labels[i] + '과 ' + data.s.labels[j] + '는 같아요',
+      realGood.replace(diff + '명', (diff + 1) + '명')
+    ]),
+    answer: realGood,
+    hint1:'<div class="cap">' + data.s.labels[i] + ' ' + a + '명, ' + data.s.labels[j] + ' ' + b + '명</div><div class="cap">큰 수 − 작은 수 = ' + diff + '명</div>',
+    hint2:'두 수를 빼서 차이를 구해요.',
+    solution:[a + '와 ' + b + '의 차: ' + diff + '명', realGood]
+  });
+});
+
+/* 2) 가장 적은 것 */
+GENS[5].push(function(lv){
+  const data = surveyWithCounts();
+  const min = Math.min.apply(null, data.counts);
+  const idx = data.counts.indexOf(min);
+  return choiceQ({
+    id:'u5x_least_' + data.counts.join(''), unit:5, tag:'표 읽기',
+    text:data.s.title + '을 조사한 표입니다. 가장 적은 학생이 고른 것은?',
+    visual: surveyTable(data.s, data.counts, -1),
+    choices: mkChoices(data.s.labels[idx], shuffle(data.s.labels.filter(function(l, i){ return i !== idx; })).slice(0, 4)),
+    answer: data.s.labels[idx] + ' (' + min + '명)',
+    hint1:'<div class="cap">표에서 <b>가장 작은 수</b>를 찾아요.</div><div class="cap">' + data.s.labels[idx] + '이 ' + min + '명으로 가장 적어요.</div>',
+    hint2:'수를 작은 것부터 늘어놓아 보세요.',
+    solution:[data.s.labels.map(function(l, i){ return l + ' ' + data.counts[i] + '명'; }).join(' / '), '가장 적은 것: ' + data.s.labels[idx]]
+  });
+});
+
+/* 3) 두 항목의 합 */
+GENS[5].push(function(lv){
+  const data = surveyWithCounts();
+  const i = R(0, 3);
+  let j = R(0, 3);
+  let guard = 0;
+  while(j === i && guard++ < 20) j = R(0, 3);
+  const sum = data.counts[i] + data.counts[j];
+  return choiceQ({
+    id:'u5x_sum2_' + data.s.title + '_' + i + '_' + j + '_' + data.counts.join(''), unit:5, tag:'표 계산',
+    text:data.s.title + ' 표에서 [[' + data.s.labels[i] + ']]와 [[' + data.s.labels[j] + ']]를 고른 학생은 모두 몇 명일까요?',
+    visual: surveyTable(data.s, data.counts, -1),
+    choices: numChoices(sum, [1, -1, 2, -2, 10]),
+    answer: sum + '명',
+    hint1:'<div class="cap">' + data.s.labels[i] + ' ' + data.counts[i] + '명 + ' + data.s.labels[j] + ' ' + data.counts[j] + '명</div>',
+    hint2:'두 수를 더해요.',
+    solution:[data.counts[i] + ' + ' + data.counts[j] + ' = ' + sum + '명']
+  });
+});
+
+/* 4) 두 번째로 많은 것 */
+GENS[5].push(function(lv){
+  const data = surveyWithCounts();
+  const sorted = data.counts.slice().sort(function(a, b){ return b - a; });
+  let idx = -1;
+  for(let i = 0; i < data.counts.length; i++){ if(data.counts[i] === sorted[1]){ idx = i; break; } }
+  if(idx < 0) return GENS[5][0](lv);
+  return choiceQ({
+    id:'u5x_second_' + data.counts.join(''), unit:5, tag:'표 읽기',
+    text:data.s.title + ' 표에서 두 번째로 많은 학생이 고른 것은?',
+    visual: surveyTable(data.s, data.counts, -1),
+    choices: mkChoices(data.s.labels[idx], shuffle(data.s.labels.filter(function(l, i){ return i !== idx; })).slice(0, 4)),
+    answer: data.s.labels[idx] + ' (' + data.counts[idx] + '명)',
+    hint1:'<div class="cap">수를 큰 순서로 늘어놓으면 ' + sorted.join(' > ') + ' 예요.</div><div class="cap">두 번째 수는 ' + sorted[1] + '명!</div>',
+    hint2:'가장 많은 것 다음으로 많은 것을 찾아요.',
+    solution:[data.s.labels.map(function(l, i){ return l + ' ' + data.counts[i] + '명'; }).join(' / '), '답: ' + data.s.labels[idx]]
+  });
+});
+
+/* 5) 그래프 두 막대의 차이 */
+GENS[5].push(function(lv){
+  const data = surveyWithCounts();
+  const maxI = data.counts.indexOf(Math.max.apply(null, data.counts));
+  const minI = data.counts.indexOf(Math.min.apply(null, data.counts));
+  const diff = data.counts[maxI] - data.counts[minI];
+  return choiceQ({
+    id:'u5x_gdiff_' + data.counts.join(''), unit:5, tag:'그래프 읽기',
+    text:'그래프에서 가장 많은 것과 가장 적은 것의 차이는 몇 명일까요?',
+    visual: graphStatic(data.s.labels, data.counts),
+    choices: numChoices(diff, [1, -1, 2, -2]),
+    answer: diff + '명',
+    hint1: hintGraph(data.s.labels, data.counts, Math.max.apply(null, data.counts), ['가장 긴 막대: ' + data.s.labels[maxI] + ' ' + data.counts[maxI] + '명', '가장 짧은 막대: ' + data.s.labels[minI] + ' ' + data.counts[minI] + '명', '차이 = ' + diff + '명']),
+    hint2:'가장 큰 수에서 가장 작은 수를 빼요.',
+    solution:[data.counts[maxI] + ' − ' + data.counts[minI] + ' = ' + diff + '명']
+  });
+});
+
+/* 6) 그래프 값 직접 입력 */
+GENS[5].push(function(lv){
+  const data = surveyWithCounts();
+  const qi = R(0, 3);
+  return inputQ({
+    id:'u5x_input_' + data.counts.join('') + '_' + qi, unit:5, tag:'직접 쓰기',
+    text:'그래프에서 [[' + data.s.labels[qi] + ']]을 고른 학생은 몇 명일까요?',
+    visual: graphStatic(data.s.labels, data.counts),
+    value:data.counts[qi], suffix:'명',
+    hint1: hintGraph(data.s.labels, data.counts, Math.max.apply(null, data.counts), [data.s.labels[qi] + ' 막대의 칸을 하나씩 세어 보세요.']),
+    hint2:'한 칸 = 1명이에요.',
+    solution:[data.s.labels[qi] + ' 막대는 ' + data.counts[qi] + '칸', '= ' + data.counts[qi] + '명']
+  });
+});
+
+/* 7) 표에서 몇 명 더 */
+GENS[5].push(function(lv){
+  const a = R(3, 9);
+  const b = a + pick([1, 2, 3, 4]);
+  const good = (b - a) + '명';
+  return choiceQ({
+    id:'u5x_more_' + a + '_' + b, unit:5, tag:'표 계산',
+    text:'3학년 학생 수를 조사한 표입니다. 3반은 2반보다 몇 명 더 많을까요?',
+    visual: tableHtml(['반', '학생 수'], [['1반', (a - 1) + '명'], ['2반', a + '명'], ['3반', b + '명'], ['합계', (a - 1 + a + b) + '명']]),
+    choices: numChoices(b - a, [1, -1, 2, -2]),
+    answer: good,
+    hint1:'<div class="cap">3반 ' + b + '명 − 2반 ' + a + '명 = ' + (b - a) + '명</div>',
+    hint2:'"몇 명 더"는 큰 수에서 작은 수를 빼요.',
+    solution:[b + ' − ' + a + ' = ' + (b - a) + '명']
   });
 });
 /* =========================================================
@@ -2989,10 +3983,176 @@ GENS[6].push(function(lv){
   });
 });
 /* =========================================================
-   화면 이동 · 라운드 · 채점 · 보상
+   6단원 확장 · 규칙 찾기 (실전 문제집 유형)
    ========================================================= */
-const SCREENS = ['home', 'unit', 'quiz', 'clear', 'book', 'wrong'];
+
+/* 1) 몇 번째 모양 */
+GENS[6].push(function(lv){
+  const kinds = shuffle(['circle', 'triangle', 'square', 'star', 'heart', 'diamond']);
+  const len = R(2, 3);
+  const pattern = kinds.slice(0, len);
+  const colors = ['#FF6B57', '#3FAEE0', '#FFC93C', '#8E7DFF', '#5CBF5C'];
+  const nth = R(5, 9);
+  const ans = pattern[(nth - 1) % len];
+  let seqHtml = '';
+  for(let i = 1; i <= nth; i++){
+    const k = pattern[(i - 1) % len];
+    if(i === nth) seqHtml += '<span style="font-family:Jua;font-size:24px;color:#FF6B57">?</span>';
+    else seqHtml += shapeSvg(k, colors[i % colors.length], 30);
+  }
+  return choiceQ({
+    id:'u6x_nth_' + pattern.join('') + '_' + nth, unit:6, tag:'무늬 규칙',
+    text:'무늬가 규칙대로 이어집니다. [[' + nth + ']]번째에 올 모양은?',
+    visual:'<div style="display:flex;gap:5px;justify-content:center;flex-wrap:wrap;align-items:center">' + seqHtml + '</div>',
+    choices: shapeChoices(ans, shuffle(kinds.filter(function(k){ return k !== ans; })).slice(0, 3), colors),
+    answer: SHAPE_NAMES[ans],
+    hint1:'<div class="cap">반복되는 덩어리는 <b>' + pattern.map(function(k){ return SHAPE_NAMES[k]; }).join(' → ') + '</b> 예요.</div>' +
+      '<div class="cap">' + nth + '번째는 덩어리 ' + Math.floor((nth - 1) / len) + '번 돌고 ' + (((nth - 1) % len) + 1) + '번째!</div>',
+    hint2:'덩어리 크기(' + len + '개)씩 묶어 세어 보세요.',
+    solution:['반복 덩어리: ' + pattern.map(function(k){ return SHAPE_NAMES[k]; }).join(' → '), nth + '번째 → ' + SHAPE_NAMES[ans]]
+  });
+});
+
+/* 2) 작아지는 수 규칙 */
+GENS[6].push(function(lv){
+  const step = pick([2, 3, 4, 5, 10]);
+  const start = step * 6 + R(1, 5);
+  const seq = [start, start - step, start - step * 2, start - step * 3];
+  const ans = start - step * 4;
+  return choiceQ({
+    id:'u6x_minus_' + start + '_' + step, unit:6, tag:'수의 규칙',
+    text:'규칙대로 이어지는 수입니다. 빈칸에 알맞은 수는?',
+    visual:'<div class="sort-row">' + seq.map(function(v){ return '<div class="sort-card" style="width:auto;padding:8px 12px;font-size:18px;animation:none">' + v + '</div>'; }).join('') + '<div class="sort-card win" style="width:auto;padding:8px 12px;font-size:18px">?</div></div>',
+    choices: numChoices(ans, [step, -step, 1, -1, 2]),
+    answer:String(ans),
+    hint1:'<div class="cap">' + seq[0] + ' → ' + seq[1] + ' 은 <b>' + step + '씩 작아져요</b>.</div><div class="cap">작아지는 규칙은 빼기!</div>',
+    hint2:'이웃한 두 수의 차이를 구해 보세요.',
+    solution:[seq[1] + ' − ' + seq[0] + ' = −' + step, seq[3] + ' − ' + step + ' = ' + ans]
+  });
+});
+
+/* 3) 모양과 수, 두 가지 규칙 */
+GENS[6].push(function(lv){
+  const kinds = shuffle(['circle', 'triangle', 'square', 'star']).slice(0, 2);
+  const step = pick([2, 3, 4]);
+  const start = R(1, 5);
+  const nums = [start, start + step, start + step * 2, start + step * 3];
+  const colors = ['#FF6B57', '#3FAEE0'];
+  let row = '';
+  for(let i = 0; i < 4; i++){
+    row += '<div class="sort-card" style="width:auto;padding:4px 7px;animation:none">' + shapeSvg(kinds[i % 2], colors[i % 2], 24) + '<div style="font-family:Jua;font-size:15px">' + nums[i] + '</div></div>';
+  }
+  const ans = start + step * 4;
+  return choiceQ({
+    id:'u6x_two_rule_' + kinds.join('') + '_' + start + '_' + step, unit:6, tag:'두 가지 규칙',
+    text:'모양은 두 개씩 번갈아 나오고, 수는 규칙대로 커집니다. 빈칸의 모양과 수는?',
+    visual:'<div class="sort-row">' + row + '<div class="sort-card win" style="width:auto;padding:4px 7px">' + shapeSvg(kinds[0], colors[0], 24) + '<div style="font-family:Jua;font-size:15px">?</div></div></div>',
+    choices: mkChoices(kinds[0] === 'circle' ? '동그라미 ' + ans : (SHAPE_NAMES[kinds[0]] + ' ' + ans),
+      [SHAPE_NAMES[kinds[1]] + ' ' + ans, SHAPE_NAMES[kinds[0]] + ' ' + (ans + step), SHAPE_NAMES[kinds[0]] + ' ' + (ans - step), SHAPE_NAMES[kinds[1]] + ' ' + (ans + step)]),
+    answer: SHAPE_NAMES[kinds[0]] + ' ' + ans,
+    hint1:'<div class="cap">모양은 ' + SHAPE_NAMES[kinds[0]] + ', ' + SHAPE_NAMES[kinds[1]] + ' 순서로 반복! 다섯 번째는 ' + SHAPE_NAMES[kinds[0]] + '</div>' +
+      '<div class="cap">수는 ' + step + '씩 커져요. ' + nums[3] + ' + ' + step + ' = ' + ans + '</div>',
+    hint2:'모양 규칙과 수 규칙을 따로따로 찾아요.',
+    solution:['모양: ' + SHAPE_NAMES[kinds[0]] + ' → ' + SHAPE_NAMES[kinds[1]] + ' 반복 → 다섯 번째는 ' + SHAPE_NAMES[kinds[0]], '수: ' + step + '씩 커짐 → ' + ans]
+  });
+});
+
+/* 4) 계단 블록 두 칸 뒤 */
+GENS[6].push(function(lv){
+  const totalAt = function(n){ return n * (n + 1) / 2; };
+  const levels = R(3, 4);
+  const ans = totalAt(levels + 2);
+  return choiceQ({
+    id:'u6x_stairs_' + levels, unit:6, tag:'쌓기 규칙',
+    text:'블록을 한 층씩 늘려 쌓습니다. ' + (levels - 1) + '층은 ' + totalAt(levels - 1) + '개, ' + levels + '층은 ' + totalAt(levels) + '개입니다. ' + (levels + 2) + '층은 모두 몇 개일까요?',
+    visual: stairsHtml(levels) + '<div class="cap" style="text-align:center;font-size:12px;color:var(--ink-soft)">' + [levels - 1, levels].map(function(n){ return n + '층: ' + totalAt(n) + '개'; }).join(' · ') + '</div>',
+    choices: numChoices(ans, [1, -1, 2, 3, -3]),
+    answer: ans + '개',
+    hint1:'<div class="cap">층이 늘 때마다 블록은 <b>층 수만큼</b> 늘어요.</div>' +
+      '<div class="sort-row">' + [levels, levels + 1, levels + 2].map(function(n){
+        return '<div class="sort-card" style="width:auto;padding:6px 8px;font-size:13px">' + n + '층<br>' + totalAt(n) + '개</div>';
+      }).join('') + '</div>',
+    hint2:totalAt(levels) + ' + ' + (levels + 1) + ' + ' + (levels + 2) + ' 을 더해 보세요.',
+    solution:[levels + '층: ' + totalAt(levels), (levels + 1) + '층: ' + totalAt(levels) + ' + ' + (levels + 1) + ' = ' + totalAt(levels + 1), (levels + 2) + '층: ' + totalAt(levels + 1) + ' + ' + (levels + 2) + ' = ' + ans]
+  });
+});
+
+/* 5) 수 배열표 규칙 */
+GENS[6].push(function(lv){
+  const start = R(1, 9);
+  const across = pick([4, 5, 6]);
+  const down = pick([10, 20, 30]);
+  const r = R(1, 2), c = R(1, 2);
+  const rows = [];
+  for(let i = 0; i < 3; i++){
+    const row = [];
+    for(let j = 0; j < 3; j++){
+      const v = start + i * down + j * across;
+      row.push((i === r && j === c) ? '?' : String(v));
+    }
+    rows.push(row);
+  }
+  const ans = start + r * down + c * across;
+  return choiceQ({
+    id:'u6x_array_' + start + '_' + across + '_' + down + '_' + r + '_' + c, unit:6, tag:'수 배열표',
+    text:'수 배열표에서 오른쪽으로는 ' + across + '씩 커지고, 아래로는 ' + down + '씩 커집니다. [[' + '?' + ']] 칸의 수는?',
+    visual: tableHtml(['1열', '2열', '3열'], rows),
+    choices: numChoices(ans, [across, -across, down, -down, 1]),
+    answer:String(ans),
+    hint1:'<div class="cap">왼쪽 위 수는 ' + start + '. 오른쪽으로 한 칸 +' + across + ', 아래로 한 칸 +' + down + '</div>' +
+      '<div class="cap">' + start + ' + ' + (c * across) + ' + ' + (r * down) + ' = ' + ans + '</div>',
+    hint2:'오른쪽으로 간 칸 수와 아래로 간 칸 수를 세어요.',
+    solution:[start + ' + ' + (c * across) + '(오른쪽) + ' + (r * down) + '(아래) = ' + ans]
+  });
+});
+
+/* 6) 다음 수 직접 입력 */
+GENS[6].push(function(lv){
+  const step = pick([2, 3, 4, 5, 9]);
+  const start = R(1, 9);
+  const seq = [start, start + step, start + step * 2, start + step * 3];
+  const ans = start + step * 4;
+  return inputQ({
+    id:'u6x_input_' + start + '_' + step, unit:6, tag:'직접 쓰기',
+    text:'[' + seq.join(', ') + ', ?] 규칙대로 이어질 때 빈칸에 올 수를 써 보세요.',
+    visual:'<div class="sort-row">' + seq.map(function(v){ return '<div class="sort-card" style="width:auto;padding:8px 12px;font-size:18px;animation:none">' + v + '</div>'; }).join('') + '<div class="sort-card win" style="width:auto;padding:8px 12px;font-size:18px">?</div></div>',
+    value:ans, suffix:'',
+    hint1:'<div class="cap">' + seq[1] + ' − ' + seq[0] + ' = ' + step + '씩 커지는 규칙이에요.</div>',
+    hint2:seq[3] + ' + ' + step + '을 계산해요.',
+    solution:[seq[3] + ' + ' + step + ' = ' + ans]
+  });
+});
+
+/* 7) 규칙에 맞는 수의 배열 고르기 */
+GENS[6].push(function(lv){
+  const step = pick([2, 3, 4, 5]);
+  const start = R(1, 5);
+  const good = [start, start + step, start + step * 2, start + step * 3].join(', ');
+  const w1 = [start, start + step, start + step * 2, start + step * 2 + step + 1].join(', ');
+  const w2 = [start, start + step * 2, start + step * 3, start + step * 4].join(', ');
+  const w3 = [start + 1, start + 1 + step, start + 1 + step * 2, start + 1 + step * 3].join(', ');
+  return choiceQ({
+    id:'u6x_find_' + start + '_' + step, unit:6, tag:'규칙 찾기',
+    text:'[[' + step + '씩 커지는 규칙' + ']]에 맞는 수의 배열은?',
+    choices: mkChoices(good, [w1, w2, w3, [start, start + step, start + step * 3, start + step * 4].join(', ')]),
+    answer: good,
+    hint1:'<div class="cap">이웃한 두 수의 차이가 모두 <b>' + step + '</b>이어야 해요.</div><div class="sort-row">' +
+      [0, 1, 2, 3].map(function(k){ return '<div class="sort-card" style="width:auto;padding:5px 8px;font-size:12px">' + (start + k * step) + '</div>'; }).join('') + '</div>',
+    hint2:'차례대로 ' + step + '씩 더해지는지 확인해요.',
+    solution:['규칙: +' + step + '씩', '답: ' + good]
+  });
+});
+/* =========================================================
+   화면 이동 · 4단계 스테이지 · 라운드 · 채점 · 보상
+   ========================================================= */
+const SCREENS = ['home', 'unit', 'quiz', 'clear', 'book', 'wrong', 'parent'];
 let current = null;
+
+const SIZE_OPTIONS = [
+  { v:5, label:'5문제 가볍게' },
+  { v:10, label:'10문제 기본' },
+  { v:20, label:'20문제 집중' }
+];
 
 function hexA(hex, a){
   const n = parseInt(String(hex).replace('#', ''), 16);
@@ -3021,26 +4181,80 @@ function updateWallet(){
   if(wc2) wc2.textContent = state.wrong.length;
 }
 
+/* ---------------- 문제 수 고르기 ---------------- */
+function renderSizeControls(){
+  const size = Number(state.setSize) || 10;
+  $$('[data-size-wrap]').forEach(function(w){
+    w.innerHTML = SIZE_OPTIONS.map(function(o){
+      return '<button type="button" data-size="' + o.v + '" class="' + (size === o.v ? 'on' : '') + '">' + o.label + '</button>';
+    }).join('');
+  });
+}
+function setSetSize(v){
+  const n = Number(v);
+  if([5, 10, 20].indexOf(n) < 0) return;
+  state.setSize = n;
+  saveState();
+  sndTap();
+  renderSizeControls();
+  renderMap();
+  if(document.getElementById('screen-unit').classList.contains('is-active') && current && current.unit) renderStages(current.unit);
+}
+
 /* ---------------- 지도 ---------------- */
 function renderMap(){
   const map = document.getElementById('map');
   if(!map) return;
   map.innerHTML = UNITS.map(function(u){
     const us = state.units[String(u.id)] || { rounds:0, solved:0, stars:0 };
-    const pct = Math.min(100, Math.round((us.rounds / 6) * 100));
+    const stamps = unitStamps(u.id);
+    const pct = Math.round((stamps / STAGES.length) * 100);
+    const dots = STAGES.map(function(st){
+      const rec = stagePeek(u.id, st.n);
+      const on = !!(rec && rec.stamp);
+      const gold = stageGold(u.id, st.n);
+      return '<i class="' + (on ? 'on' : '') + (gold ? ' gold' : '') + '" title="' + st.n + '단계 ' + st.name + '"></i>';
+    }).join('');
     return '<button class="island" data-unit="' + u.id + '" style="--tone:' + u.tone + ';--tint:' + hexA(u.tone, .16) + '">' +
       '<span class="island-emoji">' + u.emoji + '</span>' +
       '<div class="island-body">' +
         '<div class="island-top"><span class="island-no">' + u.id + '단원</span><span class="island-name">' + u.name + '</span></div>' +
         '<div class="island-desc">' + u.place + ' · ' + u.desc + '</div>' +
+        '<div class="island-stages">' + dots + '<span class="island-stamp">' + (stamps ? '도장 ' + stamps + '/4' : '아직 시작 전') + '</span></div>' +
         '<div class="island-bar"><i style="width:' + pct + '%"></i></div>' +
-        '<div class="island-meta"><span>' + us.rounds + '라운드 · ' + us.solved + '문제</span><span>⭐ ' + us.stars + '</span></div>' +
+        '<div class="island-meta"><span>' + COURSE_PER_UNIT + '문제 코스 · ' + stamps + '/4 단계</span><span>⭐ ' + us.stars + '</span></div>' +
       '</div></button>';
   }).join('');
   updateWallet();
 }
 
-/* ---------------- 단원 화면 ---------------- */
+/* ---------------- 단원 · 스테이지 ---------------- */
+function renderStages(unitId){
+  const list = document.getElementById('stageList');
+  if(!list) return;
+  const u = unitById(unitId);
+  let firstOpen = 0;
+  for(let i = 0; i < STAGES.length; i++){ if(!stageState(unitId, STAGES[i].n).stamp){ firstOpen = STAGES[i].n; break; } }
+  list.innerHTML = STAGES.map(function(st){
+    const s = stageState(unitId, st.n);
+    const pct = s.bestTotal ? Math.round((s.best / s.bestTotal) * 100) : 0;
+    const gold = stageGold(unitId, st.n);
+    const desc = st.n === 4 && unitId > 1 ? st.desc + ' (' + Math.min(3, Math.max(2, Math.round(st.count * 0.2))) + '문제는 지난 단원)' : st.desc;
+    return '<div class="stage-card' + (s.stamp ? ' stamped' : '') + (st.n === firstOpen ? ' here' : '') + '" data-stage="' + st.n + '" role="button" tabindex="0" style="--tone:' + u.tone + ';--tint:' + hexA(u.tone, .14) + '">' +
+      '<div class="sc-top"><span class="sc-emoji">' + st.emoji + '</span><span class="sc-no">' + st.n + '단계</span>' +
+        '<span class="sc-name">' + st.name + '</span><span class="sc-count">' + st.count + '문제</span></div>' +
+      '<div class="sc-desc">' + desc + (st.n === firstOpen ? ' · 👉 여기부터!' : '') + '</div>' +
+      '<div class="sc-bar"><i style="width:' + pct + '%"></i></div>' +
+      '<div class="sc-meta">' +
+        (s.bestTotal ? '<span>최고 <b>' + s.best + '/' + s.bestTotal + '</b></span>' : '<span>아직 안 풀었어요</span>') +
+        (s.clears ? '<span>' + s.clears + '번 완주</span>' : '') +
+        (s.stamp ? '<span class="ok">✅ 도장</span>' : '') +
+        (gold ? '<span class="gold">🌟 만점상</span>' : '') +
+      '</div>' +
+      '<button type="button" class="sc-repeat" data-repeat="' + st.n + '">🔁 숫자 바꿔 다시 풀기 (' + state.setSize + '문제)</button>' +
+    '</div>';
+  }).join('');
+}
 function openUnit(id){
   const u = unitById(id);
   const el = document.getElementById('unitTitle');
@@ -3048,54 +4262,192 @@ function openUnit(id){
   const panel = document.getElementById('conceptPanel');
   if(panel) panel.style.setProperty('--tone', u.tone);
   const c = CONCEPTS[id];
-  document.getElementById('conceptTitle').textContent = c ? c.title : '개념 놀이';
-  document.getElementById('conceptLead').textContent = c ? c.lead : '';
-  document.getElementById('conceptHintLine').textContent = c ? c.hintLine : '';
+  const setText = function(id2, text){ const n = document.getElementById(id2); if(n) n.textContent = text; };
+  setText('conceptTitle', c ? c.title : '개념 놀이');
+  setText('conceptLead', c ? c.lead : '');
+  setText('conceptHintLine', c ? c.hintLine : '');
+  setText('conceptBadge', '10초 몸풀기');
   const body = document.getElementById('conceptBody');
-  body.innerHTML = '';
-  if(c) c.render(body);
-  const us = state.units[String(id)] || { rounds:0, solved:0, stars:0 };
-  document.getElementById('unitStars').textContent = us.stars;
-  document.getElementById('unitStat').textContent = us.rounds + '라운드 클리어 · ' + us.solved + '문제 해결';
-  const sb = document.getElementById('startRoundBtn');
-  sb.textContent = us.rounds === 0 ? '탐험 시작! (5문제)' : '한 라운드 더! (5문제)';
+  if(body){
+    body.innerHTML = '';
+    if(c) c.render(body);
+  }
+  const stamps = unitStamps(id);
+  setText('unitStars', String((state.units[String(id)] || { stars:0 }).stars || 0));
+  const lead = document.getElementById('unitLead');
+  if(lead) lead.innerHTML = u.place + ' · ' + u.desc + ' — <b>4단계 ' + COURSE_PER_UNIT + '문제</b> 코스예요. 도장 ' + stamps + '/4';
+  const stat = document.getElementById('unitStat');
+  if(stat){
+    const us = state.units[String(id)] || { rounds:0, solved:0 };
+    stat.textContent = '지금까지 ' + us.rounds + '라운드 · 맞힌 문제 ' + us.solved + '개 · 도장 ' + stamps + '/4';
+  }
+  const free = document.getElementById('freePracticeBtn');
+  if(free) free.textContent = '🎲 자유 연습 · 모든 유형 섞기 (' + state.setSize + '문제)';
+  renderStages(id);
+  renderSizeControls();
   current = { unit:id };
   show('unit');
 }
 
-/* ---------------- 라운드 만들기 ---------------- */
-function makeRound(unit, n){
-  const gens = GENS[unit] || [];
-  const used = {};
+/* ---------------- 복습 카드 ---------------- */
+function practicedUnits(){
   const out = [];
-  const levels = [1, 1, 2, 2, 3];
-  let guard = 0;
-  while(out.length < n && guard++ < 300){
-    const level = levels[Math.min(out.length, levels.length - 1)];
-    const q = gens[Math.floor(Math.random() * gens.length)](level);
-    if(!q || used[q.id]) continue;
-    used[q.id] = 1;
-    state.seen[q.id] = (state.seen[q.id] || 0) + 1;
-    out.push(q);
+  for(let i = 0; i < UNITS.length; i++){
+    const id = UNITS[i].id;
+    let touched = (state.units[String(id)] || {}).solved > 0;
+    if(!touched){
+      for(let s = 1; s <= 4; s++){
+        const rec = stagePeek(id, s);
+        if(rec && (rec.tries > 0 || rec.bestTotal > 0)) touched = true;
+      }
+    }
+    if(touched) out.push(id);
   }
   return out;
 }
-function startRound(unit){
-  const qs = makeRound(unit, 5);
-  current = { unit:unit, qs:qs, idx:0, correct:0, streak:0, combo:0, hints:0, retry:false, firstWrong:0, answered:false };
+function renderReviewCard(){
+  const btn = document.getElementById('reviewBtn');
+  const info = document.getElementById('reviewInfo');
+  const go = document.getElementById('reviewGo');
+  if(!btn || !info) return;
+  const today = state.review[todayKey()];
+  const practiced = practicedUnits();
+  if(today){
+    btn.classList.add('done');
+    info.textContent = '오늘 완료! ' + today.score + '/' + today.total + ' 맞았어요 · 한 번 더 풀 수 있어요';
+    if(go) go.textContent = '한 번 더 →';
+  }else{
+    btn.classList.remove('done');
+    info.textContent = practiced.length
+      ? practiced.map(function(u){ return u + '단원'; }).join(' · ') + '을 섞어 랜덤 15문제'
+      : '첫 복습이에요 · 1~2단원에서 랜덤 15문제';
+    if(go) go.textContent = '시작 →';
+  }
+}
+
+/* ---------------- 문제 만들기 ---------------- */
+function drawQuestions(poolUnits, need, used, lvs){
+  const out = [];
+  const pool = (poolUnits && poolUnits.length) ? poolUnits : [1];
+  let guard = 0;
+  while(out.length < need && guard++ < 900){
+    const u = pool[Math.floor(Math.random() * pool.length)];
+    const gens = GENS[u] || [];
+    if(!gens.length) continue;
+    const lv = (lvs && lvs.length) ? lvs[Math.floor(Math.random() * lvs.length)] : R(1, 3);
+    let q = null;
+    try{ q = gens[Math.floor(Math.random() * gens.length)](lv); }catch(e){ q = null; }
+    if(!q) continue;
+    const key = u + '|' + q.id;
+    if(used[key]) continue;
+    used[key] = 1;
+    state.seen[q.id] = (state.seen[q.id] || 0) + 1;
+    out.push(q);
+  }
+  // 그래도 모자라면 중복을 허용해서 채운다 (문제 없음보다 낫다)
+  guard = 0;
+  while(out.length < need && guard++ < 300){
+    const u = pool[Math.floor(Math.random() * pool.length)];
+    const gens = GENS[u] || [];
+    if(!gens.length) continue;
+    let q = null;
+    try{ q = gens[Math.floor(Math.random() * gens.length)](R(1, 3)); }catch(e){ q = null; }
+    if(q) out.push(q);
+  }
+  return out;
+}
+function makeStageRound(unitId, stageN, size){
+  const st = stageByN(stageN);
+  const n = size || st.count;
+  const used = {};
+  const out = [];
+  if(stageN === 4 && unitId > 1){
+    const reviewCount = clamp(Math.round(n * 0.2), 2, 3);
+    const prev = [];
+    for(let i = 1; i < unitId; i++) prev.push(i);
+    const reviewQs = drawQuestions(prev, reviewCount, used, [1, 2, 3]);
+    reviewQs.forEach(function(q){ q.reviewFromPrev = true; out.push(q); });
+  }
+  const rest = drawQuestions([unitId], n - out.length, used, st.lvs);
+  rest.forEach(function(q){ out.push(q); });
+  return shuffle(out).slice(0, n);
+}
+function makeFreeRound(unitId, size){
+  const n = size || state.setSize || 10;
+  return shuffle(drawQuestions([unitId], n, {}, [1, 2, 3]));
+}
+function makeReviewRound(){
+  const used = {};
+  const out = [];
+  const pool = practicedUnits();
+  const unitsPool = pool.length ? pool : [1, 2];
+  const wrongs = shuffle(state.wrong.slice()).slice(0, 3);
+  wrongs.forEach(function(q){
+    const copy = JSON.parse(JSON.stringify(q));
+    copy.confidence = false;
+    copy.fromWrong = true;
+    out.push(copy);
+  });
+  const rest = drawQuestions(unitsPool, 15 - out.length, used, [1, 2, 3]);
+  rest.forEach(function(q){ out.push(q); });
+  return shuffle(out).slice(0, 15);
+}
+function makeWarmup(unitId, lvs){
+  const qs = drawQuestions([unitId], 1, {}, [1]);
+  const q = qs[0] || null;
+  if(q){
+    q.confidence = true;
+    q.hint1 = q.hint1 || '그림처럼 하나씩 세어 보세요.';
+  }
+  return q;
+}
+
+/* ---------------- 라운드 시작 ---------------- */
+function beginRound(cfg){
+  if(cfg.mode !== 'retry' && dailyLeft() <= 0){
+    showLimitSheet();
+    return;
+  }
+  current = {
+    mode: cfg.mode, unit: cfg.unit, stage: cfg.stage || 0, size: cfg.size || 0,
+    qs: cfg.qs || [], idx:0, correct:0, streak:0, combo:0, hints:0,
+    retry: cfg.mode === 'retry', firstWrong:0, answered:false, finished:false,
+    inputVal:''
+  };
   show('quiz');
   renderQuestion();
 }
+function startStage(unitId, stageN, opts){
+  const o = opts || {};
+  const st = stageByN(stageN);
+  const size = o.size || st.count;
+  const qs = makeStageRound(unitId, stageN, size);
+  beginRound({ mode: o.repeat ? 'repeat' : 'stage', unit: unitId, stage: stageN, size: size, qs: qs });
+}
+function startFree(unitId){
+  const qs = makeFreeRound(unitId, state.setSize);
+  beginRound({ mode:'free', unit: unitId, stage:0, size: state.setSize, qs: qs });
+}
+function startReview(){
+  const qs = makeReviewRound();
+  beginRound({ mode:'review', unit: qs.length ? qs[0].unit : 1, stage:0, size: qs.length, qs: qs });
+}
 function startRetry(){
   if(!state.wrong.length){ show('wrong'); return; }
-  const qs = state.wrong.slice(0, 5).map(function(q){ return q; });
-  current = { unit:qs[0].unit, qs:qs, idx:0, correct:0, streak:0, combo:0, hints:0, retry:true, firstWrong:0, answered:false };
-  show('quiz');
-  renderQuestion();
+  const n = Math.min(state.wrong.length, clamp(state.setSize, 5, 20));
+  const qs = state.wrong.slice(0, n).map(function(q){ return JSON.parse(JSON.stringify(q)); });
+  beginRound({ mode:'retry', unit: qs[0].unit, stage:0, size: n, qs: qs });
 }
 
 /* ---------------- 문제 화면 ---------------- */
 const PRAISE = ['완벽해요!', '정답이에요!', '와, 멋져요!', '정말 잘했어요!', '역시 민서!', '해냈어요!'];
+function roundHead(){
+  if(current.mode === 'review') return '🔄 누적 복습 · ';
+  if(current.mode === 'retry') return '오답 다시 도전 · ';
+  if(current.mode === 'free') return '🎲 자유 연습 · ';
+  const st = stageByN(current.stage || 1);
+  return (current.mode === 'repeat' ? '🔁 다시 풀기 · ' : '') + st.n + '단계 ' + st.name + ' · ';
+}
 function renderQuestion(){
   const q = current.qs[current.idx];
   if(!q){ if(!current.finished) finishRound(); return; }
@@ -3105,8 +4457,10 @@ function renderQuestion(){
   current.picks = [];
   current.sel = [];
   current.filled = null;
+  current.inputVal = '';
   const u = unitById(q.unit);
-  document.getElementById('qTag').textContent = u.id + '단원 ' + u.name + ' · ' + (q.confidence ? '자신감 회복 문제' : q.tag);
+  const prefix = current.mode === 'review' ? '🔄 복습 · ' : (q.reviewFromPrev ? '📚 지난 단원 · ' : '');
+  document.getElementById('qTag').textContent = prefix + u.id + '단원 ' + u.name + ' · ' + (q.confidence ? '자신감 회복 문제' : q.tag);
   document.getElementById('qText').innerHTML = rich(q.text);
   document.getElementById('qVisual').innerHTML = q.visual || '';
   document.getElementById('qAnswer').innerHTML = '';
@@ -3116,8 +4470,8 @@ function renderQuestion(){
   hintBtn.disabled = false; hintBtn.style.opacity = '';
   hintBtn.textContent = '💡 도와줘!';
   const check = document.getElementById('checkBtn');
-  check.hidden = true; check.textContent = '확인';
-  document.getElementById('roundLabel').textContent = (current.retry ? '오답 다시 도전' : (current.qs.filter(function(x){ return !x.confidence; }).length >= 5 ? '오늘의 탐험' : '탐험')) + ' · ' + (current.idx + 1) + '/' + current.qs.length;
+  check.hidden = true; check.textContent = '확인'; check.style.background = '';
+  document.getElementById('roundLabel').textContent = roundHead() + (current.idx + 1) + '/' + current.qs.length;
   const dots = document.getElementById('dots');
   let dh = '';
   for(let i = 0; i < current.qs.length; i++){
@@ -3148,6 +4502,42 @@ function renderAnswer(q){
   else if(q.type === 'money'){ renderMoney(q, box, check); }
   else if(q.type === 'cardpick'){ renderCards(q, box, check); }
   else if(q.type === 'graphfill'){ renderGraphFill(q, box, check); }
+  else if(q.type === 'input'){ renderInput(q, box, check); }
+}
+
+/* ---------- 직접 입력 ---------- */
+function renderInput(q, box, check){
+  current.inputVal = '';
+  let keys = '';
+  for(let i = 1; i <= 9; i++) keys += '<button type="button" data-key="' + i + '">' + i + '</button>';
+  keys += '<button type="button" class="k-del" data-key="del">⌫</button>' +
+          '<button type="button" class="k-zero" data-key="0">0</button>' +
+          '<button type="button" class="k-del" data-key="clear">지움</button>';
+  box.innerHTML = '<div class="input-stage">' +
+    '<div class="input-display empty" id="inputDisp">답을 눌러 보세요</div>' +
+    '<div class="keypad">' + keys + '</div></div>';
+  check.hidden = false;
+  const disp = box.querySelector('#inputDisp');
+  function paint(){
+    if(!current.inputVal){
+      disp.className = 'input-display empty';
+      disp.innerHTML = '답을 눌러 보세요';
+    }else{
+      disp.className = 'input-display';
+      disp.innerHTML = '<span>' + fmt(current.inputVal) + '</span>' + (q.build.suffix ? '<span class="suffix">' + esc(q.build.suffix) + '</span>' : '');
+    }
+  }
+  box.querySelector('.keypad').addEventListener('click', function(e){
+    const b = e.target.closest('[data-key]');
+    if(!b) return;
+    const k = b.getAttribute('data-key');
+    sndTap();
+    if(k === 'del') current.inputVal = current.inputVal.slice(0, -1);
+    else if(k === 'clear') current.inputVal = '';
+    else if(current.inputVal.length < (q.maxLen || 5)) current.inputVal = (current.inputVal === '0' ? '' : current.inputVal) + k;
+    paint();
+  });
+  paint();
 }
 
 /* ---------- 돈 ---------- */
@@ -3172,7 +4562,7 @@ function renderMoney(q, box, check){
     const now = document.getElementById('moneyNow');
     if(now) now.textContent = fmt(sum);
     const picked = box.querySelector('#moneyPicked');
-    picked.innerHTML = current.picks.map(function(v){
+    if(picked) picked.innerHTML = current.picks.map(function(v){
       return '<span class="tag ' + (v === 1000 ? 'p1000' : 'coin') + '">' + fmt(v) + '원</span>';
     }).join('');
   }
@@ -3304,6 +4694,9 @@ function checkInteractive(){
     ok = (a * b) === q.build.target;
   }else if(q.type === 'graphfill'){
     ok = q.build.counts.every(function(v, i){ return current.filled[i] === v; });
+  }else if(q.type === 'input'){
+    if(!current.inputVal){ flashCheck('답을 먼저 눌러 주세요!'); return; }
+    ok = Number(current.inputVal) === Number(q.build.value);
   }
   if(ok){
     current.answered = true;
@@ -3369,7 +4762,6 @@ function showHint(level, auto){
   if(level === 1){
     btn.textContent = q.type === 'choice' ? '✂️ 반반 찬스' : '💡 한 번 더';
   }
-  // 거울 힌트 : 잠시 뒤 좌우 반전이 풀린다
   const mirror = document.getElementById('mirrorCard');
   if(mirror){
     setTimeout(function(){
@@ -3387,7 +4779,6 @@ function showHint(level, auto){
 function finishQuestion(ok){
   const q = current.qs[current.idx];
   if(!q || current.finished) return;
-  const u = unitById(q.unit);
   const us = unitState(q.unit);
   const emoji = document.getElementById('sheetEmoji');
   const title = document.getElementById('sheetTitle');
@@ -3414,7 +4805,7 @@ function finishQuestion(ok){
   }else{
     current.streak += 1;
     current.combo = 0;
-    if(!current.retry) addWrong(q);
+    if(current.mode !== 'retry') addWrong(q);
     emoji.textContent = '🤝';
     title.textContent = '괜찮아요, 같이 풀어 봐요';
     body.innerHTML = '<div class="praise">여기까지 온 것만으로도 대단해요!</div>' +
@@ -3422,6 +4813,7 @@ function finishQuestion(ok){
       '<div style="margin-top:8px">정답은 <b>' + esc(q.answer) + '</b> 이에요.</div>';
     sndWrong();
   }
+  bumpDaily();
   saveState();
   updateWallet();
   document.getElementById('quizStars').textContent = '⭐' + current.correct;
@@ -3438,11 +4830,9 @@ function nextQuestion(){
   stopSpeak();
   current.idx += 1;
   if(current.idx >= current.qs.length){ finishRound(); return; }
-  if(current.streak >= 2 && !current.retry){
-    const q = makeRound(current.unit, 1)[0];
+  if(current.streak >= 2){
+    const q = makeWarmup(current.unit);
     if(q){
-      q.confidence = true;
-      q.hint1 = q.hint1 || '그림처럼 하나씩 세어 보세요.';
       current.qs.splice(current.idx, 0, q);
       current.streak = 0;
     }
@@ -3453,41 +4843,117 @@ function nextQuestion(){
 /* ---------------- 라운드 끝 ---------------- */
 let pendingCreature = null;
 function finishRound(){
-  if(current.finished) return;
+  if(!current || current.finished) return;
   current.finished = true;
+  const total = current.qs.length;
+  const rate = total ? current.correct / total : 0;
   const unit = current.unit;
   const us = unitState(unit);
-  us.rounds += 1;
-  state.rounds += 1;
+  let title = '라운드 클리어!';
+  let sub = '';
   let newCreature = null;
-  if(!current.retry) newCreature = unlockCreature();
+
+  if(current.mode === 'stage' || current.mode === 'repeat'){
+    const st = stageState(unit, current.stage);
+    st.tries += 1;
+    st.clears += 1;
+    st.solved += current.correct;
+    if(typeof st.bestRate !== 'number') st.bestRate = st.bestTotal ? st.best / st.bestTotal : 0;
+    if(rate > st.bestRate + 0.0001){
+      st.bestRate = rate;
+      st.best = current.correct;
+      st.bestTotal = total;
+    }
+    if(rate >= 0.8) st.stamp = true;
+    us.rounds += 1;
+    state.rounds += 1;
+    const sInfo = stageByN(current.stage);
+    title = current.mode === 'repeat' ? '다시 풀기 완료!' : (st.stamp ? '도장 획득!' : '스테이지 클리어!');
+    sub = unitById(unit).id + '단원 · ' + sInfo.n + '단계 ' + sInfo.name + ' — ' + current.correct + '/' + total + (rate >= 0.8 ? ' · ✅ 도장!' : ' · 80%면 도장!');
+    newCreature = unlockCreature();
+  }else if(current.mode === 'review'){
+    state.review[todayKey()] = { score: current.correct, total: total, at: Date.now() };
+    state.rounds += 1;
+    state.coins += 10;
+    title = '오늘의 복습 완료!';
+    sub = current.correct + '/' + total + ' 문제를 맞혔어요 · 보너스 🪙10';
+    newCreature = unlockCreature();
+  }else if(current.mode === 'free'){
+    us.rounds += 1;
+    state.rounds += 1;
+    title = '자유 연습 완료!';
+    sub = unitById(unit).name + ' 모든 유형에서 ' + current.correct + '/' + total;
+    newCreature = unlockCreature();
+  }else{
+    title = '오답 정리 완료!';
+    sub = current.correct + '/' + total + ' 문제를 다시 맞혔어요';
+  }
+
   pendingCreature = newCreature;
   saveState();
   updateWallet();
-  const u = unitById(unit);
-  document.getElementById('clearTitle').textContent = current.retry ? '오답 정리 완료!' : '라운드 클리어!';
+  renderMap();
+  renderReviewCard();
+  document.getElementById('clearTitle').textContent = title;
+  const subEl = document.getElementById('clearSub');
+  if(subEl) subEl.textContent = sub;
   document.getElementById('clearStats').innerHTML =
     '<span class="st">⭐ ' + current.correct + '</span>' +
     '<span class="st">🪙 ' + (current.correct * 5) + '</span>' +
-    '<span class="st">' + u.name + '</span>';
+    '<span class="st">' + current.qs.length + '문제</span>';
   const card = document.getElementById('unlockCard');
   if(newCreature){
     card.innerHTML = '<h4>보물상자가 나타났어요!</h4>' +
       '<div class="chest-wrap"><button class="chest-btn" id="chestBtn">🎁</button>' +
       '<div class="chest-hint">눌러서 열어 보세요!</div></div>';
     document.getElementById('chestBtn').addEventListener('click', function(){ openChest(newCreature); });
-  }else if(current.retry){
+  }else if(current.mode === 'retry'){
     card.innerHTML = '<h4>오답을 다시 풀었어요</h4><div class="name">한 번 더 해내는 힘!</div><div class="fact">틀린 문제를 다시 맞히면 진짜 내 것이 돼요.</div>';
   }else{
     card.innerHTML = '<h4>친구를 모두 만났어요</h4><div class="name">보너스 코인 +20</div><div class="fact">도감이 가득 찼어요! 언제든 다시 놀러 와요.</div>';
     state.coins += 20; saveState(); updateWallet();
   }
-  const nextBtn = document.getElementById('nextRoundBtn');
-  nextBtn.textContent = current.retry ? '한 번 더 풀기' : '한 번 더!';
-  nextBtn.onclick = function(){ if(current.retry) startRetry(); else startRound(unit); };
+  setClearActions();
   show('clear');
   sndFanfare();
   confetti(46);
+}
+function nextTarget(){
+  if(current.mode !== 'stage' && current.mode !== 'repeat') return null;
+  if((current.stage || 0) < 4) return { unit: current.unit, stage: (current.stage || 1) + 1 };
+  if(current.unit < 6) return { unit: current.unit + 1, stage: 1 };
+  return null;
+}
+function setClearActions(){
+  const nextBtn = document.getElementById('nextRoundBtn');
+  const repeatBtn = document.getElementById('repeatBtn');
+  const t = nextTarget();
+  if(t){
+    const st = stageByN(t.stage);
+    nextBtn.textContent = t.unit !== current.unit
+      ? (t.unit + '단원 ' + st.n + '단계 →')
+      : (st.n + '단계 ' + st.name + ' →');
+    nextBtn.onclick = function(){ sndTap(); startStage(t.unit, t.stage); };
+    repeatBtn.hidden = false;
+    repeatBtn.textContent = '🔁 숫자 바꿔 다시 (' + state.setSize + '문제)';
+    repeatBtn.onclick = function(){ sndTap(); startStage(current.unit, current.stage, { repeat:true, size: state.setSize }); };
+  }else if(current.mode === 'review'){
+    nextBtn.textContent = '한 번 더 복습 →';
+    nextBtn.onclick = function(){ sndTap(); startReview(); };
+    repeatBtn.hidden = true;
+  }else if(current.mode === 'free'){
+    nextBtn.textContent = '한 번 더 연습 →';
+    nextBtn.onclick = function(){ sndTap(); startFree(current.unit); };
+    repeatBtn.hidden = true;
+  }else if(current.mode === 'retry'){
+    nextBtn.textContent = '오답 한 번 더 →';
+    nextBtn.onclick = function(){ sndTap(); startRetry(); };
+    repeatBtn.hidden = true;
+  }else{
+    nextBtn.textContent = '지도로';
+    nextBtn.onclick = function(){ renderMap(); show('home'); };
+    repeatBtn.hidden = true;
+  }
 }
 function openChest(item){
   const c = item.c;
@@ -3521,6 +4987,7 @@ function unlockCreature(){
 function addWrong(q){
   const copy = JSON.parse(JSON.stringify(q));
   copy.confidence = false;
+  copy.fromWrong = false;
   state.wrong = state.wrong.filter(function(w){ return w.id !== q.id; });
   state.wrong.unshift(copy);
   if(state.wrong.length > 8) state.wrong = state.wrong.slice(0, 8);
@@ -3544,7 +5011,7 @@ function renderWrong(){
       '<div class="wx">' + rich(q.text) + '</div>' +
       '<div class="wa">정답: <b>' + esc(q.answer) + '</b></div></div>';
   }).join('') + '</div>' +
-    '<button class="primary round-retry" id="retryBtn">이 문제들 다시 도전! (' + Math.min(5, state.wrong.length) + '문제)</button>';
+    '<button class="primary round-retry" id="retryBtn">이 문제들 다시 도전! (' + Math.min(state.wrong.length, clamp(state.setSize, 5, 20)) + '문제)</button>';
   document.getElementById('retryBtn').onclick = startRetry;
 }
 
@@ -3558,7 +5025,7 @@ function renderBook(){
       '<span class="cunit">' + c.unit + '단원</span>' +
       '<div class="art">' + creatureArt(c.kind, c.color) + '</div>' +
       '<div class="cname">' + (owned ? c.name : '???') + '</div>' +
-      '<div class="cfact">' + (owned ? (c.rare ? '희귀★ ' : '') + c.fact : '라운드를 끝내면 깨어나요') + '</div></div>';
+      '<div class="cfact">' + (owned ? (c.rare ? '희귀★ ' : '') + c.fact : '스테이지를 끝내면 깨어나요') + '</div></div>';
   }).join('');
   updateWallet();
 }
@@ -3593,16 +5060,284 @@ function sparkle(x, y){
   }
 }
 /* =========================================================
+   학부모 모드 · 오늘 학습 한도
+   ========================================================= */
+
+/* ---------- 하루 학습 한도 ---------- */
+function dailyInfo(){
+  if(!state.daily || state.daily.date !== todayKey()){
+    state.daily = { date: todayKey(), solved: 0, freed: false };
+  }
+  return state.daily;
+}
+function dailyLimit(){
+  const v = Number(state.limit);
+  return isNaN(v) ? 40 : v;
+}
+function dailyLeft(){
+  const d = dailyInfo();
+  const lim = dailyLimit();
+  if(lim <= 0 || d.freed) return Infinity;
+  return Math.max(0, lim - d.solved);
+}
+function bumpDaily(){
+  const d = dailyInfo();
+  d.solved += 1;
+  saveState();
+}
+function showLimitSheet(){
+  const body = document.getElementById('limitBody');
+  const d = dailyInfo();
+  const lim = dailyLimit();
+  if(body){
+    body.innerHTML = '<div class="cap">오늘 <b>' + d.solved + '문제</b>를 풀었어요. (하루 한도 ' + lim + '문제)</div>' +
+      '<div class="cap" style="margin-top:6px">머리가 쉬어야 내일도 잘 풀려요. 학부모 모드에서 오늘만 한도를 풀 수 있어요.</div>';
+  }
+  const sh = document.getElementById('limitSheet');
+  if(sh) sh.hidden = false;
+  sndWrong();
+}
+function closeLimitSheet(){
+  const sh = document.getElementById('limitSheet');
+  if(sh) sh.hidden = true;
+}
+
+/* ---------- 어른 확인 문제 ---------- */
+const PARENT_QUIZ = [
+  { q:'2002년 한일 월드컵은 몇 년도에 열렸나요?', a:['2002', '2002년'] },
+  { q:'대한민국의 수도는 어디인가요?', a:['서울', '서울시', '서울특별시'] },
+  { q:'임진왜란이 일어난 해는 몇 년도인가요?', a:['1592', '1592년'] },
+  { q:'IMF 외환위기가 우리나라에 온 해는 몇 년도인가요?', a:['1997', '1997년'] },
+  { q:'서울 올림픽이 열린 해는 몇 년도인가요?', a:['1988', '1988년'] },
+  { q:'광복절은 몇 월 며칠인가요?', a:['8월15일', '815', '8/15', '8.15', '8월15'] },
+  { q:'한글을 창제한 왕은 누구인가요?', a:['세종대왕', '세종'] },
+  { q:'6·25 전쟁이 일어난 해는 몇 년도인가요?', a:['1950', '1950년'] },
+  { q:'우리나라 국보 1호는 무엇인가요?', a:['숭례문', '남대문'] },
+  { q:'대한민국 정부가 수립된 해는 몇 년도인가요?', a:['1948', '1948년'] }
+];
+let parentUnlocked = false;
+let gateQ = null;
+let gateTries = 0;
+let pendingReset = null;
+
+function normAns(s){
+  return String(s).replace(/\s+/g, '').replace(/[.,·\/\-~!?()]/g, '').toLowerCase();
+}
+
+function openParent(){
+  show('parent');
+  const tag = document.getElementById('parentLockTag');
+  if(parentUnlocked){
+    if(tag) tag.textContent = '🔓';
+    renderParentPanel();
+  }else{
+    if(tag) tag.textContent = '🔒';
+    newGateQuestion();
+  }
+}
+function newGateQuestion(){
+  gateQ = pick(PARENT_QUIZ);
+  gateTries = 0;
+  const gate = document.getElementById('parentGate');
+  const panel = document.getElementById('parentPanel');
+  if(panel) panel.hidden = true;
+  if(!gate) return;
+  gate.hidden = false;
+  gate.innerHTML = '<div class="gate-card">' +
+    '<div class="gate-head"><span class="gate-emoji">🔒</span><h3>어른 확인</h3></div>' +
+    '<p class="gate-lead">학부모 모드는 어른만 열 수 있어요. 아래 문제에 답해 주세요.</p>' +
+    '<div class="gate-q">' + esc(gateQ.q) + '</div>' +
+    '<input class="gate-input" id="gateInput" type="text" autocomplete="off" autocapitalize="off" placeholder="답을 적어 주세요" />' +
+    '<div class="gate-actions"><button class="ghost-btn" id="gateCancel">그만두기</button><button class="primary" id="gateOk">확인</button></div>' +
+    '<div class="gate-msg" id="gateMsg"></div>' +
+    '</div>';
+  const okBtn = document.getElementById('gateOk');
+  const cancelBtn = document.getElementById('gateCancel');
+  const inp = document.getElementById('gateInput');
+  if(okBtn) okBtn.onclick = checkGate;
+  if(cancelBtn) cancelBtn.onclick = function(){ goHome(); };
+  if(inp){
+    inp.onkeydown = function(e){ if(e && e.key === 'Enter') checkGate(); };
+    try{ inp.focus(); }catch(e){}
+  }
+}
+function checkGate(){
+  const inp = document.getElementById('gateInput');
+  const msg = document.getElementById('gateMsg');
+  if(!gateQ) return;
+  const v = normAns(inp ? inp.value : '');
+  let ok = false;
+  for(let i = 0; i < gateQ.a.length; i++){ if(normAns(gateQ.a[i]) === v) ok = true; }
+  if(ok){
+    if(msg){ msg.className = 'gate-msg ok'; msg.textContent = '확인됐어요!'; }
+    parentUnlocked = true;
+    const tag = document.getElementById('parentLockTag');
+    if(tag) tag.textContent = '🔓';
+    sndCorrect();
+    setTimeout(function(){ renderParentPanel(); }, 320);
+  }else{
+    gateTries += 1;
+    sndWrong();
+    if(gateTries >= 2){
+      if(msg) msg.textContent = '어른에게 물어보고 다시 열어 주세요.';
+      setTimeout(function(){ goHome(); }, 1300);
+    }else{
+      if(msg) msg.textContent = '아쉬워요, 한 번 더 생각해 보세요.';
+      if(inp) inp.value = '';
+    }
+  }
+}
+
+/* ---------- 학부모 패널 ---------- */
+function renderParentPanel(){
+  const gate = document.getElementById('parentGate');
+  const panel = document.getElementById('parentPanel');
+  if(gate) gate.hidden = true;
+  if(!panel) return;
+  panel.hidden = false;
+  const tag = document.getElementById('parentLockTag');
+  if(tag) tag.textContent = '🔓';
+
+  const d = dailyInfo();
+  const lim = dailyLimit();
+  const limText = lim > 0 ? (Math.min(d.solved, lim) + ' / ' + lim) : (d.solved + ' / 무제한');
+  const stamps = totalStamps();
+  let confirmHtml = '';
+  if(pendingReset === 'learn'){
+    confirmHtml = '<div class="confirm-box"><p>학습 기록을 지울까요? 스테이지·오답·오늘 기록이 사라져요.</p>' +
+      '<div class="panel-row"><button class="yes" data-confirm="learn">지우기</button><button class="no" data-cancel="1">취소</button></div></div>';
+  }else if(pendingReset === 'all'){
+    confirmHtml = '<div class="confirm-box"><p>별·코인·친구 도감까지 <b>모두</b> 지울까요? 되돌릴 수 없어요.</p>' +
+      '<div class="panel-row"><button class="yes" data-confirm="all">모두 지우기</button><button class="no" data-cancel="1">취소</button></div></div>';
+  }
+
+  const limitBtn = [20, 40, 60, 0].map(function(v){
+    const on = lim === v ? ' on' : '';
+    return '<button type="button" class="' + on.trim() + '" data-limit="' + v + '">' + (v === 0 ? '무제한' : v + '문제') + '</button>';
+  }).join('');
+
+  panel.innerHTML =
+    '<section class="panel-sec">' +
+      '<h3>📊 오늘 학습 현황</h3>' +
+      '<div class="panel-stats">' +
+        '<div class="panel-stat"><span>오늘 푼 문제</span><b>' + limText + '</b></div>' +
+        '<div class="panel-stat"><span>도장</span><b>' + stamps + ' / 24</b></div>' +
+        '<div class="panel-stat"><span>별 · 코인</span><b>⭐' + state.stars + ' · 🪙' + state.coins + '</b></div>' +
+        '<div class="panel-stat"><span>친구 도감</span><b>' + state.collection.length + ' / ' + CREATURES.length + '</b></div>' +
+      '</div>' +
+      '<p class="panel-note">오늘 푼 문제는 이 기기에서 자정에 새로 세요.</p>' +
+    '</section>' +
+    '<section class="panel-sec">' +
+      '<h3>⏱ 하루 학습 한도</h3>' +
+      '<div class="panel-row"><div class="seg">' + limitBtn + '</div></div>' +
+      '<button type="button" class="toggle-btn' + (d.freed ? ' on' : '') + '" id="freeTodayBtn">' +
+        '오늘 하루 한도 풀기 <span class="state">' + (d.freed ? '풀림' : '잠김') + '</span></button>' +
+      '<p class="panel-note">한도에 닿으면 문제를 시작할 때 알려 줘요. 오늘만 풀거나 한도를 바꿀 수 있어요.</p>' +
+    '</section>' +
+    '<section class="panel-sec">' +
+      '<h3>🧹 기록 초기화</h3>' +
+      '<button type="button" class="danger-btn" data-reset="learn">학습 기록 초기화' +
+        '<small>스테이지·오답·오늘 기록만 지우고, 별·코인·도감은 남겨요</small></button>' +
+      (pendingReset === 'learn' ? confirmHtml : '') +
+      '<button type="button" class="danger-btn" data-reset="all" style="margin-top:8px">전체 기록 초기화' +
+        '<small>별·코인·친구 도감까지 모두 처음으로</small></button>' +
+      (pendingReset === 'all' ? confirmHtml : '') +
+      '<p class="panel-note">이 기기에 저장된 기록을 지워요. 되돌릴 수 없어요.</p>' +
+    '</section>' +
+    '<button type="button" class="primary big" id="parentDone">학부모 모드 닫기</button>';
+
+  const limitWrap = panel.querySelector('.seg');
+  if(limitWrap){
+    limitWrap.addEventListener('click', function(e){
+      const b = e.target.closest('[data-limit]');
+      if(!b) return;
+      setDailyLimit(Number(b.getAttribute('data-limit')));
+    });
+  }
+  const freeBtn = document.getElementById('freeTodayBtn');
+  if(freeBtn) freeBtn.onclick = toggleFreeToday;
+  panel.querySelectorAll('[data-reset]').forEach(function(b){
+    b.addEventListener('click', function(){
+      pendingReset = b.getAttribute('data-reset');
+      sndTap();
+      renderParentPanel();
+    });
+  });
+  panel.querySelectorAll('[data-confirm]').forEach(function(b){
+    b.addEventListener('click', function(){
+      doReset(b.getAttribute('data-confirm'));
+    });
+  });
+  panel.querySelectorAll('[data-cancel]').forEach(function(b){
+    b.addEventListener('click', function(){ pendingReset = null; sndTap(); renderParentPanel(); });
+  });
+  const doneBtn = document.getElementById('parentDone');
+  if(doneBtn) doneBtn.onclick = function(){ pendingReset = null; goHome(); };
+}
+
+function setDailyLimit(v){
+  state.limit = v;
+  const d = dailyInfo();
+  if(v > 0 && d.solved < v) d.freed = false;
+  saveState();
+  sndTap();
+  renderParentPanel();
+}
+function toggleFreeToday(){
+  const d = dailyInfo();
+  d.freed = !d.freed;
+  saveState();
+  sndTap();
+  renderParentPanel();
+}
+function doReset(kind){
+  if(kind === 'learn'){
+    state.units = {};
+    state.stage = {};
+    state.wrong = [];
+    state.review = {};
+    state.seen = {};
+    state.rounds = 0;
+    state.daily = { date: todayKey(), solved: 0, freed: false };
+  }else{
+    const lim = state.limit;
+    const size = state.setSize;
+    state = defaultState();
+    state.limit = lim;
+    state.setSize = size;
+  }
+  pendingReset = null;
+  saveState();
+  renderMap();
+  renderBook();
+  renderWrong();
+  renderReviewCard();
+  renderSizeControls();
+  updateWallet();
+  renderParentPanel();
+  sndPop();
+}
+/* =========================================================
    시작 · 버튼 연결
    ========================================================= */
 function currentQuestion(){ return current && current.qs ? current.qs[current.idx] : null; }
+
+function goHome(){
+  stopSpeak();
+  renderMap();
+  renderReviewCard();
+  updateWallet();
+  show('home');
+}
 
 function boot(){
   state = loadState();
   initTTS();
   renderMap();
+  renderReviewCard();
   renderBook();
   renderWrong();
+  renderSizeControls();
   updateWallet();
 
   const soundBtn = document.getElementById('soundBtn');
@@ -3618,25 +5353,64 @@ function boot(){
     openUnit(Number(b.getAttribute('data-unit')));
   });
 
+  document.getElementById('stageList').addEventListener('click', function(e){
+    const rep = e.target.closest('[data-repeat]');
+    if(rep){
+      sndTap();
+      startStage(current.unit, Number(rep.getAttribute('data-repeat')), { repeat:true, size: state.setSize });
+      return;
+    }
+    const card = e.target.closest('[data-stage]');
+    if(card){
+      sndTap();
+      startStage(current.unit, Number(card.getAttribute('data-stage')));
+    }
+  });
+
+  document.getElementById('freePracticeBtn').addEventListener('click', function(){
+    if(!current || !current.unit) return;
+    sndTap();
+    startFree(current.unit);
+  });
+
+  document.getElementById('reviewBtn').addEventListener('click', function(){
+    sndTap();
+    startReview();
+  });
+
+  document.getElementById('parentBtn').addEventListener('click', function(){
+    sndTap();
+    openParent();
+  });
+  document.getElementById('limitParentBtn').addEventListener('click', function(){
+    closeLimitSheet();
+    openParent();
+  });
+  document.getElementById('limitCloseBtn').addEventListener('click', function(){
+    closeLimitSheet();
+    goHome();
+  });
+
   document.getElementById('openBook').addEventListener('click', function(){
     renderBook(); sndTap(); show('book');
   });
   document.getElementById('openWrong').addEventListener('click', function(){
     renderWrong(); sndTap(); show('wrong');
   });
+
+  document.addEventListener('click', function(e){
+    const b = e.target.closest('[data-size]');
+    if(!b) return;
+    setSetSize(b.getAttribute('data-size'));
+  });
+
   $$('[data-go]').forEach(function(b){
     b.addEventListener('click', function(){
       stopSpeak();
       const target = b.getAttribute('data-go');
-      if(target === 'home'){ renderMap(); show('home'); }
+      if(target === 'home') goHome();
       else show(target);
     });
-  });
-
-  document.getElementById('startRoundBtn').addEventListener('click', function(){
-    if(!current || !current.unit) return;
-    sndTap();
-    startRound(current.unit);
   });
 
   document.getElementById('readBtn').addEventListener('click', function(){
@@ -3672,10 +5446,10 @@ function boot(){
     if(!backArm){
       backArm = true;
       btn.textContent = '↩';
-      btn.title = '한 번 더 누르면 지도로 돌아가요';
+      btn.title = '한 번 더 누르면 그만둬요';
       const q = document.getElementById('qTag');
       const old = q.textContent;
-      q.textContent = '한 번 더 누르면 지도로 돌아가요 (이번 라운드는 저장 안 돼요)';
+      q.textContent = '한 번 더 누르면 그만둬요 (이번 라운드는 저장 안 돼요)';
       setTimeout(function(){
         backArm = false;
         btn.textContent = '←';
@@ -3685,8 +5459,11 @@ function boot(){
       stopSpeak();
       backArm = false;
       btn.textContent = '←';
-      renderMap();
-      show('home');
+      if(current && (current.mode === 'stage' || current.mode === 'repeat') && current.unit){
+        openUnit(current.unit);
+      }else{
+        goHome();
+      }
     }
   });
 
@@ -3694,11 +5471,19 @@ function boot(){
     if(document.hidden) stopSpeak();
   });
 
-  // 저장된 진행이 있으면 첫 화면에 살짝 안내
-  if(state.rounds > 0){
-    const foot = document.querySelector('.foot-note');
-    if(foot) foot.textContent = '지금까지 ' + state.rounds + '라운드 · ⭐' + state.stars + ' · 친구 ' + state.collection.length + '명';
+  const foot = document.querySelector('.foot-note');
+  if(foot){
+    const d = dailyInfo();
+    const lim = dailyLimit();
+    const todayText = lim > 0 ? '오늘 ' + Math.min(d.solved, lim) + '/' + lim + '문제' : '오늘 ' + d.solved + '문제';
+    foot.textContent = todayText + ' · 도장 ' + totalStamps() + '/24 · ⭐' + state.stars + ' · 친구 ' + state.collection.length + '명';
   }
+}
+
+function totalStamps(){
+  let n = 0;
+  for(let i = 0; i < UNITS.length; i++) n += unitStamps(UNITS[i].id);
+  return n;
 }
 
 if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
